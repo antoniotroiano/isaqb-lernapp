@@ -2992,11 +2992,11 @@ const QUESTIONS_EN = {
    "Deployment diagram"
   ],
   "rowExpl": [
-   "A sequence diagram shows the order in which messages are exchanged between participants. It describes a flow and thus behavior (runtime view), not a fixed structure.",
-   "It shows components, their interfaces and dependencies. That is static structure (building block view) and describes no temporal flow.",
-   "Packages group elements and show their dependencies. That is a static organization (building block view), not behavior.",
-   "It describes flows with steps, branches and parallelism. It therefore shows behavior (runtime view) and not structure.",
-   "It assigns artifacts to nodes and shows communication paths (deployment view). That is a static assignment without a flow, so it counts as structure even though it is about the runtime environment."
+   "Test question: is a photo enough (structure), or do you need a film (behaviour)? A sequence diagram shows who sends messages to whom in which order. That is a film, i.e. behaviour (runtime view).",
+   "A component diagram shows which components exist and how they are connected via interfaces. That is a photo, not a sequence. So it is static structure (building block view).",
+   "A package diagram shows how elements are grouped and which packages depend on each other. That is a photo of the structure. So it is static structure.",
+   "An activity diagram shows steps, branches and parallel flows, similar to a flowchart. That is a film, i.e. behaviour.",
+   "Trap: it is about the runtime environment, but the diagram only shows which artifact sits on which node and which connections exist. That is a photo, not a sequence. So it is static structure."
   ],
   "explanation": "Sequence and activity diagrams describe behaviour. Package, component and deployment diagrams show structure. Trap: the deployment diagram statically assigns artifacts to nodes and describes no flow."
  },
@@ -3157,12 +3157,12 @@ const QUESTIONS_EN = {
    "Which building blocks are contained in which container image?"
   ],
   "rowExpl": [
-   "The number of running instances in production concerns the infrastructure, not the internal structure. The deployment view shows this, so not the building block view.",
-   "Channels and protocols between servers belong to the infrastructure and the technology of the connection. The deployment view shows this; the building block view describes building blocks and their relationships.",
-   "Decomposing a subsystem into its internal parts is the core task of the building block view. The deployment view says nothing about what a building block consists of internally.",
-   "Interfaces offered by a module belong to the description of building blocks. The building block view shows this, not the deployment view.",
-   "Dependencies between modules are relationships between building blocks and are therefore in the building block view. The deployment view shows infrastructure, not module dependencies.",
-   "This is the trap: the mapping of building blocks to artifacts such as container images belongs to the deployment view, even though building blocks are mentioned. The building block view does not show deployment units."
+   "Test question: is it about software parts and their relationships (building block view) or about where and how often something runs (deployment view)? How many instances run in production is a question of where and how often. The deployment view shows that.",
+   "Servers, channels and protocols are the infrastructure the system runs on. Picture this: they are the lines between the houses, not the rooms inside a house. The deployment view shows that.",
+   "What a subsystem consists of internally is like the floor plan of a house: which rooms there are. That is the core question of the building block view. The deployment view says nothing about the inside of a building block.",
+   "Which interfaces a module offers describes the building block itself, like the doors of a room in the floor plan. That is in the building block view.",
+   "Which module depends on which is a relationship between software building blocks, like the connecting doors between rooms in the floor plan. The building block view shows that, not the deployment view.",
+   "Trap: building blocks are mentioned, but the question is which package (container image) they are packed into for delivery. Picture a move: which furniture goes into which box? This mapping of building blocks to artifacts belongs to the deployment view."
   ],
   "explanation": "The building block view shows internal decomposition (billing), offered interfaces (customer management) and dependencies between modules (invoice). The deployment view shows instances in production, channels and protocols between servers – and, the trap, also the mapping of building blocks to artefacts such as container images."
  },
@@ -3486,11 +3486,11 @@ const QUESTIONS_EN = {
    "The sequence when starting up and initializing the system"
   ],
   "rowExpl": [
-   "Which nodes make up the test and production environments is infrastructure, not a flow. It belongs in the deployment view, not in the runtime view.",
-   "The state transitions of an order describe dynamic behavior over time. That belongs in the runtime view; the deployment view shows no flows.",
-   "Which artifact is installed on which node is a static assignment to the infrastructure. That is deployment view and not a flow of the runtime view.",
-   "How the building blocks interact in case of an error is dynamic behavior and therefore runtime view. The deployment view shows nothing about it.",
-   "The sequence when starting up and initializing is a flow over time and thus belongs in the runtime view. It has nothing to do with the infrastructure of the deployment view."
+   "Test question: does it describe a sequence over time (runtime view, like a film) or what is located where (deployment view, like a site plan)? Which nodes make up the test and production environments is a site plan. So it is the deployment view.",
+   "An order goes from “new” via “paid” to “shipped”. That is a sequence over time, like a film. So it is the runtime view.",
+   "Which artifact is installed on which node does not change from second to second. It is a site plan: what is where? So it is the deployment view.",
+   "What happens when an error occurs: who calls whom, who reports what back? That is a sequence, like a film. So it is the runtime view.",
+   "During startup one thing happens after another: load configuration, establish connections, start services. That is a sequence over time. So it is the runtime view."
   ],
   "explanation": "Runtime view: the order's state transitions, the interaction in case of failure and the start-up and initialisation sequence – all dynamic behaviour. Deployment view: which nodes form the test and production environments and which artefact is installed where. Trap: environments may look like processes but are infrastructure."
  },
@@ -4838,11 +4838,11 @@ const QUESTIONS_EN = {
    "A review board bindingly determines understandability for all audiences."
   ],
   "rowExpl": [
-   "Efficiency concerns not only readability but also the effort of creating and maintaining the documentation. The statement is therefore correct.",
-   "Understandability depends on who reads. Ultimately only the target group can judge whether the documentation is understandable, so the statement is correct.",
-   "Correctness means conformity with the system, not elaborateness. More detailed documentation can be just as wrong, so the statement is wrong.",
-   "Maintainability means being able to keep the documentation up to date at reasonable effort, not that it is changed rarely. The statement is therefore wrong.",
-   "No committee can bindingly determine understandability on behalf of all audiences. Only each target group itself can, so the statement is wrong."
+   "Picture a user manual: a manual is not only efficient if it can be read quickly, but also if it can be written and kept up to date with reasonable effort. So efficiency concerns both sides. The statement is true.",
+   "Whether a user manual is understandable is noticed by the buyer, not by the engineer who built the device. In the same way, only the audience can judge whether documentation is understandable for them. The statement is true.",
+   "Correct means the documentation matches the system. A 200-page manual describing buttons that no longer exist is detailed but wrong. Signal word: “The more detailed … the better”. The statement is false.",
+   "Maintainable means the documentation can be kept up to date with reasonable effort, e.g. because information is not duplicated. Documentation that never changes although the system does is not maintainable but outdated. The statement is false.",
+   "A board can check whether everything is complete and correct. But whether the documentation is understandable for operations, development or management can only be said by these groups themselves. The statement is false."
   ],
   "explanation": "True: efficiency includes the effort of creating and maintaining the documentation, and comprehensibility is ultimately judged by the target group. False: correctness means conformity with the system, not elaborateness; maintainability means being able to keep the documentation up to date, not rare changes; and no committee can determine comprehensibility on behalf of others."
  },
@@ -5093,10 +5093,10 @@ const QUESTIONS_EN = {
    "The database server on which the schema is set up."
   ],
   "rowExpl": [
-   "A configuration file shipped along with it is a delivered unit that is installed on a node. It is therefore an artifact and not an execution environment itself.",
-   "The container image is the delivered unit that is installed on a runtime environment. This is the trap: it looks like a place of execution, but it is an artifact and not a node.",
-   "A container runtime environment on a host is an execution environment on which artifacts run. It is therefore a node and not a delivered unit.",
-   "The database server is the execution environment on which the schema is set up. It is therefore a node; the schema would be the delivered unit."
+   "Picture this: a node is like a games console that executes something. An artifact is like the game you install on it. The configuration file is shipped and installed; it does not execute anything itself. So it is an artifact.",
+   "Trap: a container image sounds like a place where something runs. But it is the package that is delivered and installed, like the game for the console. It is only executed by a container runtime. So it is an artifact.",
+   "The container runtime is the “console”: the container images run on it. It is an execution environment, i.e. a node.",
+   "The database server is the “console” on which something runs. The schema set up on it would be the “game”, i.e. the artifact. The server itself is a node."
   ],
   "explanation": "Nodes are execution environments: the container runtime and the database server. Artifacts are delivered units installed on them: the configuration file and the container image. Trap: the image is not a node but an artifact."
  },
@@ -5777,10 +5777,10 @@ const QUESTIONS_EN = {
    "Rules on transaction boundaries for all domain building blocks."
   ],
   "rowExpl": [
-   "Rules that apply to the whole system belong centrally in the cross-cutting concept. They are not a matter of a single building block, so not in its description.",
-   "Which kinds of errors an individual building block can raise concerns only that block. It is described in its description, which refers to the concept where needed.",
+   "Test question: does this apply to all building blocks or only to this one? Rules for how errors are classified and logged across the whole system apply to all. They belong once, centrally, in the cross-cutting concept instead of in every building block description.",
+   "Which errors exactly this building block can raise applies only to it. That goes in its description, which refers to the central error concept where needed. Picture this: the house rules apply to everyone, but which tenant has a dog is noted for that tenant.",
    "The rationale for a uniform log format applies across the system and belongs to the concept. Repeated in every building block description, it would have to be maintained several times.",
-   "The tables that a specific building block persists for itself concern only that block. They therefore belong in its description and not in the cross-cutting concept.",
+   "Which tables a specific building block stores concerns only that building block. That belongs in its description. The cross-cutting concept would only cover how all building blocks generally deal with persistence.",
    "Rules on transaction boundaries for all domain building blocks are overarching. They belong centrally in the cross-cutting concept instead of being stated in each block separately."
   ],
   "explanation": "Overarching rules, rationales and mandates belong in the central cross-cutting concept. What affects only one building block is described there and refers to the concept where needed."
@@ -6141,11 +6141,11 @@ const QUESTIONS_EN = {
    "Association with multiplicity."
   ],
   "rowExpl": [
-   "Inheritance is a relationship between types and thus static structure. The class diagram shows it; a sequence diagram shows no type relationships.",
-   "A call between objects in chronological order is an interaction. The sequence diagram shows it, whereas the class diagram shows no temporal order.",
-   "Attributes and operations of a type are static structure. They appear in the class diagram; the sequence diagram shows only messages between participants.",
-   "The lifeline belongs to the interactions of a sequence diagram and shows an object over time. It does not exist in the class diagram.",
-   "Associations with multiplicity describe how types relate to each other. That is static structure and belongs in the class diagram, not in the sequence diagram."
+   "Test question: photo or film? That one class inherits from another always holds, not just at a certain moment. That is a photo of the structure, i.e. a class diagram.",
+   "A call in chronological order, first A to B, then B to C, is a film. The sequence diagram shows that.",
+   "Which attributes and operations a type has is its blueprint. That is a photo of the structure, i.e. a class diagram.",
+   "The lifeline is the vertical dashed line in the sequence diagram along which an object is followed over time. It only exists there, so it is a sequence diagram.",
+   "An association with multiplicity says, for example: “a customer has 0 to many orders.” That is a fixed relationship between types, a photo of the structure. So it is a class diagram."
   ],
   "explanation": "The class diagram shows static structure: types, their attributes and operations, and relationships such as inheritance and association. The sequence diagram shows interactions between participants in chronological order, with lifelines and messages."
  },
@@ -6953,11 +6953,11 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Correct: Views are different perspectives on the same system. They must therefore not contradict each other but be consistent with each other.",
-   "Correct: This is the mapping of software onto hardware or execution environments: building blocks are mapped to artifacts and artifacts to nodes. This keeps the deployment view linked to the building block view.",
-   "Wrong: Confusing replacement with complement: the two views show different things, namely the structure of building blocks versus the mapping to infrastructure. The deployment view does not replace the building block view.",
-   "Wrong: The context view shows the system as a blackbox with its neighbours and contains no internal decomposition. That is first created in the building block view.",
-   "Correct: The whitebox must remain consistent with the blackbox. New external interfaces in the refinement would change the contract towards the outside and make the views contradictory.",
-   "Wrong: All views describe the same system and must use the same building blocks with the same names. Deviating names make the views impossible to link."
+   "Correct: The deployment view connects software and hardware in two steps: building blocks are packed into artifacts (like furniture into moving boxes), and artifacts are placed on nodes (like boxes into flats). That way it stays recognisable which building block runs where.",
+   "Wrong: Picture a house: the floor plan (building block view) and the site plan with plot and utility connections (deployment view) show different things; neither replaces the other. The deployment view shows where the building blocks run, not what they consist of.",
+   "Wrong: The context view shows the system as a box with its neighbours around it, i.e. as a black box. It precisely does not show what is inside the box. The internal decomposition only arises in the building block view.",
+   "Correct: The white box only shows how the inside implements the promised outside. Picture a coffee machine: when you open the housing, no new water connection may appear that was never mentioned in the manual. Otherwise black box and white box no longer fit together.",
+   "Wrong: If the building block is called “OrderService” in the building block view and “OrderManager” in the runtime view, nobody knows for sure whether it is the same one. All views must use the same building blocks with the same names, otherwise they cannot be linked."
   ],
   "explanation": "Views describe the same system consistently: the whitebox adheres to the blackbox, the deployment view maps building blocks to artifacts and artifacts to nodes. Traps: deviating building blocks or names per view, views as substitutes for each other, and a context view that defines the decomposition."
  },
@@ -7298,11 +7298,11 @@ const QUESTIONS_EN = {
    "The author is best placed to judge comprehensibility."
   ],
   "rowExpl": [
-   "Understandability depends on who reads. The target group therefore judges whether the documentation is understandable, so the statement is true.",
-   "Correctness means the documentation matches the system, not that it covers every level. The statement is false.",
-   "Form, content and level of detail follow the target group because different readers need different things. The statement is therefore true.",
-   "Appropriate means documenting only as much as necessary. This fits the quality criterion of appropriateness, so the statement is true.",
-   "The author knows the system too well to judge comprehensibility for others. The target group is best placed to do that, so the statement is false."
+   "Whether a user manual is understandable is noticed by the buyer, not by the engineer. In the same way, the target group judges whether the documentation is understandable for them. The statement is true.",
+   "Correct means the documentation matches the system. A short overview can be completely correct, while a very deep description can be full of outdated information. Depth and correctness are two different things. The statement is false.",
+   "Management needs a one-page overview, development needs interface details, operations needs the deployment. That is why form, content and level of detail follow the target group. The statement is true.",
+   "Appropriate means everything readers need is in it, but nothing beyond that. A description of every single method would be too much, an empty building block view too little. The statement is true.",
+   "Whoever built the system themselves understands even incomplete texts, because they fill in what is missing in their head. So they are poorly placed to judge whether others understand the documentation. The target group can do that best. The statement is false."
   ],
   "explanation": "Good documentation is understandable (judged by the target group), correct, efficient, appropriate and maintainable. Correctness means agreement with the system, not depth of detail; form, content and level of detail follow the target group."
  }

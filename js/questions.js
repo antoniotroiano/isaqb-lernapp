@@ -3892,11 +3892,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Ein Sequenzdiagramm zeigt, in welcher Reihenfolge Nachrichten zwischen Beteiligten ausgetauscht werden. Es beschreibt einen Ablauf und damit Verhalten (Laufzeitsicht), keine feste Struktur.",
-   "Es zeigt Komponenten, ihre Schnittstellen und Abhängigkeiten. Das ist statische Struktur (Bausteinsicht) und beschreibt keinen zeitlichen Ablauf.",
-   "Pakete gruppieren Elemente und zeigen deren Abhängigkeiten. Das ist eine statische Gliederung (Bausteinsicht), kein Verhalten.",
-   "Es beschreibt Abläufe mit Schritten, Verzweigungen und Parallelität. Damit zeigt es Verhalten (Laufzeitsicht) und keine Struktur.",
-   "Es ordnet Artefakte Knoten zu und zeigt Kommunikationswege (Verteilungssicht). Das ist eine statische Zuordnung ohne Ablauf; es zählt deshalb zur Struktur, auch wenn es um die Laufzeitumgebung geht."
+   "Merkfrage: Reicht ein Foto (Struktur), oder braucht man einen Film (Verhalten)? Ein Sequenzdiagramm zeigt, wer wem in welcher Reihenfolge Nachrichten schickt. Das ist ein Film, also Verhalten (Laufzeitsicht).",
+   "Ein Komponentendiagramm zeigt, welche Komponenten es gibt und wie sie über Schnittstellen verbunden sind. Das ist ein Foto, kein Ablauf. Also statische Struktur (Bausteinsicht).",
+   "Ein Paketdiagramm zeigt, wie Elemente gruppiert sind und welche Pakete voneinander abhängen. Das ist ein Foto der Gliederung. Also statische Struktur.",
+   "Ein Aktivitätsdiagramm zeigt Schritte, Verzweigungen und parallele Abläufe, ähnlich wie ein Flussdiagramm. Das ist ein Film, also Verhalten.",
+   "Falle: Es geht zwar um die Laufzeitumgebung, aber das Diagramm zeigt nur, welches Artefakt auf welchem Knoten liegt und welche Verbindungen es gibt. Das ist ein Foto, kein Ablauf. Also statische Struktur."
   ],
   "explanation": "Sequenz- und Aktivitätsdiagramm beschreiben Verhalten. Paket-, Komponenten- und Verteilungsdiagramm zeigen Struktur. Falle: Das Verteilungsdiagramm ordnet Artefakte statisch Knoten zu und beschreibt keinen Ablauf."
  },
@@ -4112,12 +4112,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Anzahl laufender Instanzen in Produktion betrifft die Infrastruktur, nicht die innere Struktur. Das zeigt die Verteilungssicht, deshalb nicht die Bausteinsicht.",
-   "Kanäle und Protokolle zwischen Servern gehören zur Infrastruktur und zur Technik der Verbindung. Das zeigt die Verteilungssicht; die Bausteinsicht beschreibt Bausteine und ihre Beziehungen.",
-   "Die innere Zerlegung eines Subsystems in seine Teile ist die Kernaufgabe der Bausteinsicht. Die Verteilungssicht sagt nichts darüber, woraus ein Baustein im Inneren besteht.",
-   "Angebotene Schnittstellen eines Moduls gehören zur Beschreibung der Bausteine. Das zeigt die Bausteinsicht, nicht die Verteilungssicht.",
-   "Abhängigkeiten zwischen Modulen sind Beziehungen zwischen Bausteinen und stehen daher in der Bausteinsicht. Die Verteilungssicht zeigt Infrastruktur, keine Modulabhängigkeiten.",
-   "Das ist die Falle: Die Abbildung von Bausteinen auf Artefakte wie Container-Images gehört zur Verteilungssicht, auch wenn Bausteine genannt werden. Die Bausteinsicht zeigt keine Auslieferungseinheiten."
+   "Merkfrage: Geht es um Software-Teile und ihre Beziehungen (Bausteinsicht) oder darum, wo und wie oft etwas läuft (Verteilungssicht)? Wie viele Instanzen in Produktion laufen, ist eine Frage nach dem Wo und Wie-oft. Das zeigt die Verteilungssicht.",
+   "Server, Kanäle und Protokolle sind die Infrastruktur, auf der das System läuft. Bild: Das sind die Leitungen zwischen den Häusern, nicht die Räume in einem Haus. Das zeigt die Verteilungssicht.",
+   "Woraus ein Subsystem im Inneren besteht, ist wie der Grundriss eines Hauses: welche Räume es gibt. Das ist die Kernfrage der Bausteinsicht. Die Verteilungssicht sagt nichts über das Innere eines Bausteins.",
+   "Welche Schnittstellen ein Modul anbietet, beschreibt den Baustein selbst, wie die Türen eines Raums im Grundriss. Das steht in der Bausteinsicht.",
+   "Welches Modul von welchem abhängt, ist eine Beziehung zwischen Software-Bausteinen, wie die Verbindungstüren zwischen Räumen im Grundriss. Das zeigt die Bausteinsicht, nicht die Verteilungssicht.",
+   "Falle: Hier werden zwar Bausteine genannt, aber die Frage ist, in welches Paket (Container-Image) sie zur Auslieferung gepackt werden. Bild Umzug: Welche Möbel kommen in welchen Karton? Diese Abbildung von Bausteinen auf Artefakte gehört zur Verteilungssicht."
   ],
   "explanation": "Die Bausteinsicht zeigt die innere Zerlegung (Abrechnung), angebotene Schnittstellen (Kundenverwaltung) und Abhängigkeiten zwischen Modulen (Rechnung). Die Verteilungssicht zeigt Instanzen in Produktion, Kanäle und Protokolle zwischen Servern – und, die Falle, auch die Abbildung von Bausteinen auf Artefakte wie Container-Images."
  },
@@ -4544,11 +4544,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Welche Knoten Test- und Produktionsumgebung bilden, ist Infrastruktur und kein Ablauf. Das gehört in die Verteilungssicht, nicht in die Laufzeitsicht.",
-   "Die Zustandsübergänge einer Bestellung beschreiben dynamisches Verhalten über die Zeit. Das gehört in die Laufzeitsicht; die Verteilungssicht zeigt keine Abläufe.",
-   "Welches Artefakt auf welchem Knoten installiert ist, ist eine statische Zuordnung zur Infrastruktur. Das ist Verteilungssicht und kein Ablauf der Laufzeitsicht.",
-   "Das Zusammenspiel der Bausteine im Fehlerfall ist dynamisches Verhalten und damit Laufzeitsicht. Die Verteilungssicht zeigt dazu nichts.",
-   "Der Ablauf beim Hochfahren und Initialisieren ist ein Ablauf über die Zeit und gehört damit in die Laufzeitsicht. Mit der Infrastruktur der Verteilungssicht hat er nichts zu tun."
+   "Merkfrage: Beschreibt es einen Ablauf über die Zeit (Laufzeitsicht, wie ein Film) oder, was wo steht (Verteilungssicht, wie ein Lageplan)? Welche Knoten Test- und Produktionsumgebung bilden, ist ein Lageplan. Also Verteilungssicht.",
+   "Eine Bestellung geht von „neu“ über „bezahlt“ zu „versendet“. Das ist ein Ablauf über die Zeit, wie ein Film. Also Laufzeitsicht.",
+   "Welches Artefakt auf welchem Knoten installiert ist, ändert sich nicht von Sekunde zu Sekunde. Es ist ein Lageplan: Was steht wo? Also Verteilungssicht.",
+   "Was passiert, wenn ein Fehler auftritt: Wer ruft wen auf, wer meldet was zurück? Das ist ein Ablauf, wie ein Film. Also Laufzeitsicht.",
+   "Beim Hochfahren passiert eins nach dem anderen: Konfiguration laden, Verbindungen aufbauen, Dienste starten. Das ist ein Ablauf über die Zeit. Also Laufzeitsicht."
   ],
   "explanation": "Laufzeitsicht: Zustandsübergänge der Bestellung, das Zusammenspiel im Fehlerfall und der Start- und Initialisierungsablauf – alles dynamisches Verhalten. Verteilungssicht: welche Knoten Test- und Produktionsumgebung bilden und welches Artefakt wo installiert ist. Falle: Umgebungen wirken wie Abläufe, sind aber Infrastruktur."
  },
@@ -6434,11 +6434,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Effizienz betrifft nicht nur die Lesbarkeit, sondern auch den Aufwand für Erstellung und Pflege der Doku. Die Aussage ist deshalb richtig.",
-   "Verständlichkeit hängt davon ab, wer liest. Letztlich kann nur die Zielgruppe beurteilen, ob die Doku verständlich ist, deshalb ist die Aussage richtig.",
-   "Korrektheit heißt Übereinstimmung mit dem System, nicht Ausführlichkeit. Eine ausführlichere Doku kann ebenso falsch sein, deshalb ist die Aussage falsch.",
-   "Wartbarkeit heißt, die Doku mit vertretbarem Aufwand aktuell halten zu können, nicht, dass sie selten geändert wird. Die Aussage ist deshalb falsch.",
-   "Kein Gremium kann Verständlichkeit stellvertretend für alle Zielgruppen verbindlich feststellen. Das kann nur die jeweilige Zielgruppe selbst, deshalb ist die Aussage falsch."
+   "Bild Bedienungsanleitung: Eine Anleitung ist nicht nur effizient, wenn man sie schnell lesen kann, sondern auch, wenn sie sich mit vertretbarem Aufwand schreiben und aktuell halten lässt. Effizienz betrifft also beide Seiten. Die Aussage ist richtig.",
+   "Ob eine Bedienungsanleitung verständlich ist, merkt der Käufer, nicht der Ingenieur, der das Gerät gebaut hat. Genauso kann nur die Zielgruppe beurteilen, ob eine Doku für sie verständlich ist. Die Aussage ist richtig.",
+   "Korrekt heißt: Die Doku stimmt mit dem System überein. Eine 200-seitige Anleitung, die Knöpfe beschreibt, die es nicht mehr gibt, ist ausführlich, aber falsch. Signalwort: „Je ausführlicher … desto“. Die Aussage ist falsch.",
+   "Wartbar heißt: Man kann die Doku mit vertretbarem Aufwand aktuell halten, z. B. weil Informationen nicht doppelt stehen. Eine Doku, die sich nie ändert, obwohl sich das System ändert, ist nicht wartbar, sondern veraltet. Die Aussage ist falsch.",
+   "Ein Gremium kann prüfen, ob alles vollständig und korrekt ist. Ob die Doku aber für Betrieb, Entwicklung oder Management verständlich ist, können nur diese Gruppen selbst sagen. Die Aussage ist falsch."
   ],
   "explanation": "Richtig: Effizienz schließt Erstellungs- und Pflegeaufwand ein, und Verständlichkeit beurteilt letztlich die Zielgruppe. Falsch: Korrektheit heißt Übereinstimmung mit dem System, nicht Ausführlichkeit; Wartbarkeit heißt, die Doku aktuell halten zu können, nicht seltene Änderungen; und kein Gremium kann Verständlichkeit stellvertretend feststellen."
  },
@@ -6830,10 +6830,10 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Eine mitgelieferte Konfigurationsdatei ist eine ausgelieferte Einheit, die auf einem Knoten installiert wird. Sie ist daher ein Artefakt und selbst keine Ausführungsumgebung.",
-   "Das Container-Image ist die ausgelieferte Einheit, die auf einer Laufzeitumgebung installiert wird. Das ist die Falle: Es wirkt wie ein Ausführungsort, ist aber ein Artefakt und kein Knoten.",
-   "Eine Container-Laufzeitumgebung auf einem Host ist eine Ausführungsumgebung, auf der Artefakte laufen. Sie ist deshalb ein Knoten und keine ausgelieferte Einheit.",
-   "Der Datenbankserver ist die Ausführungsumgebung, auf der das Schema eingerichtet wird. Er ist deshalb ein Knoten; das Schema wäre die ausgelieferte Einheit."
+   "Bild: Ein Knoten ist wie eine Spielkonsole, die etwas ausführt. Ein Artefakt ist wie das Spiel, das man darauf installiert. Die Konfigurationsdatei wird mitgeliefert und installiert, sie führt selbst nichts aus. Also Artefakt.",
+   "Falle: Ein Container-Image klingt nach einem Ort, an dem etwas läuft. Es ist aber das Paket, das man ausliefert und installiert, wie das Spiel für die Konsole. Ausgeführt wird es erst von einer Container-Laufzeitumgebung. Also Artefakt.",
+   "Die Container-Laufzeitumgebung ist die „Konsole“: Auf ihr laufen die Container-Images. Sie ist eine Ausführungsumgebung, also ein Knoten.",
+   "Der Datenbankserver ist die „Konsole“, auf der etwas läuft. Das Schema, das darauf eingerichtet wird, wäre das „Spiel“, also das Artefakt. Der Server selbst ist ein Knoten."
   ],
   "explanation": "Knoten sind Ausführungsumgebungen: die Container-Laufzeit und der Datenbankserver. Artefakte sind ausgelieferte Einheiten, die darauf installiert werden: Konfigurationsdatei und Container-Image. Falle: Das Image ist kein Knoten, sondern ein Artefakt."
  },
@@ -7743,10 +7743,10 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Regeln, die für das ganze System gelten, gehören zentral ins Querschnittskonzept. Sie sind kein Thema eines einzelnen Bausteins, deshalb nicht in dessen Beschreibung.",
-   "Welche Fehlerarten ein einzelner Baustein auslösen kann, betrifft nur diesen Baustein. Das steht in dessen Beschreibung und verweist bei Bedarf auf das Konzept.",
+   "Merkfrage: Gilt das für alle Bausteine oder nur für diesen einen? Regeln, wie Fehler im ganzen System klassifiziert und protokolliert werden, gelten für alle. Sie gehören einmal zentral ins Querschnittskonzept, statt in jeder Bausteinbeschreibung zu stehen.",
+   "Welche Fehler genau dieser Baustein auslösen kann, gilt nur für ihn. Das steht in seiner Beschreibung, die bei Bedarf auf das zentrale Fehlerkonzept verweist. Bild: Die Hausordnung gilt für alle, aber welcher Mieter einen Hund hat, steht bei diesem Mieter.",
    "Die Begründung für ein einheitliches Logformat gilt übergreifend und gehört zum Konzept. In jeder Bausteinbeschreibung wiederholt, würde sie mehrfach gepflegt werden müssen.",
-   "Die Tabellen, die ein bestimmter Baustein für sich persistiert, betreffen nur diesen Baustein. Deshalb gehören sie in seine Beschreibung und nicht ins Querschnittskonzept.",
+   "Welche Tabellen ein bestimmter Baustein speichert, betrifft nur diesen Baustein. Das gehört in seine Beschreibung. Ins Querschnittskonzept käme nur, wie alle Bausteine grundsätzlich mit Persistenz umgehen.",
    "Vorgaben zu Transaktionsgrenzen für alle fachlichen Bausteine sind übergreifend. Sie gehören zentral ins Querschnittskonzept, statt in jedem Baustein einzeln zu stehen."
   ],
   "explanation": "Übergreifende Regeln, Begründungen und Vorgaben gehören ins zentrale Querschnittskonzept. Was nur einen Baustein betrifft, steht in dessen Beschreibung und verweist bei Bedarf auf das Konzept."
@@ -8244,11 +8244,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Vererbung ist eine Beziehung zwischen Typen und damit statische Struktur. Das zeigt das Klassendiagramm; ein Sequenzdiagramm zeigt keine Typbeziehungen.",
-   "Ein Aufruf zwischen Objekten in zeitlicher Reihenfolge ist eine Interaktion. Das zeigt das Sequenzdiagramm, während das Klassendiagramm keine zeitliche Abfolge darstellt.",
-   "Attribute und Operationen eines Typs sind statische Struktur. Sie stehen im Klassendiagramm; das Sequenzdiagramm zeigt nur Nachrichten zwischen Beteiligten.",
-   "Die Lebenslinie gehört zu den Interaktionen eines Sequenzdiagramms und zeigt ein Objekt über die Zeit. Im Klassendiagramm gibt es sie nicht.",
-   "Assoziationen mit Multiplizität beschreiben, wie Typen zueinander in Beziehung stehen. Das ist statische Struktur und gehört ins Klassendiagramm, nicht ins Sequenzdiagramm."
+   "Merkfrage: Foto oder Film? Dass eine Klasse von einer anderen erbt, gilt immer, nicht nur in einem bestimmten Moment. Das ist ein Foto der Struktur, also Klassendiagramm.",
+   "Ein Aufruf in zeitlicher Reihenfolge, erst A an B, dann B an C, ist ein Film. Das zeigt das Sequenzdiagramm.",
+   "Welche Attribute und Operationen ein Typ hat, ist sein Bauplan. Das ist ein Foto der Struktur, also Klassendiagramm.",
+   "Die Lebenslinie ist die senkrechte gestrichelte Linie im Sequenzdiagramm, an der man ein Objekt über die Zeit verfolgt. Sie gibt es nur dort, also Sequenzdiagramm.",
+   "Eine Assoziation mit Multiplizität sagt z. B.: „Ein Kunde hat 0 bis viele Bestellungen.“ Das ist eine feste Beziehung zwischen Typen, ein Foto der Struktur. Also Klassendiagramm."
   ],
   "explanation": "Das Klassendiagramm zeigt statische Struktur: Typen, ihre Attribute und Operationen sowie Beziehungen wie Vererbung und Assoziation. Das Sequenzdiagramm zeigt Interaktionen zwischen Beteiligten in zeitlicher Reihenfolge, mit Lebenslinien und Nachrichten."
  },
@@ -9347,11 +9347,11 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Richtig: Sichten sind unterschiedliche Blickwinkel auf dasselbe System. Deshalb dürfen sie sich nicht widersprechen, sondern müssen zueinander konsistent sein.",
-   "Richtig: Das ist die Abbildung von Software auf Hardware bzw. Ausführungsumgebung: Bausteine werden Artefakten und Artefakte Knoten zugeordnet. So bleibt die Verteilungssicht mit der Bausteinsicht verknüpft.",
-   "Falsch: Verwechslung von Ersatz und Ergänzung: Beide Sichten zeigen Verschiedenes, nämlich die Struktur der Bausteine bzw. die Abbildung auf Infrastruktur. Die Verteilungssicht ersetzt die Bausteinsicht nicht.",
-   "Falsch: Die Kontextsicht zeigt das System als Blackbox mit seinen Nachbarn und enthält keine interne Zerlegung. Diese entsteht erst in der Bausteinsicht.",
-   "Richtig: Die Whitebox muss zur Blackbox konsistent bleiben. Neue externe Schnittstellen in der Verfeinerung würden den Vertrag nach außen verändern und die Sichten widersprüchlich machen.",
-   "Falsch: Alle Sichten beschreiben dasselbe System und müssen dieselben Bausteine mit denselben Namen verwenden. Abweichende Benennungen machen die Sichten nicht mehr verknüpfbar."
+   "Richtig: Die Verteilungssicht verbindet Software und Hardware in zwei Schritten: Bausteine werden in Artefakte gepackt (wie Möbel in Umzugskartons), und Artefakte werden auf Knoten gebracht (wie Kartons in Wohnungen). So bleibt erkennbar, welcher Baustein wo läuft.",
+   "Falsch: Bild Haus: Der Grundriss (Bausteinsicht) und der Lageplan mit Grundstück und Anschlüssen (Verteilungssicht) zeigen Verschiedenes, keiner ersetzt den anderen. Die Verteilungssicht zeigt, wo die Bausteine laufen, nicht woraus sie bestehen.",
+   "Falsch: Die Kontextsicht zeigt das System als eine Kiste mit seinen Nachbarn ringsherum, also als Blackbox. Was in der Kiste steckt, zeigt sie gerade nicht. Die interne Zerlegung entsteht erst in der Bausteinsicht.",
+   "Richtig: Die Whitebox zeigt nur, wie das Innere die versprochene Außenseite umsetzt. Bild Kaffeemaschine: Öffnet man das Gehäuse, darf dabei kein neuer Wasseranschluss auftauchen, der in der Anleitung nie erwähnt wurde. Sonst passen Blackbox und Whitebox nicht mehr zusammen.",
+   "Falsch: Heißt der Baustein in der Bausteinsicht „Bestellservice“ und in der Laufzeitsicht „OrderManager“, weiß niemand mehr sicher, ob es derselbe ist. Alle Sichten müssen dieselben Bausteine mit denselben Namen verwenden, sonst lassen sie sich nicht verknüpfen."
   ],
   "explanation": "Sichten beschreiben dasselbe System konsistent: Die Whitebox hält sich an die Blackbox, die Verteilungssicht ordnet Bausteine Artefakten und Artefakte Knoten zu. Fallen: abweichende Bausteine oder Namen je Sicht, Sichten als Ersatz füreinander und eine Kontextsicht, die Zerlegung festlegt."
  },
@@ -9930,11 +9930,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Verständlichkeit hängt davon ab, wer liest. Deshalb beurteilt die Zielgruppe, ob die Dokumentation verständlich ist, und die Aussage ist richtig.",
-   "Korrektheit heißt, dass die Dokumentation mit dem System übereinstimmt, nicht dass sie jede Ebene abdeckt. Die Aussage ist falsch.",
-   "Form, Inhalt und Detailgrad richten sich nach der Zielgruppe, weil unterschiedliche Leser:innen Unterschiedliches brauchen. Die Aussage ist deshalb richtig.",
-   "Angemessen bedeutet, nur so viel zu dokumentieren wie nötig. Das passt zum Qualitätsmerkmal Angemessenheit, deshalb ist die Aussage richtig.",
-   "Der Autor kennt das System zu gut, um die Verständlichkeit für andere zu beurteilen. Das kann die Zielgruppe am besten, deshalb ist die Aussage falsch."
+   "Ob eine Bedienungsanleitung verständlich ist, merkt der Käufer, nicht der Ingenieur. Genauso beurteilt die Zielgruppe, ob die Dokumentation für sie verständlich ist. Die Aussage ist richtig.",
+   "Korrekt heißt: Die Doku stimmt mit dem System überein. Eine kurze Übersicht kann völlig korrekt sein, eine sehr tiefe Beschreibung kann voller veralteter Angaben stecken. Tiefe und Korrektheit sind zwei verschiedene Dinge. Die Aussage ist falsch.",
+   "Das Management braucht eine Seite Überblick, die Entwicklung Schnittstellendetails, der Betrieb die Verteilung. Deshalb richten sich Form, Inhalt und Detailgrad nach der Zielgruppe. Die Aussage ist richtig.",
+   "Angemessen heißt: Alles, was die Leser brauchen, steht drin, aber nichts darüber hinaus. Eine Beschreibung jeder einzelnen Methode wäre zu viel, eine leere Bausteinsicht zu wenig. Die Aussage ist richtig.",
+   "Wer das System selbst gebaut hat, versteht auch lückenhafte Texte, weil er das Fehlende im Kopf ergänzt. Ob andere die Doku verstehen, kann er deshalb schlecht beurteilen. Das kann die Zielgruppe am besten. Die Aussage ist falsch."
   ],
   "explanation": "Gute Dokumentation ist verständlich (beurteilt von der Zielgruppe), korrekt, effizient, angemessen und wartbar. Korrektheit heißt Übereinstimmung mit dem System, nicht Detailtiefe; Form, Inhalt und Detailgrad richten sich an der Zielgruppe aus."
  }
