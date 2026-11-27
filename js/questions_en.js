@@ -1386,12 +1386,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: A business function in one building block used by others. It is not an aspect that many building blocks must themselves regulate.",
-   "Correct: All building blocks write logs; format, levels and content should be uniform.",
-   "Wrong: A frequently used business data model is a shared domain building block, but not a cross-cutting topic.",
-   "Correct: How values are loaded, overridden and validated affects many building blocks and needs uniform rules.",
-   "Correct: Languages, formats and character sets affect all building blocks that output texts or values.",
-   "Wrong: A business rule with local scope. Only a system-wide validation strategy would be cross-cutting."
+   "Wrong: Rule of thumb: a cross-cutting topic is something almost every building block has to deal with itself. The shipping cost calculation, by contrast, is solved in one place and merely called by several dialogs. That is a normal domain building block that is used often.",
+   "Correct: Every building block writes logs, so every one has to deal with logging somehow. Without shared rules, one logs as text, another as JSON and a third not at all. That is why format, levels and content are defined once for all.",
+   "Wrong: “Customer” is a domain data model. Many read it, but none has to implement “customer” itself. Used a lot does not mean cross-cutting. Cross-cutting is an aspect every building block has to handle itself, such as logging or error handling.",
+   "Correct: Almost every building block has settings, e.g. addresses, thresholds or timeouts. How they are loaded, overridden and validated should be the same everywhere, otherwise each building block has its own solution.",
+   "Correct: Every building block that displays texts, dates or amounts has to deal with language and format, e.g. 1.000,00 € or $1,000.00. That has to be solved uniformly.",
+   "Wrong: This validation only concerns the order module, i.e. a single place. Cross-cutting would be the overarching question of how all building blocks validate input and report errors."
   ],
   "explanation": "Cross-cutting topics affect many building blocks equally and are usually technical or qualitative in nature (internationalization, logging, configurability). Business calculations, validations and entities belong in functionally cut building blocks, even if several use them."
  },
@@ -1411,12 +1411,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: Libraries, legacy systems or fixed technologies then shape the structure; bottom-up takes these details into account early.",
-   "Wrong: Swapped. Top-down is close to the stakeholders in domain terms and interface-oriented, bottom-up is developer-friendly.",
-   "Correct: These are typical disadvantages because the details only enter the design late.",
-   "Wrong: That is an advantage of bottom-up. Top-down delivers integrable results only late.",
-   "Wrong: The approaches are combined and applied iteratively; the direction can change depending on the state of knowledge.",
-   "Correct: Without the big picture the “what for?” is missing, and existing parts shape the structure and increase coupling."
+   "Correct: Picture building a house: bottom-up means starting with existing prefabricated parts, e.g. a bought kitchen and standard windows, and assembling the house from them. That fits when a lot of existing material has to be used, e.g. libraries, legacy systems or a fixed framework.",
+   "Wrong: Swapped. Top-down starts with the big picture and the stakeholders' questions (what should the house deliver?). Bottom-up starts with the parts, which is closer to developers.",
+   "Correct: Whoever first plans the whole floor plan only notices late whether the parts really fit together (late integration). And they easily overlook that the kitchen could be bought ready-made.",
+   "Wrong: That is an advantage of bottom-up: a single part can be built and tested immediately. Top-down has only plans for a long time and delivers executable parts late.",
+   "Wrong: The directions are combined and switched depending on what you know. You can start with prefabricated parts and then reconcile the overall plan from the top. Signal word: “cannot”.",
+   "Correct: Whoever just starts with prefabricated parts has no big picture: what is the whole thing actually being built for? And the existing parts determine the structure instead of the other way round. That easily leads to tight coupling to these parts."
   ],
   "explanation": "Top-down = from the whole to the parts (stakeholder-near, late integration); bottom-up = assembling from existing parts (developer-near, quick feedback, risk of lacking orientation and tight coupling). Trap: swapping the advantages."
  },
@@ -1953,11 +1953,11 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: The facade adds a convenient access path to the subsystem; direct access is not technically prevented.",
-   "Wrong: This describes the proxy. The facade has a different, usually simpler interface than the classes behind it.",
-   "Correct: The facade reduces complexity and client dependencies on the subsystem. Whether direct access is allowed is an additional rule.",
-   "Wrong: This describes strategy. The facade bundles calls but does not exchange behavioral variants.",
-   "Wrong: This describes the adapter. The facade defines a new, simpler interface without fulfilling a given target contract."
+   "Wrong: Picture a hotel: the facade is like the reception desk, through which you can conveniently order a taxi, the restaurant and a wake-up call. You may still call the restaurant yourself. The facade adds convenient access; it does not technically block the direct route.",
+   "Wrong: That is the proxy, like a bouncer: it has the same “door” as the original and decides who may enter. The facade, by contrast, has its own, usually simpler interface than the classes behind it.",
+   "Correct: The reception desk bundles many services behind simple access, and guests do not have to know every department. Whether you may still call directly is an additional rule that the facade itself does not define.",
+   "Wrong: That is strategy: an algorithm is swapped at runtime, e.g. different sorting methods. The facade only bundles calls; it does not swap behaviour.",
+   "Wrong: That is the adapter, like a travel plug: the client expects a certain socket, and the adapter fits what exists to it. The facade, by contrast, invents a new, simpler interface without fulfilling a given target contract."
   ],
   "explanation": "The facade offers simplified, uniform access to a subsystem. It does not adapt its interface to a target contract (adapter), does not control access (proxy) and does not exchange algorithms (strategy). Direct access to the subsystem remains possible."
  },
@@ -2049,12 +2049,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Quite the opposite: the same term may be modelled differently in different contexts; each context has its own model.",
-   "Correct: The cut follows the domain, not the technical layering. This results in vertical slices.",
-   "Correct: A bounded context delimits a model with its domain language in which the terms are unambiguous.",
-   "Wrong: Layers are a technical division, bounded contexts a domain one. The two partitionings are orthogonal.",
-   "Wrong: The delimitation is a domain structuring decision. Implementation as modules of one application is equally possible.",
-   "Correct: Because terms may be modelled differently, data and meanings must be mapped at context boundaries."
+   "Wrong: Quite the opposite. Example: for sales, a “customer” is someone with contact details and interests; for accounting, someone with bank details and open invoices. Each bounded context may have its own model of “customer”. Signal word: “identically”.",
+   "Correct: The “Order” context has its own UI, logic and data. So it cuts vertically through the technical layers, because the cut follows the domain.",
+   "Correct: Within accounting, “account” always means the same thing. In another context, e.g. login, “account” can mean something completely different, namely a user account. The bounded context is the boundary within which terms are unambiguous.",
+   "Wrong: Layers structure technically (horizontally), bounded contexts by domain (vertically). The two divisions run across each other.",
+   "Wrong: A bounded context is a domain boundary, not a deployment requirement. It can also be implemented as a module within a single application. Signal word: “must”.",
+   "Correct: If sales sends a “customer” to accounting, someone has to translate: which fields does accounting need, and what are they called there? This translation at the boundary is normal and intended."
   ],
   "explanation": "Bounded context = domain-delimited model with its own domain language. It cuts across layers, need not be a microservice, and translation happens at its boundaries. Traps: enterprise-wide uniform terms, equating it with layers."
  },
@@ -2093,10 +2093,10 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: Access control is the task of the proxy. The adapter only adapts the interface.",
-   "Wrong: This describes the decorator. The adapter changes the interface, not the functionality.",
-   "Correct: With the adapter the client determines the expected interface, with the facade the provider defines a convenient interface.",
-   "Wrong: The roles are swapped: bundling and simplifying is the facade task, adapting that of the adapter."
+   "Wrong: Access control is the proxy's job, like a bouncer in front of the original. The adapter only adapts the interface, like a travel plug.",
+   "Wrong: That describes the decorator, like gift wrapping that adds something without changing the content. The adapter changes the shape of the interface, not the scope of functionality.",
+   "Correct: Memory aid: with the adapter, the socket is already given and the travel plug fits the device to it. So the client determines the interface. With the facade, the provider builds a new, convenient “reception desk” in front of a complicated subsystem.",
+   "Wrong: The roles are swapped: bundling and simplifying (reception desk) is the facade, adapting (travel plug) is the adapter."
   ],
   "explanation": "The adapter fulfills a target interface expected by the client on the basis of an existing, different interface. The facade instead defines a new, simplified interface for a subsystem. Both are structurally wrappers; the difference is intent. Access control (proxy) and dynamic extension (decorator) are other patterns."
  },
@@ -2206,11 +2206,11 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: The number does not limit the overall system. Through hierarchical decomposition a system can contain many more building blocks overall.",
-   "Wrong: The number concerns comprehensibility per level of consideration, not an upper limit for interface operations.",
-   "Correct: Short-term memory grasps only a few elements at once; hence one structures hierarchically. It is a rule of thumb, not a hard limit.",
-   "Wrong: The number comes from cognitive psychology and concerns elements in short-term memory, not team size.",
-   "Wrong: It is a rule of thumb that is itself not considered universal. More sub-building blocks can be justified."
+   "Wrong: The number applies per level, not to the whole system. Picture a book with perhaps 7 chapters, each chapter with 7 sections, each section with 7 paragraphs, hundreds of paragraphs in total. Still, each level stays manageable.",
+   "Wrong: The number concerns how many elements can be overseen at once on one level of presentation. It is not an upper limit for the operations of an interface.",
+   "Correct: Our short-term memory can only hold about 7 things at once. That is why we decompose hierarchically: on each level, e.g. in a building block diagram, only a manageable number of elements should appear. It is a rule of thumb, not a hard limit.",
+   "Wrong: The number comes from cognitive psychology and concerns how much we can hold in our heads at once. It has nothing to do with team size.",
+   "Wrong: 7±2 is a rule of thumb, not a law of nature. More sub-building blocks can be well justified. Signal word: “demonstrably”."
   ],
   "explanation": "Miller’s number (7±2) is a rule of thumb for comprehensibility per level and an argument for hierarchical decomposition. It is not a hard limit for modules, operations or team size."
  },
@@ -2371,10 +2371,10 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: It is not durability that is relaxed but consistency between replicas. Persistent storage remains a goal.",
-   "Wrong: Terms swapped: ACID characterizes classic relational systems, BASE many distributed NoSQL stores.",
-   "Correct: Replicas converge only after some time (eventual consistency). Availability takes precedence over immediate consistency.",
-   "Wrong: BASE relaxes consistency and isolation guarantees in favor of availability and scalability."
+   "Wrong: What is relaxed is not durability but consistency between the copies. What has been acknowledged as stored stays stored. Only not all copies see the same state immediately.",
+   "Wrong: Swapped. ACID is the classic model of relational databases, BASE that of many distributed NoSQL stores. Memory aid: ACID as in a bank transfer (correct everywhere immediately), BASE as in like counters on social networks (catches up eventually).",
+   "Correct: Picture like counters on a social network. For a short time one user sees 100 likes, another already 101; eventually the copies catch up (eventual consistency). In return, the service stays reachable even when individual servers fail.",
+   "Wrong: It is the other way round: BASE relaxes consistency and isolation to stay available and scalable. The strict guarantees are offered by ACID."
   ],
   "explanation": "BASE (basically available, soft state, eventually consistent) puts availability above immediate consistency. The application must tolerate temporarily inconsistent reads. BASE is neither stricter than ACID nor tied to NoSQL, and it does not fundamentally give up durability."
  },
@@ -2391,11 +2391,11 @@ const QUESTIONS_EN = {
    0
   ],
   "optExpl": [
-   "Correct: Either requests are rejected (consistency) or answered with possibly stale data (availability). Without a partition the conflict does not arise.",
-   "Wrong: This describes an extension (PACELC). CAP concerns behavior during a partition.",
-   "Wrong: Redundancy reduces failures but does not remove the trade-off during a partition.",
-   "Wrong: The conflict exists only during a partition; in normal operation consistency and availability are achievable.",
-   "Wrong: Partitions inevitably occur in networks; partition tolerance is therefore not an optional property."
+   "Correct: Picture two bank branches keeping the same ledger and syncing it by phone. If the line fails (partition), each branch has to choose: turn customers away until the line works again (consistency), or give information that may be outdated (availability). As long as the line works, this conflict does not exist.",
+   "Wrong: The trade-off between latency and consistency in normal operation is described by the extension PACELC. CAP only concerns behaviour while a partition exists.",
+   "Wrong: More copies and redundancy make failures rarer. But if the line between the branches is cut, no redundancy helps: you still have to choose between turning customers away and possibly outdated information.",
+   "Wrong: That is the common but imprecise short form “pick two out of three”. The conflict only exists during a partition. In normal operation, consistency and availability can be achieved at the same time.",
+   "Wrong: In a network, connections fail at some point; that cannot be opted out of. Partition tolerance is therefore mandatory for a distributed system, not a choice."
   ],
   "explanation": "Network partitions cannot be ruled out in distributed systems. When one occurs, one must choose between consistency and availability; without a partition both are possible. Typical traps: CA as a real option, redundancy as a solution and confusion with the latency/consistency trade-off (PACELC)."
  },
@@ -2570,12 +2570,12 @@ const QUESTIONS_EN = {
    "Rules on multilingual texts and formats in all dialogs."
   ],
   "rowExpl": [
-   "Business validation with local scope, belonging to exactly one building block.",
-   "A business function with a clear home in one building block; it is merely used, not implemented by many building blocks themselves.",
-   "Affects many building blocks equally and needs uniform rules.",
-   "Persistence is a classic cross-cutting topic with interactions with error handling and concurrency.",
-   "A shared business model, but no rule on how an aspect is to be implemented in all building blocks.",
-   "Internationalization affects every building block with output and must be solved uniformly."
+   "Rule of thumb: does almost every building block have to deal with this itself? Only the payment building block needs the IBAN check. That is a domain rule in one place, not a cross-cutting concept.",
+   "The discount calculation lives in one building block and is merely called by several dialogs. Used a lot does not mean cross-cutting. Not a cross-cutting concept.",
+   "Almost every building block has configuration values. So that not every one loads them differently, a shared rule is needed. That is a cross-cutting concept.",
+   "Every building block that stores data has to decide where a transaction begins and ends. This interacts with error handling and concurrency and has to be governed uniformly. A classic cross-cutting concept.",
+   "Many read the customer model, but none has to implement it itself. It is a shared domain model, not a rule for how an aspect is solved in all building blocks. Not a cross-cutting concept.",
+   "Every dialog displays texts and formats, e.g. a date as 27.11.2026 or 11/27/2026. That has to be solved the same way everywhere. A cross-cutting concept."
   ],
   "explanation": "A cross-cutting concept regulates how many building blocks implement an aspect uniformly. Business functions, data and rules with a clear home are not, even if several building blocks use or display them."
  },
@@ -2616,10 +2616,10 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: Fitness functions only check what can be measured automatically. Reviews and feedback remain necessary for aspects that cannot be automated.",
-   "Wrong: The order is reversed: fitness functions are derived from the quality goals and check their compliance.",
-   "Wrong: Evolutionary architecture grows step by step; fitness functions safeguard qualities during further development, not a frozen initial design.",
-   "Correct: Incremental development is combined with automated, repeatable checks that make deviations from quality goals visible early."
+   "Wrong: Fitness functions only check what can be measured automatically, e.g. “response time under 200 ms” or “domain logic does not import a database package”. Whether the architecture is understandable or fits the stakeholders' goals is measured by no test. Reviews and feedback remain necessary. Signal word: “unnecessary”.",
+   "Wrong: The order is the other way round. First the quality goal is fixed, e.g. “response time under 200 ms”. From it, the fitness function that checks it automatically is derived.",
+   "Wrong: Evolutionary means the architecture grows and changes step by step. Fitness functions act like smoke detectors: they go off when a change violates an important quality goal. They do not freeze an initial design.",
+   "Correct: The architecture may keep evolving. So that nothing important breaks along the way, automated checks run in the build pipeline, e.g. for response time or allowed dependencies. Like smoke detectors, they reveal problems early."
   ],
   "explanation": "Evolutionary architecture = incremental development + automated checks (fitness functions) for important qualities. Traps: fitness functions as a replacement for reviews or as the source of quality goals, confusing the approach with big design up front."
  },
@@ -2686,11 +2686,11 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: Many small operations increase the number of dependencies and often force call sequences (temporal coupling). Coupling does not decrease as a result.",
-   "Wrong: Swapped: remote calls are expensive and favor coarse granularity; locally, fine-grained calls are usually unproblematic.",
-   "Correct: A coarser call bundles several steps and saves network latency. The price is larger messages and less flexibility for users who need only a part.",
-   "Wrong: Completeness does not determine granularity. How many calls a use case needs and how expensive they are decides whether fine or coarse makes sense.",
-   "Wrong: Local calls cost nanoseconds to microseconds; remote ones involve network latency, serialization and possible failures. Local and remote calls do not behave identically."
+   "Wrong: Many small operations mean many dependencies, and they often have to be called in a certain order, e.g. first setName(), then setAddress(), then save(). That is additional temporal coupling. Coupling does not decrease as a result.",
+   "Wrong: Swapped. Picture shopping: if the shop is next door (local call), you can easily go five times. If it is 30 km away (remote call), you'd better get everything at once. Remote calls therefore speak for coarse granularity.",
+   "Correct: A coarse call such as “load order with all line items” saves many round trips over the network. The price: whoever only needs the order number still gets all line items delivered.",
+   "Wrong: An interface can be complete and still be cut inappropriately. Whether fine or coarse is better depends on how many calls a use case needs and how expensive each call is.",
+   "Wrong: A local call costs nanoseconds to microseconds, a remote one often milliseconds, plus serialization and possible network errors. Local and remote therefore behave very differently."
   ],
   "explanation": "Granularity is a trade-off: fine = flexible but many (for remote calls expensive) calls; coarse = fewer round trips but larger messages and less flexibility. Trap: local and remote calls are not equivalent."
  },

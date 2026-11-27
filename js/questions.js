@@ -1751,12 +1751,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Fachliche Funktion in einem Baustein, die von anderen genutzt wird. Sie ist kein Aspekt, den viele Bausteine selbst regeln müssen.",
-   "Richtig: Alle Bausteine schreiben Logs; Format, Ebenen und Inhalte sollten einheitlich sein.",
-   "Falsch: Ein fachliches Datenmodell, das häufig genutzt wird, ist ein gemeinsamer Fachbaustein, aber kein Querschnittsthema.",
-   "Richtig: Wie Werte geladen, überschrieben und validiert werden, betrifft viele Bausteine und braucht einheitliche Regeln.",
-   "Richtig: Sprachen, Formate und Zeichensätze betreffen alle Bausteine, die Texte oder Werte ausgeben.",
-   "Falsch: Fachliche Regel mit lokalem Geltungsbereich. Querschnittlich wäre nur eine systemweite Strategie für Validierung."
+   "Falsch: Faustregel: Ein Querschnittsthema muss fast jeder Baustein selbst irgendwie lösen. Die Versandkostenberechnung wird dagegen an einer Stelle gelöst und von mehreren Dialogen nur aufgerufen. Das ist ein normaler Fachbaustein, der oft genutzt wird.",
+   "Richtig: Jeder Baustein schreibt Logs, also muss jeder irgendwie Logging lösen. Ohne gemeinsame Regeln loggt einer als Text, einer als JSON und einer gar nicht. Deshalb legt man Format, Ebenen und Inhalte einmal für alle fest.",
+   "Falsch: „Kunde“ ist ein fachliches Datenmodell. Viele lesen es, aber keiner muss „Kunde“ selbst umsetzen. Viel genutzt heißt nicht querschnittlich. Querschnittlich ist ein Aspekt, den jeder Baustein selbst regeln muss, wie Logging oder Fehlerbehandlung.",
+   "Richtig: Fast jeder Baustein hat Einstellungen, z. B. Adressen, Grenzwerte oder Zeitlimits. Wie sie geladen, überschrieben und geprüft werden, sollte überall gleich sein, sonst hat jeder Baustein seine eigene Lösung.",
+   "Richtig: Jeder Baustein, der Texte, Datumswerte oder Beträge anzeigt, muss mit Sprache und Format umgehen, z. B. 1.000,00 € oder $1,000.00. Das muss einheitlich gelöst werden.",
+   "Falsch: Diese Validierung betrifft nur das Bestellmodul, also eine einzige Stelle. Querschnittlich wäre die übergreifende Frage, wie alle Bausteine Eingaben prüfen und Fehler melden."
   ],
   "explanation": "Querschnittsthemen betreffen viele Bausteine gleichermaßen und sind meist technischer oder qualitativer Natur (Internationalisierung, Protokollierung, Konfigurierbarkeit). Fachliche Berechnungen, Validierungen und Entitäten gehören dagegen in fachlich geschnittene Bausteine, auch wenn mehrere sie nutzen."
  },
@@ -1781,12 +1781,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Bibliotheken, Altsysteme oder gesetzte Technologien prägen dann die Struktur; Bottom-up berücksichtigt diese Details früh.",
-   "Falsch: Vertauscht. Top-down ist fachlich nah an Stakeholdern und schnittstellenorientiert, Bottom-up entwicklerfreundlich.",
-   "Richtig: Das sind typische Nachteile, weil die Details erst spät in den Entwurf einfließen.",
-   "Falsch: Das ist ein Vorteil von Bottom-up. Top-down liefert erst spät integrierbare Ergebnisse.",
-   "Falsch: Die Ansätze werden kombiniert und iterativ eingesetzt; die Richtung kann je nach Wissensstand wechseln.",
-   "Richtig: Ohne Gesamtbild fehlt das „Wozu?“, und vorhandene Teile prägen die Struktur und erhöhen die Kopplung."
+   "Richtig: Bild Hausbau: Bottom-up heißt, mit vorhandenen Fertigteilen anzufangen, z. B. einer gekauften Küche und Standardfenstern, und daraus das Haus zusammenzusetzen. Das passt, wenn viel Vorhandenes genutzt werden muss, z. B. Bibliotheken, Altsysteme oder ein gesetztes Framework.",
+   "Falsch: Vertauscht. Top-down beginnt mit dem Gesamtbild und den Fragen der Stakeholder (Was soll das Haus leisten?). Bottom-up beginnt bei den Bauteilen, das liegt Entwicklern näher.",
+   "Richtig: Wer zuerst den ganzen Grundriss plant, merkt erst spät, ob die Teile wirklich zusammenpassen (späte Integration). Und er übersieht leicht, dass es die Küche schon fertig zu kaufen gäbe.",
+   "Falsch: Das ist ein Vorteil von Bottom-up: Ein einzelnes Bauteil kann man sofort bauen und testen. Top-down hat lange nur Pläne und liefert erst spät lauffähige Teile.",
+   "Falsch: Die Richtungen werden kombiniert und je nach Wissensstand gewechselt. Man kann mit Fertigteilen beginnen und dann von oben den Gesamtplan abgleichen. Signalwort: „nicht mehr“.",
+   "Richtig: Wer nur mit Fertigteilen loslegt, hat kein Gesamtbild: Wozu wird das Ganze eigentlich gebaut? Und die vorhandenen Teile bestimmen die Struktur statt umgekehrt. Dadurch entsteht leicht enge Kopplung an diese Teile."
   ],
   "explanation": "Top-down = vom Ganzen zu den Teilen (stakeholdernah, späte Integration); Bottom-up = aus Vorhandenem zusammensetzen (entwicklernah, schnelles Feedback, Gefahr fehlender Orientierung und enger Kopplung). Falle: Vorteile vertauschen."
  },
@@ -2527,11 +2527,11 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Die Fassade ergänzt das Subsystem um einen bequemen Zugang; ein direkter Zugriff wird dadurch nicht technisch unterbunden.",
-   "Falsch: Das beschreibt den Proxy. Die Fassade hat eine andere, meist einfachere Schnittstelle als die dahinterliegenden Klassen.",
-   "Richtig: Die Fassade reduziert Komplexität und Abhängigkeiten der Clients vom Subsystem. Ob direkter Zugriff erlaubt ist, ist eine zusätzliche Regel.",
-   "Falsch: Das beschreibt Strategy. Die Fassade bündelt Aufrufe, tauscht aber keine Verhaltensvarianten aus.",
-   "Falsch: Das beschreibt den Adapter. Die Fassade definiert eine neue, einfachere Schnittstelle, ohne einen vorgegebenen Zielvertrag zu erfüllen."
+   "Falsch: Bild Hotel: Die Fassade ist wie die Rezeption, über die man Taxi, Restaurant und Weckruf bequem bestellen kann. Man darf trotzdem selbst im Restaurant anrufen. Die Fassade ergänzt einen bequemen Zugang, sie sperrt den direkten Weg nicht technisch ab.",
+   "Falsch: Das ist der Proxy, wie ein Türsteher: Er hat dieselbe „Tür“ wie das Original und entscheidet, wer hinein darf. Die Fassade hat dagegen eine eigene, meist einfachere Schnittstelle als die Klassen dahinter.",
+   "Richtig: Die Rezeption bündelt viele Dienste hinter einem einfachen Zugang, und Gäste müssen nicht jede Abteilung einzeln kennen. Ob man trotzdem direkt anrufen darf, ist eine zusätzliche Regel, die die Fassade nicht selbst festlegt.",
+   "Falsch: Das ist Strategy: Man tauscht einen Algorithmus zur Laufzeit aus, z. B. verschiedene Sortierverfahren. Die Fassade bündelt nur Aufrufe, sie tauscht kein Verhalten aus.",
+   "Falsch: Das ist der Adapter, wie ein Reisestecker: Der Client erwartet eine bestimmte Steckdose, und der Adapter passt das Vorhandene daran an. Die Fassade erfindet dagegen eine neue, einfachere Schnittstelle, ohne einen vorgegebenen Zielvertrag zu erfüllen."
   ],
   "explanation": "Die Fassade bietet einen vereinfachten, einheitlichen Zugang zu einem Subsystem. Sie ändert nicht dessen Schnittstelle zugunsten eines Zielvertrags (Adapter), kontrolliert keinen Zugriff (Proxy) und tauscht keine Algorithmen aus (Strategy). Der direkte Zugriff auf das Subsystem bleibt möglich."
  },
@@ -2644,12 +2644,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Gerade das Gegenteil: Derselbe Begriff darf in verschiedenen Contexts unterschiedlich modelliert sein; jeder Context hat sein eigenes Modell.",
-   "Richtig: Der Schnitt folgt der Fachlichkeit, nicht der technischen Schichtung. Dadurch entstehen vertikale Schnitte.",
-   "Richtig: Ein Bounded Context grenzt ein Modell samt Fachsprache ab, in dem die Begriffe eindeutig sind.",
-   "Falsch: Schichten sind technische Gliederung, Bounded Contexts fachliche. Beide Aufteilungen stehen orthogonal zueinander.",
-   "Falsch: Die Abgrenzung ist eine fachliche Strukturentscheidung. Umsetzung als Module einer Anwendung ist ebenso möglich.",
-   "Richtig: Weil Begriffe unterschiedlich modelliert sein dürfen, müssen Daten und Bedeutungen an Context-Grenzen abgebildet werden."
+   "Falsch: Gerade das Gegenteil. Beispiel: Für den Vertrieb ist ein „Kunde“ jemand mit Kontaktdaten und Interessen, für die Buchhaltung jemand mit Bankverbindung und offenen Rechnungen. Jeder Bounded Context darf sein eigenes Modell von „Kunde“ haben. Signalwort: „identisch“.",
+   "Richtig: Der Context „Bestellung“ hat eigene Oberfläche, Logik und Daten. Er schneidet also senkrecht durch die technischen Schichten, weil der Schnitt der Fachlichkeit folgt.",
+   "Richtig: Innerhalb der Buchhaltung bedeutet „Konto“ immer dasselbe. In einem anderen Context, z. B. beim Login, kann „Konto“ etwas ganz anderes heißen, nämlich ein Benutzerkonto. Der Bounded Context ist die Grenze, innerhalb der die Begriffe eindeutig sind.",
+   "Falsch: Schichten gliedern technisch (waagerecht), Bounded Contexts fachlich (senkrecht). Beide Aufteilungen laufen quer zueinander.",
+   "Falsch: Ein Bounded Context ist eine fachliche Grenze, keine Vorgabe für das Deployment. Man kann ihn auch als Modul innerhalb einer einzigen Anwendung umsetzen. Signalwort: „muss“.",
+   "Richtig: Schickt der Vertrieb einen „Kunden“ an die Buchhaltung, muss jemand übersetzen: Welche Felder braucht die Buchhaltung, und wie heißen sie dort? Diese Übersetzung an der Grenze ist normal und gewollt."
   ],
   "explanation": "Bounded Context = fachlich abgegrenztes Modell mit eigener Fachsprache. Er verläuft quer zu Schichten, muss kein Microservice sein, und an seinen Grenzen wird übersetzt. Fallen: unternehmensweit einheitliche Begriffe, Gleichsetzung mit Schichten."
  },
@@ -2699,10 +2699,10 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Zugriffskontrolle ist die Aufgabe des Proxys. Der Adapter passt nur die Schnittstelle an.",
-   "Falsch: Das beschreibt den Decorator. Der Adapter ändert die Schnittstelle, nicht den Funktionsumfang.",
-   "Richtig: Beim Adapter bestimmt der Client die erwartete Schnittstelle, bei der Fassade bestimmt der Anbieter eine bequeme Schnittstelle.",
-   "Falsch: Die Rollen sind vertauscht: Bündeln und Vereinfachen ist die Aufgabe der Fassade, Anpassen die des Adapters."
+   "Falsch: Zugriffskontrolle ist die Aufgabe des Proxys, wie ein Türsteher vor dem Original. Der Adapter passt nur die Schnittstelle an, wie ein Reisestecker.",
+   "Falsch: Das beschreibt den Decorator, wie eine Geschenkverpackung, die etwas hinzufügt, ohne den Inhalt zu ändern. Der Adapter ändert die Form der Schnittstelle, nicht den Funktionsumfang.",
+   "Richtig: Merkhilfe: Beim Adapter ist die Steckdose schon vorgegeben, und der Reisestecker passt das Gerät daran an. Der Client bestimmt also die Schnittstelle. Bei der Fassade baut der Anbieter eine neue, bequeme „Rezeption“ vor ein kompliziertes Subsystem.",
+   "Falsch: Die Rollen sind vertauscht: Bündeln und Vereinfachen (Rezeption) ist die Fassade, Anpassen (Reisestecker) ist der Adapter."
   ],
   "explanation": "Der Adapter erfüllt eine vom Client erwartete Zielschnittstelle auf Basis einer vorhandenen, abweichenden Schnittstelle. Die Fassade definiert dagegen eine neue, vereinfachte Schnittstelle für ein Subsystem. Beide sind strukturell Hüllen; Unterschied ist die Absicht. Zugriffskontrolle (Proxy) und dynamische Erweiterung (Decorator) sind andere Muster."
  },
@@ -2857,11 +2857,11 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Die Zahl begrenzt nicht das Gesamtsystem. Durch hierarchische Zerlegung kann ein System insgesamt viel mehr Bausteine enthalten.",
-   "Falsch: Die Zahl betrifft die Überschaubarkeit je Betrachtungsebene, keine Obergrenze für Schnittstellenoperationen.",
-   "Richtig: Das Kurzzeitgedächtnis erfasst nur wenige Elemente gleichzeitig; daher gliedert man hierarchisch. Es ist eine Faustregel, kein harter Grenzwert.",
-   "Falsch: Die Zahl stammt aus der Kognitionspsychologie und betrifft Elemente im Kurzzeitgedächtnis, nicht die Teamgröße.",
-   "Falsch: Es handelt sich um eine Faustregel, die selbst nicht als universell gilt. Mehr Unterbausteine können begründet sein."
+   "Falsch: Die Zahl gilt pro Ebene, nicht für das ganze System. Bild: Ein Buch hat vielleicht 7 Kapitel, jedes Kapitel 7 Abschnitte, jeder Abschnitt 7 Absätze, insgesamt also Hunderte Absätze. Trotzdem bleibt jede Ebene überschaubar.",
+   "Falsch: Die Zahl betrifft, wie viele Elemente man auf einer Darstellungsebene gleichzeitig überblicken kann. Sie ist keine Obergrenze für die Operationen einer Schnittstelle.",
+   "Richtig: Unser Kurzzeitgedächtnis kann nur etwa 7 Dinge gleichzeitig behalten. Deshalb zerlegt man hierarchisch: Auf jeder Ebene, z. B. in einem Bausteindiagramm, sollen nur überschaubar viele Elemente stehen. Es ist eine Faustregel, kein harter Grenzwert.",
+   "Falsch: Die Zahl kommt aus der Kognitionspsychologie und betrifft, wie viel man gleichzeitig im Kopf behält. Mit der Teamgröße hat sie nichts zu tun.",
+   "Falsch: 7±2 ist eine Faustregel, kein Naturgesetz. Mehr Unterbausteine können gut begründet sein. Signalwort: „nachweislich“."
   ],
   "explanation": "Die Millersche Zahl (7±2) ist eine Faustregel zur Überschaubarkeit je Ebene und ein Argument für hierarchische Zerlegung. Sie ist keine harte Grenze für Module, Operationen oder Teamgröße."
  },
@@ -3077,10 +3077,10 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Nicht Dauerhaftigkeit wird gelockert, sondern die Konsistenz zwischen Replikaten. Persistente Speicherung bleibt Ziel.",
-   "Falsch: Begriffe vertauscht: ACID prägt klassische relationale Systeme, BASE viele verteilte NoSQL-Speicher.",
-   "Richtig: Replikate gleichen sich erst nach einiger Zeit an (eventual consistency). Verfügbarkeit hat Vorrang vor sofortiger Konsistenz.",
-   "Falsch: BASE lockert Konsistenz- und Isolationsgarantien zugunsten von Verfügbarkeit und Skalierbarkeit."
+   "Falsch: Gelockert wird nicht die Dauerhaftigkeit, sondern die Konsistenz zwischen den Kopien. Was bestätigt gespeichert wurde, bleibt gespeichert. Nur sehen nicht alle Kopien sofort denselben Stand.",
+   "Falsch: Vertauscht. ACID ist das klassische Modell relationaler Datenbanken, BASE das vieler verteilter NoSQL-Speicher. Merkhilfe: ACID wie bei einer Banküberweisung (sofort überall korrekt), BASE wie bei Like-Zählern in sozialen Netzwerken (gleicht sich irgendwann an).",
+   "Richtig: Bild: Like-Zähler in einem sozialen Netzwerk. Für kurze Zeit sieht ein Nutzer 100 Likes, ein anderer schon 101, irgendwann gleichen sich die Kopien an (Eventual Consistency). Dafür bleibt der Dienst erreichbar, auch wenn einzelne Server ausfallen.",
+   "Falsch: Es ist umgekehrt: BASE lockert Konsistenz und Isolation, um verfügbar und skalierbar zu bleiben. Die strengen Garantien bietet ACID."
   ],
   "explanation": "BASE (basically available, soft state, eventually consistent) stellt Verfügbarkeit über sofortige Konsistenz. Die Anwendung muss zeitweise inkonsistente Lesewerte tolerieren. BASE ist weder strenger als ACID noch an NoSQL gebunden, und es verzichtet nicht grundsätzlich auf Dauerhaftigkeit."
  },
@@ -3103,11 +3103,11 @@ const QUESTIONS = [
    0
   ],
   "optExpl": [
-   "Richtig: Entweder werden Anfragen abgelehnt (Konsistenz) oder mit eventuell veralteten Daten beantwortet (Verfügbarkeit). Ohne Partition entfällt der Konflikt.",
-   "Falsch: Das beschreibt eine Erweiterung (PACELC). CAP betrifft das Verhalten während einer Partition.",
-   "Falsch: Redundanz verringert Ausfälle, hebt aber den Zielkonflikt während einer Partition nicht auf.",
-   "Falsch: Der Konflikt besteht nur während einer Partition; im Normalbetrieb sind Konsistenz und Verfügbarkeit erreichbar.",
-   "Falsch: Partitionen treten im Netz unvermeidlich auf; Partitionstoleranz ist deshalb keine wählbare Eigenschaft."
+   "Richtig: Bild: Zwei Filialen führen dasselbe Kontobuch und gleichen es per Telefon ab. Fällt die Leitung aus (Partition), muss jede Filiale wählen: Kunden abweisen, bis die Leitung wieder geht (Konsistenz), oder Auskunft geben, die vielleicht veraltet ist (Verfügbarkeit). Solange die Leitung funktioniert, gibt es diesen Konflikt nicht.",
+   "Falsch: Den Zielkonflikt zwischen Latenz und Konsistenz im Normalbetrieb beschreibt die Erweiterung PACELC. CAP betrifft nur das Verhalten, während eine Partition besteht.",
+   "Falsch: Mehr Kopien und Redundanz machen Ausfälle seltener. Ist aber die Leitung zwischen den Filialen gekappt, hilft keine Redundanz: Man muss trotzdem zwischen Abweisen und möglicherweise veralteter Auskunft wählen.",
+   "Falsch: Das ist die verbreitete, aber ungenaue Kurzform „wähle zwei von drei“. Der Konflikt besteht nur während einer Partition. Im Normalbetrieb sind Konsistenz und Verfügbarkeit gleichzeitig erreichbar.",
+   "Falsch: In einem Netzwerk fallen Verbindungen irgendwann aus, das kann man nicht abwählen. Partitionstoleranz ist für ein verteiltes System deshalb Pflicht, keine Wahl."
   ],
   "explanation": "Netzwerkpartitionen lassen sich in verteilten Systemen nicht ausschließen. Tritt eine auf, muss man zwischen Konsistenz und Verfügbarkeit wählen; ohne Partition sind beide möglich. Typische Fallen: CA als reale Option, Redundanz als Lösung und die Verwechslung mit dem Zielkonflikt Latenz/Konsistenz (PACELC)."
  },
@@ -3360,12 +3360,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Fachliche Validierung mit lokalem Geltungsbereich, gehört zu genau einem Baustein.",
-   "Fachliche Funktion mit klarem Zuhause in einem Baustein; sie wird nur genutzt, nicht von vielen Bausteinen selbst umgesetzt.",
-   "Betrifft viele Bausteine gleichermaßen und braucht einheitliche Regeln.",
-   "Persistenz ist ein klassisches Querschnittsthema mit Wechselwirkungen zu Fehlerbehandlung und Nebenläufigkeit.",
-   "Gemeinsames Fachmodell, aber keine Regel dafür, wie ein Aspekt in allen Bausteinen umzusetzen ist.",
-   "Internationalisierung betrifft jeden Baustein mit Ausgaben und muss einheitlich gelöst werden."
+   "Faustregel: Muss fast jeder Baustein das selbst lösen? Die IBAN-Prüfung braucht nur der Zahlungsbaustein. Das ist eine fachliche Regel an einer Stelle, kein Querschnittskonzept.",
+   "Die Rabattberechnung lebt in einem Baustein und wird von mehreren Dialogen nur aufgerufen. Viel genutzt heißt nicht querschnittlich. Kein Querschnittskonzept.",
+   "Fast jeder Baustein hat Konfigurationswerte. Damit nicht jeder sie anders lädt, braucht es eine gemeinsame Regel. Das ist ein Querschnittskonzept.",
+   "Jeder Baustein, der Daten speichert, muss entscheiden, wo eine Transaktion beginnt und endet. Das hängt mit Fehlerbehandlung und Nebenläufigkeit zusammen und muss einheitlich geregelt sein. Ein klassisches Querschnittskonzept.",
+   "Viele lesen das Kundenmodell, aber keiner muss es selbst umsetzen. Es ist ein gemeinsames Fachmodell, keine Regel dafür, wie ein Aspekt in allen Bausteinen gelöst wird. Kein Querschnittskonzept.",
+   "Jeder Dialog zeigt Texte und Formate an, z. B. ein Datum als 27.11.2026 oder 11/27/2026. Das muss überall gleich gelöst werden. Ein Querschnittskonzept."
   ],
   "explanation": "Ein Querschnittskonzept regelt, wie viele Bausteine einen Aspekt einheitlich umsetzen. Fachliche Funktionen, Daten und Regeln mit klarem Zuhause sind keine, auch wenn mehrere Bausteine sie nutzen oder anzeigen."
  },
@@ -3417,10 +3417,10 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Fitness-Funktionen prüfen nur das automatisiert Messbare. Reviews und Feedback bleiben für nicht automatisierbare Aspekte nötig.",
-   "Falsch: Die Reihenfolge ist umgekehrt: Aus den Qualitätszielen werden Fitness-Funktionen abgeleitet, die deren Einhaltung prüfen.",
-   "Falsch: Evolutionäre Architektur wächst schrittweise; Fitness-Funktionen sichern Qualitäten während der Weiterentwicklung, nicht einen eingefrorenen Anfangsentwurf.",
-   "Richtig: Schrittweise Entwicklung wird mit automatisierten, wiederholbaren Prüfungen kombiniert, die Abweichungen von Qualitätszielen früh sichtbar machen."
+   "Falsch: Fitness-Funktionen prüfen nur, was sich automatisch messen lässt, z. B. „Antwortzeit unter 200 ms“ oder „Fachlogik importiert kein Datenbankpaket“. Ob die Architektur verständlich ist oder zu den Zielen der Stakeholder passt, misst kein Test. Reviews und Feedback bleiben nötig. Signalwort: „entbehrlich“.",
+   "Falsch: Die Reihenfolge ist umgekehrt. Erst steht das Qualitätsziel fest, z. B. „Antwortzeit unter 200 ms“. Daraus leitet man die Fitness-Funktion ab, die das automatisch prüft.",
+   "Falsch: Evolutionär heißt: Die Architektur wächst und ändert sich schrittweise. Fitness-Funktionen wirken dabei wie Rauchmelder: Sie schlagen an, wenn eine Änderung ein wichtiges Qualitätsziel verletzt. Sie frieren keinen Anfangsentwurf ein.",
+   "Richtig: Die Architektur darf sich ständig weiterentwickeln. Damit dabei nichts Wichtiges kaputtgeht, laufen automatische Prüfungen in der Build-Pipeline mit, z. B. für Antwortzeit oder erlaubte Abhängigkeiten. Wie Rauchmelder zeigen sie Probleme früh an."
   ],
   "explanation": "Evolutionäre Architektur = schrittweise Weiterentwicklung + automatisierte Prüfungen (Fitness-Funktionen) für wichtige Qualitäten. Fallen: Fitness-Funktionen als Ersatz für Reviews oder als Quelle der Qualitätsziele, Ansatz mit Big-Design-Up-Front verwechseln."
  },
@@ -3503,11 +3503,11 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Viele kleine Operationen erhöhen die Zahl der Abhängigkeiten und erzwingen oft Aufrufreihenfolgen (zeitliche Kopplung). Die Kopplung sinkt dadurch nicht.",
-   "Falsch: Vertauscht: Entfernte Aufrufe sind teuer und sprechen für grobe Granularität; lokal sind feine Aufrufe meist unproblematisch.",
-   "Richtig: Ein gröberer Aufruf bündelt mehrere Schritte und spart Netzwerklatenz. Der Preis sind größere Nachrichten und weniger Flexibilität für Nutzer, die nur einen Teil brauchen.",
-   "Falsch: Vollständigkeit legt die Granularität nicht fest. Wie viele Aufrufe ein Anwendungsfall braucht und wie teuer sie sind, bestimmt, ob fein oder grob sinnvoll ist.",
-   "Falsch: Lokale Aufrufe kosten nur Nanosekunden bis Mikrosekunden; entfernte enthalten Netzwerklatenz, Serialisierung und mögliche Ausfälle. Lokal und entfernt verhalten sich nicht gleich."
+   "Falsch: Viele kleine Operationen bedeuten viele Abhängigkeiten, und oft muss man sie in einer bestimmten Reihenfolge aufrufen, z. B. erst setName(), dann setAdresse(), dann speichern(). Das ist zusätzliche zeitliche Kopplung. Die Kopplung sinkt dadurch nicht.",
+   "Falsch: Vertauscht. Bild Einkauf: Ist der Laden nebenan (lokaler Aufruf), kann man ruhig fünfmal gehen. Ist er 30 km entfernt (entfernter Aufruf), holt man besser alles auf einmal. Entfernte Aufrufe sprechen also für grobe Granularität.",
+   "Richtig: Ein grober Aufruf wie „Bestellung mit allen Positionen laden“ spart viele Hin- und Rückwege über das Netzwerk. Der Preis: Wer nur die Bestellnummer braucht, bekommt trotzdem alle Positionen mitgeliefert.",
+   "Falsch: Eine Schnittstelle kann vollständig sein und trotzdem unpassend geschnitten. Ob fein oder grob besser ist, hängt davon ab, wie viele Aufrufe ein Anwendungsfall braucht und wie teuer jeder Aufruf ist.",
+   "Falsch: Ein lokaler Aufruf kostet Nanosekunden bis Mikrosekunden, ein entfernter oft Millisekunden, dazu kommen Serialisierung und mögliche Netzwerkfehler. Lokal und entfernt verhalten sich also sehr unterschiedlich."
   ],
   "explanation": "Granularität ist ein Zielkonflikt: fein = flexibel, aber viele (bei entfernten Aufrufen teure) Aufrufe; grob = weniger Roundtrips, aber größere Nachrichten und weniger Flexibilität. Falle: Lokale und entfernte Aufrufe sind nicht gleichzusetzen."
  },
