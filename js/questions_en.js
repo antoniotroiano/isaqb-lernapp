@@ -736,7 +736,7 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: In ISO/IEC 25010 availability belongs to reliability, together with fault tolerance and recoverability. Security instead covers confidentiality, integrity and authenticity, among others – the mix-up comes from the CIA triad.",
+   "Wrong: In ISO/IEC 25010, availability belongs to reliability, together with fault tolerance and recoverability. Memory aid: reliability asks “does it run?”, security asks “who may access it?” (confidentiality, integrity, authenticity). The confusion comes from the CIA triad of IT security, which includes availability.",
    "Wrong: Tempting, because scaling often serves performance. In the 2023 edition, however, scalability belongs to flexibility; performance efficiency covers time behaviour, resource utilisation and capacity.",
    "Wrong: Modularity belongs to maintainability, together with reusability, analysability, modifiability and testability. Flexibility instead covers adaptability, scalability, installability and replaceability.",
    "Correct: In ISO/IEC 25010:2023 portability was renamed flexibility and extended by scalability. Scalability sits there alongside adaptability, installability and replaceability."
@@ -782,11 +782,11 @@ const QUESTIONS_EN = {
    "The system displays prices in either euros or US dollars."
   ],
   "rowExpl": [
-   "Takeover within 30 seconds describes how well the system copes with failures (reliability). It is not an offered function, so it is a quality requirement.",
-   "The reminder email is behavior the system offers, i.e. the WHAT. The time figure (24 hours) does not turn it into a quality requirement.",
+   "Test question: could this be offered as a menu item or button (WHAT the system does, functional)? Or does it describe how well, how fast, how securely or how changeably something works (HOW WELL, quality)? That another server takes over within 30 seconds is not a menu item; it describes how reliable the system is. So it is a quality requirement.",
+   "Trap: a number (24 hours) does not make it a quality. The reminder email is something the system does, i.e. the WHAT. So it is a functional requirement.",
    "Adding new languages without code changes describes how easily the system can be changed (modifiability). That is a property, not a function of its own, so a quality requirement.",
    "Entering an order without training in under 3 minutes is about how well the system can be learned (learnability). It concerns HOW WELL, not a function.",
-   "Displaying prices in euros or US dollars is an offered function, i.e. the WHAT. Mentioning numbers or currencies does not make it a quality requirement."
+   "Trap: currencies sound like a detail, but “show prices in euros or US dollars” is something the system does; it could be offered as a toggle. So it is a functional requirement."
   ],
   "explanation": "Functional (WHAT): reminder email and currency display – numbers in them do not make them a quality. Quality (HOW WELL): takeover within 30 s (reliability), new language without code change (modifiability), placing an order without training (learnability)."
  },
@@ -804,11 +804,11 @@ const QUESTIONS_EN = {
    "Unauthorized access to customer data is detected within 5 minutes."
   ],
   "rowExpl": [
-   "The trade fair date is an external mandate that limits the room for maneuver. It says nothing about how good the system should be, so it is a constraint.",
+   "Test question: is it given from outside and non-negotiable (constraint), or does it describe how good the system should be (quality requirement)? Picture building a house: the move-in date and building regulations are given; “well insulated” is a quality. The trade fair date in March is like the move-in date: given. So it is a constraint.",
    "Operating at the contractually bound partner is dictated by a contract and restricts the solution options. A constraint, not a required property.",
    "Integrating a new payment method in under two person-days describes how well the system can be changed (modifiability). That is required behavior, not an external mandate.",
    "The data protection rule to keep personal data within the EU comes from outside and is not negotiable. It is a constraint, not a quality requirement.",
-   "Detecting unauthorized access within 5 minutes describes how well the system delivers security. Here security is required behavior, not a mandate, so it is a quality requirement."
+   "Trap: the word security sounds like a requirement imposed from outside. But “detect unauthorised access within 5 minutes” describes how well the system should perform something, and it can be measured. So it is a quality requirement. A constraint would be, for example, “security product X must be used”."
   ],
   "explanation": "Constraints are external mandates: the trade fair date, the contractually bound data centre partner and the data protection rule on the EU. Quality requirements describe HOW WELL the system should perform: a payment method in under two person-days (modifiability) and detection of unauthorised access within 5 minutes (security). Trap: security here is required behaviour, not a mandate."
  },
@@ -1151,7 +1151,7 @@ const QUESTIONS_EN = {
    0
   ],
   "optExpl": [
-   "Correct: This is Conway's law: the structure of a system tends to mirror the communication structures of the organisation that builds it. Building block boundaries along department boundaries are a typical symptom.",
+   "Correct: That is Conway's law: a system mirrors the communication structures of the organisation that builds it. Well-known picture: if four teams work on a compiler, you get a four-pass compiler. Building block boundaries along department boundaries are exactly this symptom.",
    "Wrong: This describes Lehman's laws of software evolution: systems in use must adapt continuously or their usefulness declines. It has nothing to do with the relationship between organisation and system structure.",
    "Wrong: This is Brooks' law from “The Mythical Man-Month” about project staffing: new people need onboarding and increase communication overhead. Conway's law, by contrast, concerns system structure.",
    "Wrong: This is Gall's law about how complex systems come about. Conway's law, by contrast, concerns the relationship between the communication structure of the organization and the system structure."
@@ -4252,7 +4252,7 @@ const QUESTIONS_EN = {
   "rowExpl": [
    "The existing Oracle database is a technical mandate that restricts the solution space. It describes no desired function or quality, so it is a constraint.",
    "Approval by the change advisory board is an organizational mandate for every production release. It is imposed on the project and is not something the system does, so it is a constraint.",
-   "Missing cloud experience in the team is an organizational circumstance that limits solutions. It is given and not a desired property, so it is a constraint.",
+   "Trap: lack of cloud experience is not a requirement for the system but a circumstance in the team that cannot simply be changed. It limits which solutions make sense. So it is an organisational constraint.",
    "PDF export is a function users can use, i.e. a functional requirement. It is not an external mandate, so it counts as a requirement.",
    "The response time at the 95th percentile describes how well the system performs and is a quality requirement. The concrete number does not turn it into a constraint."
   ],
@@ -4272,10 +4272,10 @@ const QUESTIONS_EN = {
    "Customers can cancel a booking and receive a confirmation."
   ],
   "rowExpl": [
-   "That switching a provider affects at most one module describes how well the system can be changed (modifiability). It is about HOW WELL, not about a function.",
+   "Test question: menu item (WHAT) or quality (HOW WELL)? No user can click on the fact that switching providers affects at most one module. It describes how easily the system can be changed (modifiability). So it is a quality requirement.",
    "Creating roles and assigning permissions is an offered function, i.e. the WHAT. It describes no quality such as availability or modifiability and is therefore functional.",
    "Availability of 99.9% on a monthly average describes how well the system runs and is not a function. It is therefore a quality requirement.",
-   "Running on Android and iOS without modification describes portability and thus HOW WELL. It is not a function of its own for users.",
+   "Running on Android and iOS is not a menu item; it describes on which platforms the system runs without modification: portability (in ISO 25010:2023, flexibility). It is about HOW WELL, so it is a quality requirement.",
    "Cancelling a booking and receiving a confirmation is an offered function, i.e. the WHAT. A quality requirement would instead describe how well the system does so."
   ],
   "explanation": "Role management and cancellation are offered functions, i.e. WHAT the system does. Limited impact of switching the payment provider (modifiability), 99.9 % availability and running on Android and iOS (portability) describe HOW WELL the system performs."
@@ -4908,11 +4908,11 @@ const QUESTIONS_EN = {
    "“95% of searches in under 1 s” is already a complete scenario."
   ],
   "rowExpl": [
-   "A quality requirement should specify how its fulfilment is checked; otherwise it remains open whether it has been achieved. The statement is therefore correct.",
-   "A quality scenario describes the WHAT, i.e. the required quality, not the tactic used to achieve it. The tactic belongs to the solution, so the statement is wrong.",
-   "Even vague goals such as user-friendliness can be turned into measurable scenarios. The claim that this is impossible is therefore wrong.",
-   "When a metric becomes a target, it tends to be optimized for its own sake and says less about the actual quality (Goodhart). The statement is correct.",
-   "A response measure alone is not yet a complete scenario; context, stimulus and response are missing. The statement is therefore wrong."
+   "Example: nobody can tick off “the page loads quickly”. But “95% of page views complete in under 1 s in a load test with 500 users” can be, because the check is stated with it. Without a way to check, it remains open whether the requirement is met. The statement is true.",
+   "A scenario describes what is required, e.g. “if a server fails, the shop keeps running after 30 s”. How this is achieved, e.g. with a second server and automatic failover (tactic), belongs to the solution. The statement is false.",
+   "Example: “user-friendly” becomes “90% of new users complete an order without help in under 3 minutes”. Even vague goals can be translated into measurable scenarios this way. The statement is false.",
+   "Goodhart's law: when a measure becomes a target, it loses its value. Example: if “80% test coverage” is the target, teams write tests that execute lines but check nothing. The number rises, the quality does not. The statement is true.",
+   "“95% in under 1 s” is only the response measure. What is missing is under which circumstances (context, e.g. with 500 concurrent users), what happens (stimulus, e.g. a search is submitted) and what the system should do (response, e.g. show results). The statement is false."
   ],
   "explanation": "True: requirements should specify their verification method, and a metric turned into a target loses its meaningfulness (Goodhart). False: scenarios describe the WHAT, not the tactic; even usability can be formulated measurably; and a response measure alone is not yet a complete scenario – context, stimulus and response are missing."
  },
@@ -6094,10 +6094,10 @@ const QUESTIONS_EN = {
    "“It goes without saying that customer data has to be encrypted” – that is how the team thinks, without there being a requirement."
   ],
   "rowExpl": [
-   "The assumption is stated in the requirements document and confirmed with the business department. It is recorded and verifiable, so it is explicit, not implicit.",
+   "Test question: is it written down somewhere so that others can read and check it (explicit)? Or does everyone just silently think it (implicit)? This assumption is in the requirements document and has even been confirmed. So it is explicit.",
    "The shared time zone is an assumption the team makes silently and records nowhere. It is therefore implicit and can lead to misunderstandings.",
    "That the partner service retries calls itself is presupposed by the design but never mentioned. An unspoken precondition is implicit, not explicit.",
-   "Even a still open assumption is explicit as long as it is in the architecture documentation and can be checked. What matters is that it is recorded, not that it is certain.",
+   "Trap: the assumption has not been checked yet, but it is in the documentation. Explicit means written down, not proven. So it is an explicit statement.",
    "“It goes without saying” stands for knowledge everyone presupposes without a requirement or anyone writing it down. That is implicit and invites misunderstandings."
   ],
   "explanation": "Explicit is what is documented and verifiable, even if it is carried as an open assumption. Implicit is what everyone ‘just knows’ but nobody has recorded; this causes misunderstandings between those involved."
@@ -7230,11 +7230,11 @@ const QUESTIONS_EN = {
    "The team estimates that the load volume stays below 1000 requests per minute in the first year."
   ],
   "rowExpl": [
-   "The availability of the partner service is presumed in the design without being imposed from outside or substantiated. A presumed, unsecured fact is an assumption and should be verified.",
+   "Test question: is it given (constraint) or only presumed (assumption)? Picture this: “building regulations allow at most three storeys” is given; “it won't snow that much” is only presumed. Nobody has promised the partner service's 99.9% availability; the design merely assumes it. So it is an assumption that should be checked.",
    "That the company prescribes PostgreSQL is an external mandate. It is given and restricts the solution space, so it is a constraint and not an assumption.",
    "Fast user connections are presupposed by the design but neither imposed from outside nor substantiated. That is a presumed, unsecured fact and therefore an assumption.",
    "The legal obligation to store personal data in the EU is given and not negotiable. It restricts the solution space and is a constraint.",
-   "The team's estimate of the load volume is not secured but an assessment. It is presumed rather than given, so it is an assumption that should be recorded explicitly and verified."
+   "An estimate is always a presumption, even if it is well founded. Nobody guarantees that the load stays below 1000 requests per minute. So it is an assumption that should be recorded and monitored."
   ],
   "explanation": "An assumption is a presumed but not secured fact and should be recorded explicitly and verified. A constraint is given and restricts the solution space."
  },

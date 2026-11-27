@@ -925,7 +925,7 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Verfügbarkeit gehört in ISO/IEC 25010 zur Zuverlässigkeit, zusammen mit Fehlertoleranz und Wiederherstellbarkeit. Sicherheit (Security) umfasst dagegen u. a. Vertraulichkeit, Integrität und Authentizität – die Verwechslung entsteht durch das CIA-Dreieck.",
+   "Falsch: Verfügbarkeit gehört in ISO/IEC 25010 zur Zuverlässigkeit, zusammen mit Fehlertoleranz und Wiederherstellbarkeit. Merkhilfe: Zuverlässigkeit fragt „Läuft es?“, Sicherheit fragt „Wer darf ran?“ (Vertraulichkeit, Integrität, Authentizität). Die Verwechslung kommt vom CIA-Dreieck der IT-Sicherheit, in dem Verfügbarkeit vorkommt.",
    "Falsch: Naheliegend, weil Skalierung oft der Leistung dient. In der 2023-Fassung ist Skalierbarkeit aber der Flexibilität zugeordnet; Performanz umfasst Zeitverhalten, Ressourcennutzung und Kapazität.",
    "Falsch: Modularität gehört zur Wartbarkeit, zusammen mit u. a. Wiederverwendbarkeit, Analysierbarkeit, Modifizierbarkeit und Testbarkeit. Flexibilität umfasst dagegen Anpassbarkeit, Skalierbarkeit, Installierbarkeit und Ersetzbarkeit.",
    "Richtig: In ISO/IEC 25010:2023 wurde Portabilität zur Flexibilität umbenannt und um Skalierbarkeit ergänzt. Skalierbarkeit steht dort neben Anpassbarkeit, Installierbarkeit und Ersetzbarkeit."
@@ -997,11 +997,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Übernahme innerhalb von 30 Sekunden beschreibt, wie gut das System bei Ausfällen funktioniert (Zuverlässigkeit). Es ist keine angebotene Funktion, deshalb eine Qualitätsanforderung.",
-   "Die Erinnerungs-E-Mail ist ein Verhalten, das das System anbietet, also das WAS. Dass eine Zeitangabe (24 Stunden) vorkommt, macht sie nicht zur Qualitätsanforderung.",
+   "Merkfrage: Könnte man das als Menüpunkt oder Knopf anbieten (WAS das System tut, funktional)? Oder beschreibt es, wie gut, schnell, sicher oder änderbar etwas läuft (WIE GUT, Qualität)? Dass ein anderer Server in 30 Sekunden übernimmt, ist kein Menüpunkt, sondern beschreibt, wie zuverlässig das System ist. Also Qualitätsanforderung.",
+   "Falle: Eine Zahl (24 Stunden) macht noch keine Qualität. Die Erinnerungs-E-Mail ist etwas, das das System tut, also das WAS. Also funktionale Anforderung.",
    "Neue Sprachen ohne Codeänderung zu ergänzen, beschreibt, wie leicht sich das System ändern lässt (Änderbarkeit). Das ist eine Eigenschaft und keine eigene Funktion, daher Qualitätsanforderung.",
    "Eine Bestellung ohne Schulung in unter 3 Minuten betrifft, wie gut sich das System erlernen lässt (Erlernbarkeit). Es geht um das WIE GUT, nicht um eine Funktion.",
-   "Die Preisanzeige in Euro oder US-Dollar ist eine angebotene Funktion, also das WAS. Dass Zahlen oder Währungen genannt werden, macht sie nicht zur Qualitätsanforderung."
+   "Falle: Währungen klingen nach Detail, aber „Preise in Euro oder US-Dollar anzeigen“ ist etwas, das das System tut, man könnte es als Umschalter anbieten. Also funktionale Anforderung."
   ],
   "explanation": "Funktional (WAS): Erinnerungs-E-Mail und Währungsanzeige – Zahlen darin machen sie nicht zur Qualität. Qualität (WIE GUT): Übernahme in 30 s (Zuverlässigkeit), neue Sprache ohne Codeänderung (Änderbarkeit), Bestellung ohne Schulung (Erlernbarkeit)."
  },
@@ -1040,11 +1040,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Der Messetermin ist eine Vorgabe von außen, die den Spielraum einschränkt. Er sagt nichts darüber, wie gut das System sein soll, deshalb eine Randbedingung.",
+   "Merkfrage: Ist es von außen vorgegeben und nicht verhandelbar (Randbedingung), oder beschreibt es, wie gut das System sein soll (Qualitätsanforderung)? Bild Hausbau: Einzugstermin und Bauordnung sind vorgegeben, „gut gedämmt“ ist eine Qualität. Der Messetermin im März ist wie der Einzugstermin: vorgegeben. Also Randbedingung.",
    "Der Betrieb beim vertraglich gebundenen Partner ist durch einen Vertrag vorgegeben und schränkt die Lösungsmöglichkeiten ein. Eine Randbedingung, keine geforderte Eigenschaft.",
    "Eine neue Zahlart in unter zwei Personentagen zu integrieren, beschreibt, wie gut sich das System ändern lässt (Änderbarkeit). Das ist gefordertes Verhalten, keine Vorgabe von außen.",
    "Die Datenschutzvorgabe, personenbezogene Daten in der EU zu halten, kommt von außen und ist nicht verhandelbar. Sie ist eine Randbedingung und keine Qualitätsanforderung.",
-   "Unbefugte Zugriffe innerhalb von 5 Minuten zu erkennen, beschreibt, wie gut das System Sicherheit leistet. Hier ist Sicherheit gefordertes Verhalten und keine Vorgabe, also eine Qualitätsanforderung."
+   "Falle: Das Wort Sicherheit klingt nach Vorgabe. Aber „unbefugte Zugriffe innerhalb von 5 Minuten erkennen“ beschreibt, wie gut das System etwas leisten soll, und lässt sich messen. Also Qualitätsanforderung. Eine Randbedingung wäre z. B. „Es muss das Sicherheitsprodukt X eingesetzt werden“."
   ],
   "explanation": "Randbedingungen sind Vorgaben von außen: der Messetermin, der vertraglich gebundene RZ-Partner und die Datenschutzvorgabe zur EU. Qualitätsanforderungen beschreiben, WIE GUT das System sein soll: Zahlart in unter zwei Personentagen (Änderbarkeit) und Erkennung unbefugter Zugriffe in 5 Minuten (Sicherheit). Falle: Sicherheit ist hier gefordertes Verhalten, keine Vorgabe."
  },
@@ -1464,7 +1464,7 @@ const QUESTIONS = [
    0
   ],
   "optExpl": [
-   "Richtig: Das ist Conways Gesetz: Die Struktur eines Systems spiegelt tendenziell die Kommunikationsstrukturen der entwickelnden Organisation wider. Bausteingrenzen entlang von Abteilungsgrenzen sind ein typisches Symptom dafür.",
+   "Richtig: Das ist Conways Gesetz: Ein System spiegelt die Kommunikationsstrukturen der Organisation, die es baut. Bekanntes Bild: Arbeiten vier Teams an einem Compiler, entsteht ein Compiler mit vier Durchläufen. Bausteingrenzen entlang der Abteilungsgrenzen sind genau dieses Symptom.",
    "Falsch: Das beschreibt Lehmans Gesetze der Softwareevolution: Genutzte Systeme müssen sich laufend anpassen, sonst sinkt ihr Nutzen. Mit dem Zusammenhang zwischen Organisation und Systemstruktur hat das nichts zu tun.",
    "Falsch: Das ist Brooks' Law aus „The Mythical Man-Month“ über Projektpersonal: Neue Leute brauchen Einarbeitung und erhöhen den Kommunikationsaufwand. Conways Gesetz betrifft dagegen die Systemstruktur.",
    "Falsch: Das ist Galls Gesetz über die Entstehung komplexer Systeme. Conways Gesetz betrifft dagegen den Zusammenhang zwischen Kommunikationsstruktur der Organisation und Systemstruktur."
@@ -5548,7 +5548,7 @@ const QUESTIONS = [
   "rowExpl": [
    "Die vorhandene Oracle-Datenbank ist eine technische Vorgabe, die den Lösungsraum einschränkt. Sie beschreibt keine gewünschte Funktion oder Qualität, also eine Randbedingung.",
    "Die Freigabe durch das Change Advisory Board ist eine organisatorische Vorgabe für jede Produktivsetzung. Sie wird dem Projekt vorgegeben und ist keine Leistung des Systems, daher eine Randbedingung.",
-   "Fehlende Cloud-Erfahrung im Team ist ein organisatorischer Umstand, der Lösungen einschränkt. Er ist vorgegeben und keine gewünschte Eigenschaft, also eine Randbedingung.",
+   "Falle: Fehlende Cloud-Erfahrung ist keine Anforderung an das System, sondern ein Umstand im Team, den man nicht einfach ändern kann. Er schränkt ein, welche Lösungen sinnvoll sind. Also organisatorische Randbedingung.",
    "Der PDF-Export ist eine Funktion, die Nutzer:innen nutzen können, also eine funktionale Anforderung. Eine Vorgabe von außen ist das nicht, daher zählt es zu den Anforderungen.",
    "Die Antwortzeit im 95. Perzentil beschreibt, wie gut das System arbeitet, und ist eine Qualitätsanforderung. Die konkrete Zahl macht sie nicht zur Randbedingung."
   ],
@@ -5589,10 +5589,10 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Dass ein Anbieterwechsel höchstens ein Modul betrifft, beschreibt, wie gut sich das System ändern lässt (Änderbarkeit). Es geht um das WIE GUT, nicht um eine Funktion.",
+   "Merkfrage: Menüpunkt (WAS) oder Güte (WIE GUT)? Dass ein Anbieterwechsel höchstens ein Modul betrifft, kann kein Nutzer anklicken. Es beschreibt, wie leicht sich das System ändern lässt (Änderbarkeit). Also Qualitätsanforderung.",
    "Rollen anlegen und Rechte zuweisen ist eine angebotene Funktion, also das WAS. Sie beschreibt keine Güte wie Verfügbarkeit oder Änderbarkeit und ist deshalb funktional.",
    "Die Verfügbarkeit von 99,9 % im Monatsmittel beschreibt, wie gut das System läuft, und ist keine Funktion. Deshalb eine Qualitätsanforderung.",
-   "Die Lauffähigkeit unter Android und iOS ohne Anpassung beschreibt Portabilität und damit das WIE GUT. Eine eigene Funktion für Nutzer:innen ist es nicht.",
+   "Unter Android und iOS zu laufen ist kein Menüpunkt, sondern beschreibt, auf welchen Plattformen das System ohne Anpassung läuft: Portabilität (in ISO 25010:2023 Flexibilität). Es geht um das WIE GUT, also Qualitätsanforderung.",
    "Eine Buchung stornieren und eine Bestätigung erhalten ist eine angebotene Funktion, also das WAS. Eine Qualitätsanforderung beschriebe dagegen, wie gut das System das tut."
   ],
   "explanation": "Rechteverwaltung und Stornierung sind angebotene Funktionen, also WAS das System tut. Begrenzte Auswirkung eines Anbieterwechsels (Änderbarkeit), 99,9 % Verfügbarkeit und Lauffähigkeit auf Android und iOS (Portabilität) beschreiben, WIE GUT das System ist."
@@ -6573,11 +6573,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Eine Qualitätsanforderung sollte festlegen, wie ihre Erfüllung geprüft wird, sonst bleibt offen, ob sie erreicht ist. Die Aussage ist deshalb richtig.",
-   "Ein Qualitätsszenario beschreibt das WAS, also die geforderte Qualität, und nicht die Taktik, mit der sie erreicht wird. Die Taktik ist Teil der Lösung, die Aussage ist falsch.",
-   "Auch vage Ziele wie Benutzerfreundlichkeit lassen sich in messbare Szenarien überführen. Die Aussage, das gehe nicht, ist daher falsch.",
-   "Wird eine Metrik zum Ziel erhoben, wird sie oft nur noch optimiert und sagt weniger über die eigentliche Qualität aus (Goodhart). Die Aussage ist richtig.",
-   "Ein Antwortmaß allein ist noch kein vollständiges Szenario, es fehlen Kontext, Stimulus und Reaktion. Die Aussage ist deshalb falsch."
+   "Beispiel: „Die Seite lädt schnell“ kann niemand abhaken. „95 % der Seitenaufrufe sind im Lasttest mit 500 Nutzern in unter 1 s fertig“ dagegen schon, weil die Prüfung mitgenannt ist. Ohne Prüfweg bleibt offen, ob die Anforderung erfüllt ist. Die Aussage ist richtig.",
+   "Ein Szenario beschreibt, was gefordert ist, z. B. „Fällt ein Server aus, läuft der Shop nach 30 s weiter“. Wie man das erreicht, z. B. mit einem zweiten Server und automatischem Umschalten (Taktik), gehört zur Lösung. Die Aussage ist falsch.",
+   "Beispiel: Aus „benutzerfreundlich“ wird „90 % der neuen Nutzer schließen eine Bestellung ohne Hilfe in unter 3 Minuten ab“. Auch vage Ziele lassen sich so in messbare Szenarien übersetzen. Die Aussage ist falsch.",
+   "Goodharts Gesetz: Wird eine Kennzahl zum Ziel, verliert sie ihren Wert. Beispiel: Ist „80 % Testabdeckung“ das Ziel, schreiben Teams Tests, die Zeilen ausführen, aber nichts prüfen. Die Zahl steigt, die Qualität nicht. Die Aussage ist richtig.",
+   "„95 % in unter 1 s“ ist nur die Messgröße. Es fehlt, unter welchen Umständen (Kontext, z. B. bei 500 gleichzeitigen Nutzern), was passiert (Stimulus, z. B. eine Suche wird abgeschickt) und was das System tun soll (Reaktion, z. B. Treffer anzeigen). Die Aussage ist falsch."
   ],
   "explanation": "Richtig: Anforderungen sollen ihre Prüfmethode festlegen, und eine zum Ziel erhobene Metrik verliert an Aussagekraft (Goodhart). Falsch: Szenarien beschreiben das WAS, nicht die Taktik; auch Benutzerfreundlichkeit lässt sich messbar formulieren; und ein Antwortmaß allein ist noch kein vollständiges Szenario – es fehlen Kontext, Stimulus und Reaktion."
  },
@@ -8170,10 +8170,10 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Annahme steht im Anforderungsdokument und wurde mit dem Fachbereich bestätigt. Sie ist festgehalten und überprüfbar, deshalb explizit und nicht implizit.",
+   "Merkfrage: Steht es irgendwo geschrieben, sodass andere es lesen und prüfen können (explizit)? Oder denken es nur alle stillschweigend (implizit)? Diese Annahme steht im Anforderungsdokument und ist sogar bestätigt. Also explizit.",
    "Die gemeinsame Zeitzone ist eine Annahme, die das Team stillschweigend trifft und nirgends festhält. Sie ist deshalb implizit und kann zu Missverständnissen führen.",
    "Dass der Partnerdienst Aufrufe selbst wiederholt, wird vom Entwurf vorausgesetzt, aber nie erwähnt. Eine unausgesprochene Voraussetzung ist implizit, nicht explizit.",
-   "Auch eine noch offene Annahme ist explizit, solange sie in der Architekturdokumentation steht und geprüft werden kann. Entscheidend ist das Festhalten, nicht die Gewissheit.",
+   "Falle: Die Annahme ist noch nicht geprüft, aber sie steht in der Doku. Explizit heißt aufgeschrieben, nicht bewiesen. Also explizite Aussage.",
    "„Das ist doch klar“ steht für Wissen, das alle voraussetzen, ohne dass es eine Anforderung gibt oder es jemand festgehalten hat. Das ist implizit und birgt Missverständnisse."
   ],
   "explanation": "Explizit ist, was dokumentiert und überprüfbar ist, auch wenn es als offene Annahme geführt wird. Implizit ist, was alle ‚einfach wissen‘, aber niemand festgehalten hat; daraus entstehen Missverständnisse zwischen Beteiligten."
@@ -9796,11 +9796,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Verfügbarkeit des Partnerdienstes wird im Entwurf unterstellt, ohne dass sie von außen vorgegeben oder belegt wäre. Ein unterstellter, nicht gesicherter Sachverhalt ist eine Annahme und sollte geprüft werden.",
+   "Merkfrage: Ist es vorgegeben (Randbedingung) oder nur vermutet (Annahme)? Bild: „Die Bauordnung erlaubt höchstens drei Stockwerke“ ist vorgegeben, „Es wird schon nicht so viel schneien“ ist nur vermutet. Die 99,9 % Verfügbarkeit des Partnerdienstes hat niemand zugesagt, der Entwurf geht nur davon aus. Also Annahme, die man prüfen sollte.",
    "Dass das Unternehmen PostgreSQL vorschreibt, ist eine Vorgabe von außen. Sie ist gegeben und schränkt den Lösungsraum ein, daher eine Randbedingung und keine Annahme.",
    "Schnelle Verbindungen der Nutzer:innen werden vom Entwurf vorausgesetzt, nicht aber von außen vorgegeben oder belegt. Das ist ein unterstellter, nicht gesicherter Sachverhalt und damit eine Annahme.",
    "Die gesetzliche Pflicht, personenbezogene Daten in der EU zu speichern, ist vorgegeben und nicht verhandelbar. Sie schränkt den Lösungsraum ein und ist eine Randbedingung.",
-   "Die Schätzung des Teams zum Lastvolumen ist nicht gesichert, sondern eine Einschätzung. Sie ist unterstellt statt vorgegeben, deshalb eine Annahme, die man explizit festhalten und prüfen sollte."
+   "Eine Schätzung ist immer eine Vermutung, auch wenn sie gut begründet ist. Niemand garantiert, dass die Last unter 1000 Anfragen pro Minute bleibt. Also Annahme, die man festhalten und beobachten sollte."
   ],
   "explanation": "Eine Annahme ist ein unterstellter, aber nicht gesicherter Sachverhalt und sollte explizit festgehalten und geprüft werden. Eine Randbedingung ist vorgegeben und schränkt den Lösungsraum ein."
  },
