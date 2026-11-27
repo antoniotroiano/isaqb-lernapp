@@ -184,7 +184,10 @@ function fillStats(){
     const sp=document.createElement("span");
     sp.innerHTML="<b>"+wq+"</b> "+T("Fragen schon einmal falsch beantwortet und noch nicht 3× in Folge richtig","questions answered wrongly before and not yet right 3× in a row");
     row.appendChild(sp);
-    if(wq){ const b=document.createElement("button"); b.textContent=T("üben","practice"); b.onclick=()=>drillWeak(rs); row.appendChild(b); }
+    if(wq){ const g=document.createElement("span"); g.className="btns";
+      const l=document.createElement("button"); l.textContent=T("ansehen","view"); l.onclick=()=>browseWeak(rs); g.appendChild(l);
+      const b=document.createElement("button"); b.textContent=T("üben","practice"); b.onclick=()=>drillWeak(rs); g.appendChild(b);
+      row.appendChild(g); }
     wqbox.appendChild(row); }
 
   // pro Lernziel + schwächste Lernziele
@@ -279,6 +282,13 @@ function drillWeak(rset){
   buildChapterChips(); syncOptionChips();
   startDrill();
 }
+/* Fehlerfragen als Liste ansehen (alle Kapitel, R-Auswahl der Statistik) */
+function browseWeak(rset){
+  if(rset && rset.size) ui.rlevels=new Set(rset);
+  ui.chapters=new Set(Object.keys(CHAPTERS).map(Number)); ui.lzs=new Set();
+  buildChapterChips(); syncOptionChips();
+  ui.browseF="weak"; renderBrowse();
+}
 /* ---- Export / Import ---- */
 function openData(){ try{ $("#exportArea").value=JSON.stringify(store); }catch(e){ $("#exportArea").value=""; } $("#importArea").value=""; show("data"); }
 function copyExport(){ const t=$("#exportArea"); t.focus(); t.select(); let ok=false; try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value); ok=true; } }catch(e){} if(!ok){ try{ document.execCommand("copy"); ok=true; }catch(e){} } alert(ok?T("In die Zwischenablage kopiert.","Copied to clipboard."):T("Bitte den markierten Text manuell kopieren.","Please copy the selected text manually.")); }
@@ -342,15 +352,27 @@ function rateFlash(ok){
 }
 function renderBrowse(){
   const box=$("#browseList"); box.innerHTML="";
-  const pool=QUESTIONS.filter(q=>ui.chapters.has(q.chapter) && ui.rlevels.has(q.r));
+  const base=QUESTIONS.filter(q=>ui.chapters.has(q.chapter) && ui.rlevels.has(q.r));
+  const F={all:()=>true, weak:q=>isWeak(q.id)};
+  if(!F[ui.browseF]) ui.browseF="all";
+  const lbl={all:T("Alle","All"), weak:T("✗ Fehlerfragen","✗ Mistakes")};
+  const tip={all:"", weak:T("Falsch beantwortet und noch nicht 3× in Folge richtig","Answered wrongly and not yet right 3× in a row")};
+  document.querySelectorAll("#browseF .chip").forEach(c=>{ const f=c.dataset.f; c.textContent=lbl[f]+" ("+base.filter(F[f]).length+")"; c.title=tip[f]; c.classList.toggle("active", f===ui.browseF);
+    c.onclick=()=>{ if(ui.browseF===f) return; ui.browseF=f; renderBrowse(); }; });
+  // nach Kapitel und Lernziel sortieren (der Katalog ist nicht so geordnet) – sonst wiederholen sich die Kapitelüberschriften
+  const pool=base.filter(F[ui.browseF]).map((q,i)=>[q,i]).sort((a,b)=>(a[0].chapter-b[0].chapter)||String(a[0].lz).localeCompare(String(b[0].lz))||(a[1]-b[1])).map(x=>x[0]);
   $("#browseTitle").textContent=T("Fragen durchblättern (","Browse questions (")+pool.length+")";
-  if(!pool.length){ box.innerHTML="<div class='card'><p class='hint'>"+T("Keine Fragen im aktuellen Filter – Kapitel/Prüfungsrelevanz auf der Startseite anpassen.","No questions in the current filter – adjust chapters/exam relevance on the start page.")+"</p></div>"; show("browse"); return; }
+  if(!pool.length){ box.innerHTML="<div class='card'><p class='hint'>"+(ui.browseF==="all"
+      ? T("Keine Fragen im aktuellen Filter – Kapitel/Prüfungsrelevanz auf der Startseite anpassen.","No questions in the current filter – adjust chapters/exam relevance on the start page.")
+      : T("Keine falsch beantworteten Fragen in den gewählten Kapiteln und Prüfungsrelevanzen. 🎉","No wrongly answered questions in the selected chapters and exam relevance levels. 🎉"))+"</p></div>"; show("browse"); return; }
   let cur=0;
   pool.forEach(q=>{
     if(q.chapter!==cur){ cur=q.chapter; const hd=document.createElement("div"); hd.className="browsehd"; hd.textContent=T("Kapitel ","Chapter ")+cur+" · "+chapName(cur); box.appendChild(hd); }
     const card=document.createElement("div"); card.className="card browsecard";
     const head=document.createElement("div"); head.className="browsehead";
-    head.innerHTML=(q.r?"<span class='badge "+q.r.toLowerCase()+"'>"+q.r+"</span> ":"")+"<span class='lz' style='margin:0'>"+q.lz+"</span><div class='qtext' style='font-size:.98rem;margin-top:4px'>"+escapeHtml(Lq(q))+"</div>";
+    const st=store.stats[q.id], wr=(st&&st.wrong)||0;
+    const mark=wr ? " <span class='brwrong' title='"+T("falsch / richtig in Folge","wrong / right in a row")+"'>✗ "+wr+(st.streak?" · ✓ "+st.streak+T(" in Folge"," in a row"):"")+"</span>" : "";
+    head.innerHTML=(q.r?"<span class='badge "+q.r.toLowerCase()+"'>"+q.r+"</span> ":"")+"<span class='lz' style='margin:0'>"+q.lz+"</span>"+mark+"<div class='qtext' style='font-size:.98rem;margin-top:4px'>"+escapeHtml(Lq(q))+"</div>";
     const sol=document.createElement("div"); sol.style.display="none"; sol.style.marginTop="10px"; let built=false;
     head.onclick=()=>{ if(!built){ sol.innerHTML=solutionHtml(q); built=true; } sol.style.display=(sol.style.display==="none"?"":"none"); };
     card.appendChild(head); card.appendChild(sol); box.appendChild(card);

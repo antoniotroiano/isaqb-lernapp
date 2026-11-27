@@ -15,6 +15,7 @@ let ui = {
   rlevels:new Set(["R1","R2"]),
   onlyBookmarks:false,
   onlyWeak:false,
+  browseF:"all",          // Fragen durchblättern: all | weak (Fehlerfragen)
   lzs:new Set(),          // leer = alle Lernziele der gewählten Kapitel
   spacedRep:true,
   shuffleOpts:true,
