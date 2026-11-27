@@ -221,11 +221,11 @@ const QUESTIONS_EN = {
    "The architecture of a system can be read completely from its source code."
   ],
   "rowExpl": [
-   "Building blocks with interfaces show only part of the structure. Only relationships, cross-cutting concerns, principles and decisions with their consequences turn this into an architecture, so the statement is false.",
-   "Building block is the umbrella term for delimited parts of a system, and a component is one kind of building block. The statement holds only in this direction and is true; the reverse would be false.",
+   "Picture a house: a list of rooms with their doors is not yet a blueprint. What is missing is how the rooms are connected, which rules apply to the whole house (e.g. fire safety) and why it was built that way. In the same way, only relationships, cross-cutting concerns, principles and decisions turn building blocks into an architecture. The statement is false.",
+   "Building block is the umbrella term, component a specific kind of it. Picture this: every apple is fruit, but not every fruit is an apple. In the same way, modules, packages or classes are building blocks without being components. The statement is true.",
    "Every system has building blocks and relationships and therefore an architecture, even if it was never consciously designed. Documentation only describes it, it does not create it. The statement is therefore true.",
-   "An interface is the contract visible from outside: it describes provided and, where needed, also required operations. Limiting it to provided operations would be too narrow, so the statement is true.",
-   "The code shows what was built, but not why. Rationales, trade-offs and rejected alternatives are not in it, so the architecture cannot be read completely from the source code."
+   "An interface is the contract towards the outside. It can state what a building block offers and also what it needs itself. Picture a coffee machine: it offers “make coffee” and needs “power” and “water”. The statement is true.",
+   "The code shows what was built, but not why. Example: you can see that a message broker is used, but not that it was chosen over REST because of load peaks. Rationales, trade-offs and rejected alternatives are not in the code. The statement is false."
   ],
   "explanation": "Building blocks with interfaces are not yet an architecture; relationships, cross-cutting concerns and decisions are missing (false). Every component is a building block but not vice versa (true). Every system has an architecture, even an unplanned one (true). Interfaces describe provided and required operations (true). Rationales are not in the code, so the architecture cannot be read completely from it (false)."
  },
@@ -506,11 +506,11 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: An architectural style such as layers or microservices is a solution decision for a specific system. The concept of architecture itself is style-independent and applies equally to every system.",
-   "Correct: The curriculum refers to numerous accepted definitions and extracts their common aspects: building blocks, relationships, interfaces, principles and decisions. This core is what matters for the exam, not a single definition.",
-   "Wrong: The common definitions apply to software systems in general. An information system is only one kind of system; the notion of architecture is independent of it.",
+   "Wrong: An architectural style such as layers or microservices is a solution for a particular system. What “architecture” means does not depend on it. Picture this: what a “house” is does not depend on whether it is a bungalow or a high-rise.",
+   "Correct: There are many recognised definitions, e.g. from the ISO/IEC/IEEE 42010 standard or from Bass, Clements and Kazman. The curriculum does not commit to any of them but works out what they have in common: building blocks, relationships, interfaces, principles and decisions.",
+   "Wrong: The common definitions apply to software systems in general, whether information system, embedded system or game. An information system is just one kind of system.",
    "Correct: The curriculum works out the common aspects of the usual definitions. This keeps participants independent of which definition they encounter later.",
-   "Wrong: Definitions describe a term, not concrete solutions. The solution space is constrained by requirements, constraints and decisions, not by the choice of a definition."
+   "Wrong: A definition only says what a term means. It does not prescribe a solution. What restricts the possible solutions are requirements, constraints and decisions."
   ],
   "explanation": "There are many recognised definitions of software architecture; the curriculum teaches their common core (building blocks, relationships, decisions). Traps: a restriction to information systems, dependence on the architectural style or an alleged narrowing of the solution space."
  },
@@ -526,10 +526,10 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: Hardware, networks and data centres belong to infrastructure or technology architecture. The curriculum only delimits this domain; CPSA-F looks at infrastructure only insofar as it affects the software architecture (deployment view).",
-   "Wrong: The structure of entire application landscapes is the subject of enterprise IT architecture. It is a separate domain that the curriculum only delimits and does not cover in detail.",
-   "Wrong: Cross-system structure and use of data describes information or data architecture. This too is a neighbouring discipline that the curriculum mentions only for delimitation (R3 content, not examined in detail).",
-   "Correct: The Foundation Level covers the architecture of individual software systems: their structures, building blocks, interfaces and cross-cutting concepts. Neighbouring architecture domains are mentioned only for delimitation."
+   "Wrong: Picture a city: hardware and networks are like roads, power and water lines. That is infrastructure or technology architecture. The CPSA-F only considers it insofar as it affects the individual building, e.g. in the deployment view.",
+   "Wrong: The structure of entire application landscapes is like city planning: which buildings exist and how are they connected? That is enterprise IT architecture, a discipline of its own that the CPSA-F only delimits.",
+   "Wrong: How data is structured across systems and flows between them is like the question of how mail and goods are distributed between the buildings of a city. That is information or data architecture, a neighbouring discipline that the curriculum only mentions for delimitation.",
+   "Correct: Picture a city: the CPSA-F is the architecture of a single building, i.e. one software system: rooms (building blocks), doors (interfaces) and overarching rules such as fire safety (cross-cutting concepts). City planning, roads and the flow of goods are only mentioned for delimitation."
   ],
   "explanation": "CPSA-F focuses on structures and concepts of individual software systems. Trap: enterprise, information and infrastructure architecture are neighbouring domains that the curriculum only delimits – they sound relevant but are not the focus."
  },
@@ -616,10 +616,10 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Correct: If many building blocks directly share the same data model, every change to it affects all users. The building blocks are tightly coupled via the data, even if their interfaces look cleanly separated.",
-   "Wrong: Confusion with product types: a sum type is exactly one of its variants (OR), a product combines fields (AND). Sum types are precisely what helps rule out invalid combinations.",
+   "Wrong: This confuses it with the product type. Example: a payment method is exactly one of credit card OR direct debit OR voucher (sum). A customer has name AND address AND number (product). Sum types help precisely to rule out nonsensical combinations such as “credit card and voucher at the same time”.",
    "Correct: A \"customer\" may be modelled differently in sales than in accounting. Separate models per building block decouple them, because each one represents only the aspects relevant to it.",
-   "Wrong: The curriculum stresses decoupling the domain model from its representation in databases and exchange formats. A 1:1 mapping ties the domain model to technical details of persistence.",
-   "Wrong: Separate schemas do not help if all services still read other services' data directly. The coupling remains; access should go only through the interface of the service owning the data.",
+   "Wrong: The domain model should be independent of how the data is stored. Example: in domain terms, a customer has a list of addresses. In the database they might sit in a separate table with a foreign key. If the domain model is built 1:1 from the schema, technical details such as foreign keys leak into the domain logic.",
+   "Wrong: Separate schemas do not help if every service still looks directly into the others' tables. Picture this: everyone has their own cupboard, but everyone reaches into the others' cupboards. What is needed is that other services' data is read only via the owner's interface.",
    "Correct: Who owns which data and may change it is an important decomposition criterion. Data ownership helps determine which building blocks belong together and where interfaces run."
   ],
   "explanation": "Data ownership and shared models determine decomposition and coupling; separate models per building block for the same business object are legitimate. Traps: separate schemas with mutual direct access, a 1:1 database schema, and confusing sum with product types."
@@ -5254,7 +5254,7 @@ const QUESTIONS_EN = {
   "optExpl": [
    "Wrong: An up-front detailed design of all variants (big design up front) cannot anticipate unknown changes. It creates over-engineering and tends to make unforeseen changes more expensive.",
    "Wrong: An architectural style does not guarantee modifiability. Poorly cut microservices even spread a business change across many services, increasing the effort.",
-   "Correct: Modularity and loose coupling keep changes local: a changed requirement affects only a few building blocks behind stable interfaces. This makes late adjustments cheap.",
+   "Correct: Modularity and loose coupling keep changes local. Example: if the rule for calculating shipping costs changes late, you only adapt the “Shipping” building block behind its stable interface. The rest of the system notices nothing.",
    "Wrong: Documentation helps to find affected places faster but does not reduce the actual change effort. That depends on the structure of the system, not on the extent of the documentation."
   ],
   "explanation": "Late changes remain cheap thanks to a deliberately changeable, modular and loosely coupled structure. Traps: complete documentation, up-front detailed design of all variants or a particular style like microservices do not achieve this on their own."
@@ -6187,10 +6187,10 @@ const QUESTIONS_EN = {
    "Tools can find type violations across the whole code base without execution."
   ],
   "rowExpl": [
-   "With static typing the compiler checks types before execution, so type errors show up already at compile time. With dynamic typing that would happen only at runtime.",
-   "If the type of a value is checked only at runtime, that is dynamic typing. With static typing the check would happen before execution.",
-   "That a wrong argument type is noticed only when that place is executed is typical of dynamic typing. With static typing the error would be reported earlier.",
-   "Because static typing allows types to be checked without execution, tools can find type violations across the whole code base. With dynamic typing, execution would be needed."
+   "Picture this: static typing is like a spell check before you send a letter. Dynamic typing is like noticing the mistake only when the recipient reads the letter aloud. Reporting type errors already at compile time is the check before sending, so it is static.",
+   "The type is only checked when the program runs, as if the mistake were noticed only when the letter is read aloud. That is dynamic typing.",
+   "Example: in a dynamically typed language, add(\"5\", 3) is in the code, but the error only shows when exactly this line is executed. If it is rarely executed, you may only notice weeks later. That is typical of dynamic typing.",
+   "Because the types are already fixed in the code, a tool can check the whole code without executing it, like a spell check over the whole document. That is only possible with static typing."
   ],
   "explanation": "With static typing the compiler checks types before execution, errors show early and with tool support. With dynamic typing types are checked only at runtime, so errors show only when the place is executed."
  },
@@ -7067,11 +7067,11 @@ const QUESTIONS_EN = {
    "A user account has login, password hash and role."
   ],
   "rowExpl": [
-   "A customer contains name, address and customer number at the same time. All components are present together (AND), so it is a product, not a sum.",
-   "A payment method is exactly one of several variants, never several at once. That is an OR and thus a sum, not a product.",
-   "An address consists of street, house number, postal code and city, all together (AND). That is a product, where the numbers of possible values multiply.",
-   "A delivery status has exactly one of three values at any time. That is an OR and thus a sum, whose numbers of possible values add up.",
-   "A user account has login, password hash and role at the same time (AND). All components belong together, so it is a product and not a sum."
+   "Test question: does the thing have all parts at the same time (AND), or is it exactly one of several possibilities (OR)? A customer has name AND address AND customer number. So it is a product.",
+   "A payment method is credit card OR direct debit OR voucher, never two at once. So it is a sum.",
+   "An address has street AND house number AND postal code AND city, all together. So it is a product. That is why the possibilities multiply: 10 streets times 100 house numbers already give 1000 combinations.",
+   "A delivery status is “shipped” OR “delivered” OR “returned”, exactly one at any time. So it is a sum. That is why the possibilities add up: 1 + 1 + 1 = 3 possible values.",
+   "A user account has login AND password hash AND role, all at once. So it is a product."
   ],
   "explanation": "A product combines all components (AND); the number of possible values multiplies. A sum contains exactly one of several variants (OR); the number of possible values adds up."
  },

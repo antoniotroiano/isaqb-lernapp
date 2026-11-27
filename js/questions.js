@@ -297,11 +297,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Bausteine mit Schnittstellen zeigen nur einen Teil der Struktur. Erst Beziehungen, Querschnittsthemen, Prinzipien und Entscheidungen mit ihren Auswirkungen machen daraus eine Architektur, deshalb ist die Aussage falsch.",
-   "Baustein ist der Oberbegriff für abgegrenzte Systemteile, eine Komponente ist eine Art Baustein. Die Aussage gilt nur in diese Richtung und ist richtig; umgekehrt wäre sie falsch.",
+   "Bild Haus: Eine Liste der Räume mit ihren Türen ist noch kein Bauplan. Es fehlt, wie die Räume verbunden sind, welche Regeln für das ganze Haus gelten (z. B. Brandschutz) und warum es so gebaut wurde. Genauso machen erst Beziehungen, Querschnittsthemen, Prinzipien und Entscheidungen aus Bausteinen eine Architektur. Die Aussage ist falsch.",
+   "Baustein ist der Oberbegriff, Komponente eine bestimmte Art davon. Bild: Jeder Apfel ist Obst, aber nicht jedes Obst ist ein Apfel. Genauso sind auch Module, Pakete oder Klassen Bausteine, ohne Komponenten zu sein. Die Aussage ist richtig.",
    "Jedes System hat Bausteine und Beziehungen und damit eine Architektur, auch wenn sie nie bewusst entworfen wurde. Dokumentation beschreibt sie nur, sie erschafft sie nicht. Die Aussage ist deshalb richtig.",
-   "Eine Schnittstelle ist der nach außen sichtbare Vertrag: Sie beschreibt angebotene und, wo nötig, auch benötigte Operationen. Sie auf angebotene Operationen zu beschränken wäre zu eng, daher ist die Aussage richtig.",
-   "Der Code zeigt, was gebaut wurde, aber nicht warum. Begründungen, Zielkonflikte und verworfene Alternativen stehen nicht darin, deshalb lässt sich die Architektur nicht vollständig aus dem Quellcode ablesen."
+   "Eine Schnittstelle ist der Vertrag nach außen. Sie kann sagen, was ein Baustein anbietet, und auch, was er selbst braucht. Bild Kaffeemaschine: Sie bietet „Kaffee kochen“ an und braucht „Strom“ und „Wasser“. Die Aussage ist richtig.",
+   "Der Code zeigt, was gebaut wurde, aber nicht warum. Beispiel: Man sieht, dass ein Message-Broker verwendet wird, aber nicht, dass man sich wegen Lastspitzen dafür und gegen REST entschieden hat. Begründungen, Zielkonflikte und verworfene Alternativen stehen nicht im Code. Die Aussage ist falsch."
   ],
   "explanation": "Bausteine samt Schnittstellen sind noch keine Architektur, es fehlen Beziehungen, Querschnittsthemen und Entscheidungen (falsch). Jede Komponente ist ein Baustein, aber nicht umgekehrt (richtig). Jedes System hat eine Architektur, auch ungeplant (richtig). Schnittstellen beschreiben angebotene und benötigte Operationen (richtig). Begründungen stehen nicht im Code, daher ist die Architektur nicht vollständig daraus ablesbar (falsch)."
  },
@@ -642,11 +642,11 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Ein Architekturstil wie Schichten oder Microservices ist eine Lösungsentscheidung für ein konkretes System. Der Architekturbegriff selbst ist stilunabhängig und gilt für jedes System gleichermaßen.",
-   "Richtig: Das Curriculum verweist auf zahlreiche anerkannte Definitionen und arbeitet deren gemeinsame Aspekte heraus: Bausteine, Beziehungen, Schnittstellen, Prinzipien und Entscheidungen. Dieser Kern ist für die Prüfung relevant, nicht eine Einzeldefinition.",
-   "Falsch: Die gängigen Definitionen gelten für Softwaresysteme allgemein. Ein Informationssystem ist nur eine Art von System; der Architekturbegriff ist davon unabhängig.",
+   "Falsch: Ein Architekturstil wie Schichten oder Microservices ist eine Lösung für ein bestimmtes System. Was „Architektur“ bedeutet, hängt davon nicht ab. Bild: Was ein „Haus“ ist, hängt nicht davon ab, ob es ein Bungalow oder ein Hochhaus ist.",
+   "Richtig: Es gibt viele anerkannte Definitionen, z. B. aus der Norm ISO/IEC/IEEE 42010 oder von Bass, Clements und Kazman. Das Curriculum legt sich auf keine fest, sondern arbeitet heraus, was sie gemeinsam haben: Bausteine, Beziehungen, Schnittstellen, Prinzipien und Entscheidungen.",
+   "Falsch: Die gängigen Definitionen gelten für Softwaresysteme allgemein, egal ob Informationssystem, eingebettetes System oder Spiel. Ein Informationssystem ist nur eine Art von System.",
    "Richtig: Das Curriculum arbeitet die gemeinsamen Aspekte der gängigen Definitionen heraus. So bleiben Teilnehmende unabhängig davon, welcher Definition sie später begegnen.",
-   "Falsch: Definitionen beschreiben einen Begriff, nicht konkrete Lösungen. Den Lösungsraum schränken Anforderungen, Randbedingungen und Entscheidungen ein, nicht die Wahl einer Definition."
+   "Falsch: Eine Definition sagt nur, was ein Begriff bedeutet. Sie schreibt keine Lösung vor. Was die möglichen Lösungen einschränkt, sind Anforderungen, Randbedingungen und Entscheidungen."
   ],
   "explanation": "Es gibt viele anerkannte Definitionen von Softwarearchitektur; das Curriculum vermittelt ihren gemeinsamen Kern (Bausteine, Beziehungen, Entscheidungen). Fallen: eine Beschränkung auf Informationssysteme, die Abhängigkeit vom Architekturstil oder eine angebliche Einengung des Lösungsraums."
  },
@@ -668,10 +668,10 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Hardware, Netze und Rechenzentren gehören zur Infrastruktur- bzw. Technologiearchitektur. Das Curriculum grenzt diese Domäne nur ab; der CPSA-F betrachtet Infrastruktur lediglich, soweit sie die Softwarearchitektur beeinflusst (Verteilungssicht).",
-   "Falsch: Die Struktur ganzer Anwendungslandschaften ist Gegenstand der Unternehmens-IT-Architektur (Enterprise Architecture). Sie ist eine eigene Domäne, die das Curriculum nur abgrenzt und nicht im Detail behandelt.",
-   "Falsch: Systemübergreifende Struktur und Nutzung von Daten beschreibt die Informations- bzw. Datenarchitektur. Auch sie ist eine benachbarte Disziplin, die das Curriculum nur zur Abgrenzung nennt (R3-Inhalt, nicht prüfungsrelevant im Detail).",
-   "Richtig: Der Foundation Level behandelt die Architektur einzelner Softwaresysteme: deren Strukturen, Bausteine, Schnittstellen und übergreifende Konzepte. Benachbarte Architekturdomänen werden nur zur Abgrenzung erwähnt."
+   "Falsch: Bild Stadt: Hardware und Netze sind wie Straßen, Strom- und Wasserleitungen. Das ist Infrastruktur- bzw. Technologiearchitektur. Der CPSA-F betrachtet sie nur, soweit sie das einzelne Gebäude betreffen, z. B. in der Verteilungssicht.",
+   "Falsch: Die Struktur ganzer Anwendungslandschaften ist wie die Stadtplanung: Welche Gebäude gibt es, und wie hängen sie zusammen? Das ist Unternehmens-IT-Architektur (Enterprise Architecture), eine eigene Disziplin, die der CPSA-F nur abgrenzt.",
+   "Falsch: Wie Daten systemübergreifend strukturiert sind und zwischen Systemen fließen, ist wie die Frage, wie Post und Waren zwischen den Gebäuden einer Stadt verteilt werden. Das ist Informations- bzw. Datenarchitektur, eine Nachbardisziplin, die das Curriculum nur zur Abgrenzung nennt.",
+   "Richtig: Bild Stadt: Der CPSA-F ist die Architektur eines einzelnen Gebäudes, also eines Softwaresystems: Räume (Bausteine), Türen (Schnittstellen) und übergreifende Regeln wie Brandschutz (Querschnittskonzepte). Stadtplanung, Straßen und Warenverkehr werden nur zur Abgrenzung erwähnt."
   ],
   "explanation": "Der Fokus des CPSA-F liegt auf Strukturen und Konzepten einzelner Softwaresysteme. Falle: Unternehmens-, Informations- und Infrastrukturarchitektur sind benachbarte Domänen, die das Curriculum nur abgrenzt – sie klingen relevant, sind aber nicht der Schwerpunkt."
  },
@@ -779,10 +779,10 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Richtig: Teilen viele Bausteine direkt dasselbe Datenmodell, trifft jede Änderung daran alle Nutzer. Die Bausteine sind über die Daten eng gekoppelt, auch wenn ihre Schnittstellen sauber getrennt aussehen.",
-   "Falsch: Verwechslung mit dem Produkttyp: Ein Summentyp ist genau eine seiner Varianten (ODER), ein Produkt kombiniert Felder (UND). Summentypen helfen gerade, ungültige Kombinationen auszuschließen.",
+   "Falsch: Verwechslung mit dem Produkttyp. Beispiel: Eine Zahlungsart ist genau eins von Kreditkarte ODER Lastschrift ODER Gutschein (Summe). Ein Kunde hat Name UND Adresse UND Nummer (Produkt). Summentypen helfen gerade, unsinnige Kombinationen wie „Kreditkarte und Gutschein zugleich“ auszuschließen.",
    "Richtig: Ein „Kunde“ darf im Vertrieb anders modelliert sein als in der Buchhaltung. Eigene Modelle je Baustein entkoppeln die Bausteine, weil jeder nur die für ihn relevanten Aspekte abbildet.",
-   "Falsch: Das Curriculum betont die Entkopplung des Fachmodells von seiner Repräsentation in Datenbanken und Austauschformaten. Ein 1:1-Abbild bindet das Fachmodell an technische Details der Persistenz.",
-   "Falsch: Getrennte Schemata helfen nicht, wenn alle Services trotzdem direkt in fremde Daten greifen. Die Kopplung bleibt bestehen; nötig ist Zugriff nur über die Schnittstelle des datenbesitzenden Service.",
+   "Falsch: Das Fachmodell soll unabhängig davon sein, wie die Daten gespeichert werden. Beispiel: Fachlich hat ein Kunde eine Liste von Adressen. In der Datenbank liegen sie vielleicht in einer eigenen Tabelle mit Fremdschlüssel. Baut man das Fachmodell 1:1 nach dem Schema, schlagen technische Details wie Fremdschlüssel in die Fachlogik durch.",
+   "Falsch: Getrennte Schemata helfen nicht, wenn jeder Service trotzdem direkt in die Tabellen der anderen schaut. Bild: Jeder hat seinen eigenen Schrank, aber alle greifen in die Schränke der anderen. Nötig ist, dass fremde Daten nur über die Schnittstelle des Besitzers gelesen werden.",
    "Richtig: Wer welche Daten besitzt und ändern darf, ist ein wesentliches Kriterium für die Zerlegung. Datenhoheit bestimmt mit, welche Bausteine fachlich zusammengehören und wo Schnittstellen verlaufen."
   ],
   "explanation": "Datenhoheit und gemeinsam genutzte Modelle bestimmen Schnitt und Kopplung; eigene Modelle je Baustein für dasselbe Fachobjekt sind legitim. Fallen: getrennte Schemata bei gegenseitigem Direktzugriff, ein 1:1-Datenbankschema und die Verwechslung von Summe und Produkt."
@@ -7027,7 +7027,7 @@ const QUESTIONS = [
   "optExpl": [
    "Falsch: Ein Vorab-Detaildesign aller Varianten (Big Design Up Front) kann unbekannte Änderungen nicht vorwegnehmen. Es erzeugt Überkonstruktion und macht gerade unvorhergesehene Änderungen eher teurer.",
    "Falsch: Ein Architekturstil garantiert keine Änderbarkeit. Schlecht geschnittene Microservices verteilen eine fachliche Änderung sogar über viele Services und erhöhen so den Aufwand.",
-   "Richtig: Modularität und lose Kopplung halten Änderungen lokal: Eine geänderte Anforderung betrifft nur wenige Bausteine hinter stabilen Schnittstellen. Das macht späte Anpassungen günstig.",
+   "Richtig: Modularität und lose Kopplung halten Änderungen lokal. Beispiel: Ändert sich spät die Regel, wie Versandkosten berechnet werden, passt man nur den Baustein „Versand“ hinter seiner stabilen Schnittstelle an. Der Rest des Systems merkt nichts davon.",
    "Falsch: Dokumentation hilft, betroffene Stellen schneller zu finden, senkt aber nicht den eigentlichen Änderungsaufwand. Der hängt von der Struktur des Systems ab, nicht vom Umfang der Doku."
   ],
   "explanation": "Späte Änderungen bleiben günstig durch eine bewusst änderbar gehaltene, modulare und lose gekoppelte Struktur. Fallen: Vollständige Doku, ein Vorab-Detaildesign aller Varianten oder ein bestimmter Stil wie Microservices bewirken das allein nicht."
@@ -8315,10 +8315,10 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Bei statischer Typisierung prüft der Compiler Typen vor der Ausführung, deshalb zeigen sich Typfehler schon beim Übersetzen. Bei dynamischer Typisierung wäre das erst zur Laufzeit der Fall.",
-   "Wird der Typ eines Werts erst zur Laufzeit geprüft, ist das dynamische Typisierung. Bei statischer Typisierung stünde die Prüfung schon vor der Ausführung.",
-   "Dass ein falscher Argumenttyp erst beim Ausführen der Stelle auffällt, ist typisch für dynamische Typisierung. Statisch würde der Fehler früher gemeldet.",
-   "Weil bei statischer Typisierung Typen ohne Ausführung prüfbar sind, können Werkzeuge Typverletzungen in der gesamten Codebasis finden. Dynamisch wäre dafür die Ausführung nötig."
+   "Bild: Statische Typisierung ist wie eine Rechtschreibprüfung, bevor man einen Brief abschickt. Dynamische ist, als merke man den Fehler erst, wenn der Empfänger den Brief vorliest. Typfehler schon beim Übersetzen zu melden, ist die Prüfung vor dem Abschicken, also statisch.",
+   "Der Typ wird erst geprüft, wenn das Programm läuft, so als fiele der Fehler erst beim Vorlesen des Briefs auf. Das ist dynamische Typisierung.",
+   "Beispiel: In einer dynamisch typisierten Sprache steht addiere(\"5\", 3) im Code, aber der Fehler zeigt sich erst, wenn genau diese Zeile ausgeführt wird. Wird sie selten ausgeführt, merkt man es vielleicht erst Wochen später. Das ist typisch für dynamische Typisierung.",
+   "Weil die Typen schon im Code feststehen, kann ein Werkzeug den ganzen Code prüfen, ohne ihn auszuführen, wie eine Rechtschreibprüfung über das ganze Dokument. Das geht nur bei statischer Typisierung."
   ],
   "explanation": "Bei statischer Typisierung prüft der Compiler Typen vor der Ausführung, Fehler zeigen sich früh und werkzeugunterstützt. Bei dynamischer Typisierung werden Typen erst zur Laufzeit geprüft, Fehler zeigen sich daher erst, wenn die Stelle ausgeführt wird."
  },
@@ -9534,11 +9534,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Ein Kunde enthält Name, Adresse und Kundennummer gleichzeitig. Alle Bestandteile sind zusammen vorhanden (UND), deshalb ein Produkt und keine Summe.",
-   "Eine Zahlungsart ist genau eine von mehreren Varianten, nie mehrere zugleich. Das ist ein ODER und damit eine Summe, kein Produkt.",
-   "Eine Adresse besteht aus Straße, Hausnummer, Postleitzahl und Ort, und zwar alle zusammen (UND). Das ist ein Produkt, bei dem sich die Wertezahlen multiplizieren.",
-   "Ein Zustellstatus hat zu jedem Zeitpunkt genau einen von drei Werten. Das ist ein ODER und damit eine Summe, deren Wertezahlen sich addieren.",
-   "Ein Benutzerkonto hat Login, Passwort-Hash und Rolle zugleich (UND). Alle Bestandteile gehören zusammen, daher ein Produkt und keine Summe."
+   "Merkfrage: Hat das Ding alle Teile gleichzeitig (UND), oder ist es genau eine von mehreren Möglichkeiten (ODER)? Ein Kunde hat Name UND Adresse UND Kundennummer. Also Produkt.",
+   "Eine Zahlungsart ist Kreditkarte ODER Lastschrift ODER Gutschein, nie zwei zugleich. Also Summe.",
+   "Eine Adresse hat Straße UND Hausnummer UND PLZ UND Ort, alles zusammen. Also Produkt. Deshalb multiplizieren sich die Möglichkeiten: 10 Straßen mal 100 Hausnummern ergeben schon 1000 Kombinationen.",
+   "Ein Zustellstatus ist „versendet“ ODER „zugestellt“ ODER „retourniert“, zu jedem Zeitpunkt genau einer. Also Summe. Deshalb addieren sich die Möglichkeiten: 1 + 1 + 1 = 3 mögliche Werte.",
+   "Ein Benutzerkonto hat Login UND Passwort-Hash UND Rolle, alles zugleich. Also Produkt."
   ],
   "explanation": "Ein Produkt kombiniert alle Bestandteile (UND), die Zahl der möglichen Werte multipliziert sich. Eine Summe enthält genau eine von mehreren Varianten (ODER), die Zahl der möglichen Werte addiert sich."
  },
