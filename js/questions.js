@@ -1811,12 +1811,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Abstraktion hilft nur, wenn sie wirklich Unwesentliches verbirgt. Zusätzliche Ebenen ohne Nutzen erzwingen Indirektionen und machen das System schwerer nachvollziehbar.",
-   "Richtig: Jedes Modul braucht eine definierte Schnittstelle, die vereinbart und gepflegt werden muss. Der Gewinn an Beherrschbarkeit wird mit zusätzlichem Abstimmungsaufwand erkauft.",
-   "Falsch: Beim Schneiden in Module entstehen Abhängigkeiten über Modulgrenzen hinweg, die vorher intern waren. Die Komplexität verschiebt sich teilweise auf die Schnittstellen.",
-   "Richtig: Eine Abstraktion beschreibt, was ein Baustein leistet, nicht wie. Dadurch lässt sich das Zusammenspiel verstehen, ohne jedes Detail zu überblicken.",
-   "Falsch: Übermäßige Generalisierung erzeugt Komplexität für Fälle, die nie eintreten. Der Nutzen einer Abstraktion hängt davon ab, ob sie tatsächlich benötigte Variabilität abdeckt.",
-   "Richtig: An stabilen Stellen bringt eine zusätzliche Abstraktion keinen Änderbarkeitsgewinn, sondern nur Aufwand. Ihr Wert ergibt sich aus der erwarteten Änderungsrichtung."
+   "Falsch: Jede Ebene ist ein zusätzlicher Sprung beim Lesen: Wer verstehen will, was passiert, muss sich durch alle Ebenen klicken. Abstraktion hilft nur, wenn sie wirklich Unwichtiges verbirgt. Signalwort: „jede“.",
+   "Richtig: Wer ein System in Module schneidet, braucht zwischen den Modulen Schnittstellen. Die müssen vereinbart, dokumentiert und gepflegt werden. Modularisierung ist also nicht gratis: Man gewinnt Übersicht und bezahlt mit Abstimmung.",
+   "Falsch: Was vorher ein interner Aufruf war, wird nach dem Schneiden zu einer Abhängigkeit über eine Modulgrenze. Die Komplexität verschwindet nicht, sie wandert teilweise in die Schnittstellen. Signalwort: „ohne“.",
+   "Richtig: Man nutzt einen Baustein über das „Was“, nicht über das „Wie“. Beispiel: Eine Liste sortieren lassen, ohne den Sortieralgorithmus zu kennen. Genau das ist der Sinn von Abstraktion.",
+   "Falsch: „Möglichst generisch“ bedeutet, Varianten zu bauen, die vielleicht nie jemand braucht. Das macht den Baustein komplizierter, ohne Nutzen. Abstrahieren lohnt sich nur für Variabilität, die wirklich gebraucht wird.",
+   "Richtig: Eine Abstraktion lohnt sich nur dort, wo sich wahrscheinlich etwas ändert. Beispiel: Ein Interface vor dem Zahlungsanbieter ist sinnvoll, weil der Anbieter wechseln kann. Ein Interface vor einer stabilen Mathematikfunktion bringt nur Aufwand."
   ],
   "explanation": "Abstraktion und Modularisierung machen Komplexität beherrschbar, haben aber Kosten: mehr Schnittstellen, Indirektion und Abstimmung. Fallen: Abstraktion als Selbstzweck, Generalisierung auf Vorrat und die Annahme, Modularisierung erzeuge keine neuen Abhängigkeiten."
  },
@@ -1973,12 +1973,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Der Begriff Belang ist nicht auf technische Schichten beschränkt. Auch fachliche Schnitte trennen Belange und sind oft änderungsstabiler.",
-   "Falsch: Das beschreibt das Single-Responsibility-Prinzip auf Klassenebene. SoC ist allgemeiner und gilt auf jeder Granularität, vom Modul bis zum Gesamtsystem.",
-   "Falsch: Schichten sind nur eine von mehreren Strukturen, Belange zu trennen. Auch Komponenten, Subdomänen oder Pipes & Filter trennen Belange.",
-   "Richtig: Ein falscher Schnitt verteilt Zusammengehöriges auf mehrere Bausteine, die dann viel miteinander abstimmen müssen. Trennung ist daher keine Garantie für lose Kopplung.",
-   "Falsch: Querschnittliche Belange wirken per Definition in vielen Bausteinen. Ein zentraler Baustein kann die Umsetzung bündeln, die Aufrufstellen bleiben aber in den Nutzern.",
-   "Richtig: Der Nutzen der Trennung hängt an stabilen Schnittstellen. Ändern sich diese, wirken Änderungen trotz Trennung über die Grenze."
+   "Richtig: Ein Belang muss nicht technisch sein. Man kann technisch trennen (z. B. Persistenz, Oberfläche) oder fachlich (z. B. Bestellung, Versand). Fachliche Schnitte sind oft stabiler gegenüber Änderungen.",
+   "Falsch: „Jede Klasse hat genau eine Aufgabe“ ist das Single-Responsibility-Prinzip auf Klassenebene. Separation of Concerns ist allgemeiner und gilt auf jeder Ebene, vom Modul bis zum Gesamtsystem.",
+   "Falsch: Schichten sind nur eine Möglichkeit, Belange zu trennen. Auch Komponenten, fachliche Subdomänen oder Pipes & Filter trennen Belange.",
+   "Richtig: Reißt man Zusammengehöriges auseinander, müssen sich die Teile ständig abstimmen. Die Kopplung zwischen ihnen steigt, der Zusammenhalt in jedem Teil sinkt. Trennen allein garantiert also keinen guten Schnitt.",
+   "Falsch: Querschnittliche Belange wie Logging stecken per Definition in vielen Bausteinen. Ein zentraler Baustein kann die Umsetzung bündeln, aber die Aufrufe bleiben in den Nutzern. Signalwort: „vollständig“.",
+   "Richtig: Die Trennung bringt nur etwas, solange die Schnittstelle zwischen den Teilen stabil bleibt. Ändert sich die Schnittstelle, wirken Änderungen trotz Trennung auf beide Seiten."
   ],
   "explanation": "SoC trennt unterschiedliche Belange in eigene Bausteine, technisch oder fachlich, auf jeder Granularität. Fallen: SoC mit SRP gleichsetzen, an Schichten binden, Querschnittsbelange als vollständig kapselbar sehen und die Kopplungskosten schlechter Schnitte übersehen."
  },
@@ -2554,11 +2554,11 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Ein Modul ist eine Einheit mit definierter Schnittstelle und kann viele Klassen umfassen. Die Gleichsetzung mit der Klasse verengt den Begriff.",
-   "Richtig: Das Modul ist die Einheit, an der Information Hiding ansetzt: Nutzer kennen die Schnittstelle, die Entscheidungen dahinter dürfen sich ändern.",
-   "Falsch: Maßgeblich für den Schnitt sind Zusammengehörigkeit und Änderungsgründe, nicht die Zahl der Nutzer. Ein stark genutztes Modul wird zum Änderungsrisiko für viele.",
-   "Richtig: Modularisierung ist rekursiv anwendbar: Ein Modul kann intern wieder in Module gegliedert sein, die ihrerseits Schnittstellen haben.",
-   "Falsch: Modularisierung betrifft die logische Gliederung. Mehrere Module können in einem Artefakt ausgeliefert werden, ein Modul kann sich auch über mehrere Artefakte erstrecken."
+   "Falsch: Ein Modul ist eine Einheit mit definierter Schnittstelle und kann viele Klassen umfassen, z. B. ein ganzes Paket. Modul gleich Klasse fasst den Begriff zu eng.",
+   "Richtig: Hinter der Schnittstelle stecken Entscheidungen, z. B. welche Datenstruktur oder welche Bibliothek verwendet wird. Nutzer kennen nur die Schnittstelle, deshalb dürfen sich diese Entscheidungen ändern. Das ist Information Hiding.",
+   "Falsch: Klingt nach Wiederverwendung, ist aber kein Schnittkriterium. Hängen 30 Module von einem Modul ab, kann jede Änderung daran 30 Stellen brechen. Man schneidet danach, was zusammengehört und sich gemeinsam ändert, nicht nach der Zahl der Nutzer.",
+   "Richtig: Modularisierung lässt sich wiederholt anwenden: Ein Modul kann intern wieder aus Untermodulen bestehen, die ihrerseits Schnittstellen haben.",
+   "Falsch: Hier liegt die Verwechslung mit Microservices. Modularisierung meint die logische Gliederung. Mehrere Module können in einem gemeinsamen Artefakt (z. B. einer JAR) ausgeliefert werden. Signalwort: „immer“."
   ],
   "explanation": "Ein Modul bündelt Zusammengehöriges hinter einer Schnittstelle, kapselt Entscheidungen und kann selbst aus Modulen bestehen. Fallen: Modul gleich Klasse, Modul gleich Deployment-Einheit und Schnitt nach Nutzungshäufigkeit statt nach Zusammengehörigkeit."
  },
@@ -2673,11 +2673,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Richtig: Das ist die Kernidee: Der Zustand wird nur über definierte Operationen verändert, die Konsistenzregeln durchsetzen können.",
-   "Falsch: Verborgene Attribute verhindern nur direkten Zugriff. Konsistenz entsteht erst, wenn die Operationen Invarianten prüfen und durchsetzen.",
-   "Richtig: Die Struktur ist dann Teil der Schnittstelle und kann nicht mehr ohne Folgen für Nutzer geändert werden. Kapselung ohne verborgene Entscheidung nützt wenig.",
-   "Falsch: Kapselung regelt den Zugriff auf den Zustand, nicht die Kommunikationsform. Nachrichten und Ereignisse sind Schnittstellen und mit Kapselung vereinbar.",
-   "Richtig: Auch Module, Komponenten oder Dienste kapseln ihren Zustand hinter einer Schnittstelle. Das Prinzip ist nicht an die Klassenebene gebunden."
+   "Richtig: Das ist die Kernidee: Daten und die Operationen darauf gehören zusammen. Der Zustand wird nur über definierte Operationen geändert, die Regeln durchsetzen können, z. B. „Kontostand darf nicht negativ werden“.",
+   "Falsch: „Private“ verhindert nur den direkten Zugriff. Gibt es einen Setter, der jeden Wert ungeprüft übernimmt, kann der Zustand trotzdem ungültig werden. Konsistenz entsteht erst, wenn die Operationen Regeln prüfen.",
+   "Richtig: Beispiel: Ein Konto hat ein privates Feld saldo, dazu getSaldo() und setSaldo(). Jeder kann setSaldo(-1000000) aufrufen, und will man den Saldo später aus Buchungen berechnen, hängen alle Aufrufer an setSaldo. Die innere Struktur ist also doch nach außen sichtbar. Besser sind Operationen wie einzahlen() und abheben(), die verbergen, wie das Konto intern funktioniert.",
+   "Falsch: Kapselung regelt, wer auf den Zustand zugreifen darf, nicht, wie Bausteine miteinander reden. Nachrichten und Ereignisse sind ebenfalls Schnittstellen und passen gut zur Kapselung.",
+   "Richtig: Auch Module, Komponenten oder Dienste verbergen ihren Zustand hinter einer Schnittstelle. Das Prinzip ist nicht an Klassen gebunden."
   ],
   "explanation": "Kapselung ist das Mittel, Zustand und Operationen zu bündeln und nur über die Schnittstelle zugänglich zu machen; sie ist aber wirkungslos, wenn die Schnittstelle die Interna 1:1 spiegelt. Fallen: private Attribute mit Konsistenz gleichsetzen, Kapselung mit Kommunikationsverbot verwechseln und auf Klassen beschränken."
  },
@@ -2830,11 +2830,11 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Fachliche Bausteine reichen typischerweise durch mehrere Schichten. Die Schichtung ist eine technische Gliederung und bildet die Fachlichkeit nicht ab.",
-   "Falsch: Eine fachliche Änderung berührt dann meist alle Schichten. Fachlicher Schnitt bündelt zusammengehörige Änderungen in einem Baustein.",
-   "Richtig: Beide Gliederungen stehen orthogonal. Typisch sind fachliche Schnitte, innerhalb derer technische Schichten oder Strukturen bei Bedarf wiederkehren.",
-   "Falsch: Technische Anforderungen und Qualitäten erfordern weiterhin technische Strukturentscheidungen. Fachlich und technisch ergänzen sich.",
-   "Falsch: Das Datenbankschema ist ein technisches Artefakt und bildet fachliche Zusammenhänge oft nur teilweise ab."
+   "Falsch: Ein fachlicher Baustein wie „Bestellung“ braucht meist eine Oberfläche, Logik und Datenhaltung, er reicht also durch mehrere Schichten. Schichten sind eine technische Gliederung und bilden die Fachlichkeit nicht ab.",
+   "Falsch: Beispiel Onlineshop: Für das neue Feature „Gutscheine“ muss man bei rein technischer Aufteilung Oberfläche, Logik und Datenschicht anfassen. Eine fachliche Änderung verteilt sich also über alle Schichten, das ist das Gegenteil von minimaler Kopplung.",
+   "Richtig: Bild: eine Tabelle. Die Spalten sind fachliche Bausteine (Katalog, Bestellung, Kunde), die Zeilen technische Schichten (UI, Logik, Daten). Beide Gliederungen laufen quer zueinander, und ein fachlicher Baustein enthält Anteile aus mehreren Schichten.",
+   "Falsch: Auch bei fachlichem Schnitt braucht man weiterhin technische Struktur, z. B. Schichten innerhalb des Bausteins „Bestellung“. Fachliche und technische Gliederung ergänzen sich, keine ersetzt die andere.",
+   "Falsch: Das Datenbankschema ist ein technisches Artefakt, oft historisch gewachsen. Es bildet fachliche Zusammenhänge meist nur teilweise ab und taugt nicht als Bauplan für die Bausteine."
   ],
   "explanation": "Fachlicher Schnitt und technische Schichtung stehen orthogonal: Fachliche Bausteine gehen oft durch mehrere Schichten, technische Strukturen bleiben trotzdem nötig. Fallen: Gleichsetzen von Fachbausteinen mit Schichten und Schnitt nach Datenbankschema."
  },
@@ -2916,12 +2916,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Kopplung betrifft Beziehungen zwischen Bausteinen, Kohäsion den Zusammenhalt innerhalb eines Bausteins. Beide begünstigen sich häufig, sind aber getrennte Kriterien.",
-   "Richtig: Entkopplung durch Schnittstellen, Vermittler oder Events kostet Aufwand, erzeugt Indirektion und macht Abläufe schwerer nachvollziehbar. Der Nutzen muss die Kosten rechtfertigen.",
-   "Falsch: Physische Verteilung ändert nichts an der fachlichen Abhängigkeit und führt zusätzliche Kopplung ein, etwa über Netzwerk, Verfügbarkeit und Datenformate.",
-   "Richtig: Ohne Beziehungen gäbe es keine Zusammenarbeit. Lose Kopplung begrenzt, was Bausteine voneinander kennen und annehmen müssen.",
-   "Richtig: Wenige, gut definierte Abhängigkeiten lassen sich im Test durch Testdoubles ersetzen, sodass ein Baustein isoliert geprüft werden kann.",
-   "Falsch: Zusätzliche Entkopplung geht meist zulasten von Einfachheit, Nachvollziehbarkeit oder Performance. Sie ist ein Zielkonflikt, kein Selbstzweck."
+   "Falsch: Kopplung beschreibt die Beziehungen zwischen Bausteinen, Kohäsion den Zusammenhalt innerhalb eines Bausteins. Beides hängt oft zusammen, ist aber nicht dasselbe.",
+   "Richtig: Entkopplung ist nicht gratis. Mit Interfaces, Vermittlern oder Events sieht man im Code nicht mehr direkt, wer wen aufruft, und Abläufe sind schwerer zu verfolgen. Der Nutzen muss diese Kosten rechtfertigen.",
+   "Falsch: Getrennte Server ändern nichts daran, dass A fachlich auf B angewiesen ist. Es kommt sogar Kopplung dazu: über Netzwerk, Verfügbarkeit und gemeinsame Datenformate. Verteilung ist nicht gleich Entkopplung.",
+   "Richtig: Ohne Beziehungen gäbe es keine Zusammenarbeit. „Lose“ heißt: Bausteine wissen möglichst wenig voneinander und machen möglichst wenige Annahmen übereinander, nicht: Sie haben nichts miteinander zu tun.",
+   "Richtig: Hat ein Baustein nur wenige, klar definierte Abhängigkeiten, lassen sich diese im Test durch Testdoubles (z. B. Mocks) ersetzen. Dann kann man den Baustein allein prüfen.",
+   "Falsch: Mehr Entkopplung geht meist zulasten von Einfachheit, Nachvollziehbarkeit oder Performance. Es ist eine Abwägung, kein Gewinn ohne Preis. Signalwörter: „jede“ und „ohne“."
   ],
   "explanation": "Lose Kopplung heißt: wenig gegenseitiges Wissen, nicht keine Beziehung. Sie erleichtert Änderung und isoliertes Testen, kostet aber Indirektion und Nachvollziehbarkeit. Fallen: Verwechslung mit Kohäsion, physische Verteilung als Entkopplung, Entkopplung ohne Gegenwirkung."
  },
@@ -2994,12 +2994,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Der Broker entkoppelt zeitlich (asynchrone Zustellung). Format und Bedeutung der Nachricht bleiben jedoch eine gemeinsame Abhängigkeit von Sender und Empfänger.",
-   "Falsch: Ein Broker leitet Nachrichten weiter, übersetzt sie aber in der Regel nicht. Ändert der Sender das Format, bricht der Empfänger trotzdem.",
-   "Falsch: Auch ohne direkte Kenntnis hängen Empfänger von der Bedeutung der Nachricht ab. Semantische Änderungen müssen daher abgestimmt oder abwärtskompatibel erfolgen.",
-   "Richtig: Die Beziehung entsteht erst zur Laufzeit über Topics, Konfiguration oder Nachrichtenformate und fehlt in Importen und Aufrufgraphen. Sie muss deshalb explizit dokumentiert werden.",
-   "Falsch: Dynamische Kopplung ist nicht automatisch geringer. Sie ist oft nur weniger sichtbar, die fachliche Abhängigkeit besteht fort.",
-   "Richtig: Der Broker ist ein zusätzlicher Baustein, dessen Verfügbarkeit und Konfiguration nun für die Kommunikation vorausgesetzt werden. Das ist eine zusätzliche Laufzeitabhängigkeit."
+   "Richtig: Bild: Briefkasten statt Telefonat. Der Empfänger muss nicht gleichzeitig da sein (zeitliche Entkopplung). Beide müssen aber weiterhin dieselbe „Sprache“ sprechen, also dasselbe Nachrichtenformat und dieselbe Bedeutung kennen.",
+   "Falsch: Ein Broker leitet Nachrichten weiter, übersetzt sie aber in der Regel nicht, so wie die Post einen Brief nicht umschreibt. Ändert der Sender das Format, bricht der Empfänger trotzdem.",
+   "Falsch: Der Sender kennt die Empfänger nicht mehr, aber die Empfänger verlassen sich weiterhin auf die Bedeutung der Nachricht. Wer die Bedeutung ändert, muss das abstimmen oder abwärtskompatibel tun.",
+   "Richtig: Im Code steht kein Import und kein Aufruf des Empfängers mehr. Die Verbindung steckt nur noch in Topic-Namen, Konfiguration und Nachrichtenformaten. Die Abhängigkeit ist also noch da, aber schwerer zu sehen, und muss deshalb dokumentiert werden.",
+   "Falsch: „Dynamisch“ heißt nur, dass die Kopplung erst zur Laufzeit entsteht und schwerer zu sehen ist. Weniger wird sie dadurch nicht: Die fachliche Abhängigkeit bleibt bestehen.",
+   "Richtig: Der Broker ist ein zusätzlicher Baustein, der laufen und richtig konfiguriert sein muss. Fällt er aus, kommt keine Nachricht mehr an. Das ist eine neue Laufzeitabhängigkeit."
   ],
   "explanation": "Ein Broker entkoppelt zeitlich und technisch, verlagert Abhängigkeiten aber in die Laufzeit und versteckt sie vor statischer Analyse; fachliche und Formatabhängigkeiten bleiben, zusätzlich entsteht eine Abhängigkeit vom Broker. Falle: „dynamisch“ mit „lose“ gleichsetzen."
  },
@@ -6686,12 +6686,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Richtig: Verfügbarkeit und Antwortzeit des Dienstes wirken direkt auf den Baustein zurück, sofern sie nicht durch Timeouts oder Fallbacks abgefedert werden.",
-   "Falsch: Die Abhängigkeit geht vom Baustein zum Dienst und ist damit ausgehend (efferent). Afferent zählt, wie viele andere Bausteine von diesem Baustein abhängen.",
-   "Falsch: Ein SLA deckt höchstens Verfügbarkeit und Reaktionszeiten ab, nicht API-Änderungen, Versionswechsel oder Abkündigungen. Die strukturelle Kopplung bleibt.",
-   "Richtig: Ist das fremde API im Code verstreut, muss bei einem Wechsel jede Aufrufstelle angepasst werden. Eine Kapselung an einer Stelle würde den Aufwand bündeln.",
-   "Richtig: Ausgehende Abhängigkeiten zu einem fremdkontrollierten, volatilen Element erhöhen die Instabilität im Sinne der Stabilitätsmetrik: Der Baustein muss auf Änderungen des Dienstes reagieren.",
-   "Falsch: Auch zur Entwicklungszeit hängt der Code an Datentypen, Bibliotheken und Aufrufkonventionen des Anbieters. Die Kopplung zeigt sich schon beim Kompilieren und Testen."
+   "Richtig: Ist der Kartendienst ausgefallen oder langsam, merkt das der Baustein sofort, auch wenn sich am API nichts geändert hat. Abfedern lässt sich das nur mit Timeouts oder Fallbacks.",
+   "Falsch: Eselsbrücke: Afferent heißt Ankommend, also wie viele andere von diesem Baustein abhängen. Der Baustein nutzt aber den Dienst, die Abhängigkeit geht also hinaus. Das ist efferent, nicht afferent.",
+   "Falsch: Ein SLA garantiert höchstens Verfügbarkeit und Reaktionszeiten. Es garantiert nicht, dass das API gleich bleibt oder nicht abgekündigt wird. Die Abhängigkeit im Code bleibt bestehen.",
+   "Richtig: Ist der Dienst an 40 Stellen direkt eingebaut, muss man beim Anbieterwechsel 40 Stellen ändern. Kapselt man ihn hinter einem eigenen Adapter, ist es nur eine Stelle.",
+   "Richtig: Efferent heißt Exit, also ausgehend: Der Baustein hängt vom Dienst ab. Instabilität = ausgehende ÷ (ankommende + ausgehende) Abhängigkeiten. Je mehr ausgehende Abhängigkeiten, vor allem zu fremden, sich ändernden Diensten, desto öfter muss der Baustein auf Änderungen anderer reagieren.",
+   "Falsch: Der Code hängt schon beim Entwickeln am Anbieter: an dessen Datentypen, Bibliotheken und Aufrufkonventionen. Die Kopplung zeigt sich also schon beim Kompilieren und Testen, nicht erst zur Laufzeit."
   ],
   "explanation": "Direkt und verstreut eingebundene Fremddienste koppeln den Baustein efferent an ein fremdkontrolliertes, volatiles Element: Ausfälle, API-Änderungen und Anbieterwechsel schlagen durch. Fallen: SLA als Lösung, afferent mit efferent verwechseln, Kopplung nur zur Laufzeit sehen."
  },
@@ -8274,12 +8274,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Schon in sequenziellen Programmen sind Wirkungen schwer vorhersagbar, weil jede Stelle den Zustand ändern kann. Nebenläufigkeit verschärft das Problem nur.",
-   "Richtig: Eine Funktion liest oder ändert den Zustand, ohne dass das in Parametern oder Rückgabewerten erscheint. Das erschwert Verständnis und Test.",
-   "Richtig: Die Bausteine sind über den gemeinsamen Zustand verbunden: Eine Änderung durch einen wirkt auf alle anderen. Das ist Kopplung ohne sichtbaren Aufruf.",
-   "Falsch: Dokumentation macht die Abhängigkeiten sichtbar, entfernt sie aber nicht. Die Wechselwirkungen und die Abhängigkeit der Tests untereinander bleiben bestehen.",
-   "Falsch: Unveränderliche Werte können sich nicht durch andere Stellen ändern. Das Kernproblem, unkontrollierte Wirkungen durch Änderungen, entfällt.",
-   "Richtig: Das Ergebnis eines Tests hängt davon ab, was frühere Tests im Zustand hinterlassen haben, etwa bei wechselnder Reihenfolge."
+   "Falsch: Auch ohne Threads weiß man nie sicher, welche Stelle den Zustand zuletzt geändert hat. Bild: ein Whiteboard, auf das jeder schreiben darf. Nebenläufigkeit macht das Problem nur schlimmer, sie verursacht es nicht.",
+   "Richtig: Eine Funktion liest oder ändert heimlich eine globale Variable. In ihren Parametern und ihrem Rückgabewert sieht man das nicht. Wer die Funktion verstehen oder testen will, muss diese versteckte Abhängigkeit erst entdecken.",
+   "Richtig: Zwei Bausteine rufen sich nie gegenseitig auf, sind aber über die gemeinsame Variable verbunden: Ändert einer den Wert, merkt es der andere. Das ist Kopplung ohne sichtbaren Aufruf.",
+   "Falsch: Dokumentation macht die Abhängigkeiten sichtbar, entfernt sie aber nicht. Die Bausteine beeinflussen sich weiterhin gegenseitig, und Tests bleiben voneinander abhängig. Signalwort: „beseitigt“.",
+   "Falsch: Eine Konstante kann niemand ändern. Damit fällt das Kernproblem weg, dass irgendeine Stelle den Wert unbemerkt verändert. Problematisch ist veränderlicher globaler Zustand.",
+   "Richtig: Test 1 hinterlässt einen Wert im globalen Zustand, Test 2 schlägt deshalb fehl, aber nur in dieser Reihenfolge. Die Tests sind dann nicht mehr voneinander isoliert."
   ],
   "explanation": "Globaler Zustand verbirgt Abhängigkeiten, koppelt Bausteine ohne sichtbare Aufrufe und macht Tests reihenfolgeabhängig. Fallen: Problem nur bei Nebenläufigkeit sehen, Dokumentation als Heilmittel und unveränderliche Werte mit veränderlichem Zustand gleichsetzen."
  },
@@ -9027,12 +9027,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Sichtenbasiertes Vorgehen lässt sich mit Top-down und Bottom-up kombinieren und deckt unterschiedliche Fragestellungen ab.",
-   "Falsch: Der bisherige Entwurf bleibt gültig. Das Framework ist eine Randbedingung, die über Bottom-up-Anteile einbezogen wird.",
-   "Richtig: Heuristiken geben Orientierung für den Einstieg; ob der Entwurf trägt, zeigt erst seine Bewertung.",
-   "Falsch: Heuristiken sind Erfahrungsregeln, keine Garantien. Das Ergebnis muss weiter gegen Anforderungen und Qualitäten bewertet werden.",
-   "Falsch: Das ist eine Abwägung im Einzelfall. Ein gesetztes Framework kann auch die fachliche Struktur beeinflussen; Kosten und Risiken sind abzuwägen.",
-   "Richtig: Je nach Wissensstand und Randbedingungen wechselt man zwischen den Richtungen."
+   "Richtig: Sichten lassen sich mit Top-down und Bottom-up kombinieren. Jede Sicht beantwortet andere Fragen (Aufbau, Ablauf, Verteilung) und hilft so, die Struktur von mehreren Seiten abzusichern.",
+   "Falsch: Das Framework ist eine Randbedingung, kein Beweis, dass der bisherige Entwurf falsch war. Man bezieht es von unten (bottom-up) in den bestehenden Entwurf ein, statt alles wegzuwerfen.",
+   "Richtig: Eine Heuristik ist eine Faustregel, die sagt, womit man anfangen sollte. Ob der Entwurf am Ende trägt, zeigt erst die Bewertung gegen die Anforderungen.",
+   "Falsch: „Teile und herrsche“ sagt nur, dass man zerlegen soll, nicht, wie man richtig schneidet. Man kann die Regel korrekt anwenden und trotzdem schlecht zerlegen. Heuristiken sind Faustregeln, keine Garantien, die Bewertung bleibt nötig. Signalwort: „entfallen“.",
+   "Falsch: „Technik muss immer der Fachlichkeit folgen“ ist zu absolut. Ein gesetztes Framework kann auch die fachliche Struktur beeinflussen. Ob man das Framework anpasst oder die Struktur, ist eine Abwägung von Kosten und Risiken im Einzelfall.",
+   "Richtig: In der Praxis wechselt man je nach Wissensstand zwischen den Richtungen: oben grob planen, unten an gesetzten Teilen wie dem Framework anpassen, dann wieder nach oben abgleichen."
   ],
   "explanation": "Top-down und Bottom-up werden kombiniert und iterativ eingesetzt; Heuristiken (Riskantestes zuerst, Teile und herrsche) geben Startpunkte, ersetzen aber keine Bewertung; Sichten ergänzen. Fallen: Neustart statt Anpassung, Heuristiken als verbindlich."
  },

@@ -1436,12 +1436,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Abstraction only helps if it really hides what is inessential. Additional levels without benefit force indirections and make the system harder to follow.",
-   "Correct: Every module needs a defined interface that has to be agreed upon and maintained. The gain in manageability is paid for with additional coordination effort.",
-   "Wrong: Cutting into modules creates dependencies across module boundaries that were internal before. Part of the complexity shifts to the interfaces.",
-   "Correct: An abstraction describes what a building block provides, not how. This makes it possible to understand the interplay without overseeing every detail.",
-   "Wrong: Excessive generalization creates complexity for cases that never occur. The value of an abstraction depends on whether it covers variability that is actually needed.",
-   "Correct: At stable places an additional abstraction brings no gain in modifiability, only effort. Its value results from the expected direction of change."
+   "Wrong: Every layer is one more jump when reading: to understand what happens, you have to follow all layers. Abstraction only helps if it really hides what is unimportant. Signal word: “every”.",
+   "Correct: Cutting a system into modules requires interfaces between them. They must be agreed on, documented and maintained. Modularization is not free: you gain overview and pay with coordination.",
+   "Wrong: What used to be an internal call becomes a dependency across a module boundary after cutting. Complexity does not disappear, part of it moves into the interfaces. Signal word: “without”.",
+   "Correct: You use a building block via the “what”, not the “how”. Example: sorting a list without knowing the sorting algorithm. That is the point of abstraction.",
+   "Wrong: “As generic as possible” means building variants that nobody may ever need. That makes the building block more complicated without benefit. Abstraction only pays off for variability that is actually needed.",
+   "Correct: An abstraction only pays off where something is likely to change. Example: an interface in front of the payment provider makes sense because the provider may change. An interface in front of a stable math function only adds effort."
   ],
   "explanation": "Abstraction and modularization make complexity manageable but have costs: more interfaces, indirection and coordination. Traps: abstraction as an end in itself, generalization in advance, and the assumption that modularization creates no new dependencies."
  },
@@ -1553,12 +1553,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: The term concern is not limited to technical layers. Domain-oriented cuts also separate concerns and are often more stable against change.",
-   "Wrong: That describes the single responsibility principle at class level. SoC is more general and applies at any granularity, from module to overall system.",
-   "Wrong: Layers are only one of several structures for separating concerns. Components, subdomains or pipes & filters also separate concerns.",
-   "Correct: A wrong cut distributes things that belong together across several building blocks, which then have to coordinate a lot. Separation is therefore no guarantee for loose coupling.",
-   "Wrong: Crosscutting concerns by definition act in many building blocks. A central building block can bundle the implementation, but the call sites remain in the users.",
-   "Correct: The benefit of separation depends on stable interfaces. If these change, changes cross the boundary despite the separation."
+   "Correct: A concern does not have to be technical. You can separate technically (e.g. persistence, UI) or by domain (e.g. ordering, shipping). Domain cuts are often more stable against change.",
+   "Wrong: “Every class has exactly one task” is the single responsibility principle at class level. Separation of concerns is more general and applies at every level, from module to whole system.",
+   "Wrong: Layers are only one way to separate concerns. Components, domain subdomains or pipes & filters also separate concerns.",
+   "Correct: If you tear apart things that belong together, the parts have to coordinate constantly. Coupling between them rises, cohesion within each part falls. Separating alone does not guarantee a good cut.",
+   "Wrong: Cross-cutting concerns such as logging are by definition present in many building blocks. A central building block can bundle the implementation, but the calls remain in the users. Signal word: “fully”.",
+   "Correct: The separation only pays off as long as the interface between the parts stays stable. If the interface changes, changes affect both sides despite the separation."
   ],
   "explanation": "SoC separates different concerns into their own building blocks, technically or by domain, at any granularity. Traps: equating SoC with SRP, tying it to layers, regarding crosscutting concerns as fully encapsulable, and overlooking the coupling costs of bad cuts."
  },
@@ -1975,11 +1975,11 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: A module is a unit with a defined interface and can comprise many classes. Equating it with the class narrows the term.",
-   "Correct: The module is the unit where information hiding applies: users know the interface, the decisions behind it may change.",
-   "Wrong: What matters for the cut are belonging together and reasons for change, not the number of users. A heavily used module becomes a change risk for many.",
-   "Correct: Modularization can be applied recursively: a module can internally be structured into modules which in turn have interfaces.",
-   "Wrong: Modularization concerns the logical structure. Several modules can be delivered in one artifact, and a module can also span several artifacts."
+   "Wrong: A module is a unit with a defined interface and can comprise many classes, e.g. a whole package. Equating module and class makes the term too narrow.",
+   "Correct: Behind the interface are decisions, e.g. which data structure or library is used. Users only know the interface, so these decisions may change. That is information hiding.",
+   "Wrong: Sounds like reuse, but it is not a cutting criterion. If 30 modules depend on one module, every change to it can break 30 places. You cut by what belongs together and changes together, not by the number of users.",
+   "Correct: Modularization can be applied repeatedly: a module can internally consist of submodules, which in turn have interfaces.",
+   "Wrong: This is where the confusion with microservices lies. Modularization refers to the logical structure. Several modules can be delivered in one shared artifact (e.g. a JAR). Signal word: “always”."
   ],
   "explanation": "A module bundles things that belong together behind an interface, encapsulates decisions and can itself consist of modules. Traps: module equals class, module equals deployment unit, and cutting by usage frequency instead of belonging together."
  },
@@ -2073,11 +2073,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Correct: That is the core idea: the state is changed only via defined operations, which can enforce consistency rules.",
-   "Wrong: Hidden attributes only prevent direct access. Consistency arises only when the operations check and enforce invariants.",
-   "Correct: The structure is then part of the interface and can no longer be changed without consequences for users. Encapsulation without a hidden decision achieves little.",
-   "Wrong: Encapsulation governs access to the state, not the form of communication. Messages and events are interfaces and compatible with encapsulation.",
-   "Correct: Modules, components or services also encapsulate their state behind an interface. The principle is not tied to the class level."
+   "Correct: That is the core idea: data and the operations on it belong together. The state is changed only via defined operations, which can enforce rules, e.g. “the balance must not become negative”.",
+   "Wrong: “Private” only prevents direct access. If there is a setter that accepts any value unchecked, the state can still become invalid. Consistency arises only when the operations check rules.",
+   "Correct: Example: an account has a private field balance plus getBalance() and setBalance(). Anyone can call setBalance(-1000000), and if you later want to compute the balance from bookings, all callers depend on setBalance. So the internal structure is visible from outside after all. Operations such as deposit() and withdraw() are better, because they hide how the account works internally.",
+   "Wrong: Encapsulation governs who may access the state, not how building blocks talk to each other. Messages and events are interfaces too and fit well with encapsulation.",
+   "Correct: Modules, components or services also hide their state behind an interface. The principle is not tied to classes."
   ],
   "explanation": "Encapsulation is the means of bundling state and operations and making them accessible only via the interface; it is ineffective if the interface mirrors the internals 1:1. Traps: equating private attributes with consistency, confusing encapsulation with a ban on communication, and restricting it to classes."
  },
@@ -2185,11 +2185,11 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: Domain building blocks typically reach through several layers. Layering is a technical division and does not reflect the domain.",
-   "Wrong: A domain change then usually touches all layers. A domain cut bundles changes that belong together in one building block.",
-   "Correct: The two divisions are orthogonal. Typical are domain cuts within which technical layers or structures recur as needed.",
-   "Wrong: Technical requirements and qualities still demand technical structural decisions. Domain and technical aspects complement each other.",
-   "Wrong: The database schema is a technical artefact and often reflects domain relationships only partially."
+   "Wrong: A domain building block such as “Order” usually needs a UI, logic and data storage, so it runs through several layers. Layers are a technical structure and do not reflect the domain.",
+   "Wrong: Online shop example: with a purely technical split, the new feature “vouchers” requires touching the UI, logic and data layer. A domain change is spread over all layers, which is the opposite of minimal coupling.",
+   "Correct: Picture a table. The columns are domain building blocks (catalog, order, customer), the rows are technical layers (UI, logic, data). The two structures run across each other, and one domain building block contains parts of several layers.",
+   "Wrong: Even with a domain cut you still need technical structure, e.g. layers within the “Order” building block. Domain and technical structure complement each other, neither replaces the other.",
+   "Wrong: The database schema is a technical artifact, often grown historically. It usually reflects domain relationships only partially and is not a good blueprint for the building blocks."
   ],
   "explanation": "Domain cut and technical layering are orthogonal: domain building blocks often run through several layers, yet technical structures remain necessary. Traps: equating domain blocks with layers and cutting by database schema."
  },
@@ -2255,12 +2255,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: Coupling concerns relationships between building blocks, cohesion the unity within a building block. They often favour each other but are separate criteria.",
-   "Correct: Decoupling via interfaces, mediators or events costs effort, creates indirection and makes flows harder to trace. The benefit has to justify the cost.",
-   "Wrong: Physical distribution does not change the functional dependency and introduces additional coupling, e.g. via network, availability and data formats.",
-   "Correct: Without relationships there would be no cooperation. Loose coupling limits what building blocks have to know and assume about each other.",
-   "Correct: Few, well-defined dependencies can be replaced by test doubles in tests, so that a building block can be checked in isolation.",
-   "Wrong: Additional decoupling usually comes at the expense of simplicity, traceability or performance. It is a trade-off, not an end in itself."
+   "Wrong: Coupling describes the relationships between building blocks, cohesion the togetherness within a building block. The two are often related, but they are not the same.",
+   "Correct: Decoupling is not free. With interfaces, mediators or events, the code no longer shows directly who calls whom, and flows are harder to follow. The benefit must justify these costs.",
+   "Wrong: Separate servers do not change the fact that A depends on B functionally. Coupling is even added: via the network, availability and shared data formats. Distribution is not decoupling.",
+   "Correct: Without relationships there would be no collaboration. “Loose” means building blocks know as little as possible about each other and make as few assumptions as possible, not that they have nothing to do with each other.",
+   "Correct: If a building block has only a few, clearly defined dependencies, they can be replaced by test doubles (e.g. mocks) in tests. Then the building block can be checked on its own.",
+   "Wrong: More decoupling usually comes at the expense of simplicity, traceability or performance. It is a trade-off, not a gain without a price. Signal words: “every” and “without”."
   ],
   "explanation": "Loose coupling means little mutual knowledge, not no relationship. It eases change and isolated testing but costs indirection and traceability. Traps: confusion with cohesion, physical distribution as decoupling, decoupling without counter-effects."
  },
@@ -2304,12 +2304,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: The broker decouples in time (asynchronous delivery). However, format and meaning of the message remain a shared dependency of sender and receiver.",
-   "Wrong: A broker forwards messages but generally does not translate them. If the sender changes the format, the receiver breaks anyway.",
-   "Wrong: Even without direct knowledge, receivers depend on the meaning of the message. Semantic changes must therefore be coordinated or backward-compatible.",
-   "Correct: The relationship arises only at runtime via topics, configuration or message formats and is absent from imports and call graphs. It must therefore be documented explicitly.",
-   "Wrong: Dynamic coupling is not automatically lower. It is often merely less visible; the functional dependency remains.",
-   "Correct: The broker is an additional building block whose availability and configuration are now presupposed for communication. This is an additional runtime dependency."
+   "Correct: Picture a mailbox instead of a phone call. The receiver does not have to be available at the same time (temporal decoupling). But both still have to speak the same “language”, i.e. know the same message format and meaning.",
+   "Wrong: A broker forwards messages but usually does not translate them, just as the post office does not rewrite a letter. If the sender changes the format, the receiver still breaks.",
+   "Wrong: The sender no longer knows the receivers, but the receivers still rely on the meaning of the message. Anyone changing the meaning has to coordinate or stay backward compatible.",
+   "Correct: The code no longer contains an import or call of the receiver. The connection only lives in topic names, configuration and message formats. So the dependency still exists but is harder to see, and must therefore be documented.",
+   "Wrong: “Dynamic” only means the coupling arises at runtime and is harder to see. It does not become smaller: the functional dependency remains.",
+   "Correct: The broker is an additional building block that must be running and correctly configured. If it fails, no message arrives. That is a new runtime dependency."
   ],
   "explanation": "A broker decouples in time and technically but moves dependencies to runtime and hides them from static analysis; functional and format dependencies remain, and a dependency on the broker is added. Trap: equating “dynamic” with “loose”."
  },
@@ -5001,12 +5001,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Correct: The service’s availability and response time directly affect the building block unless cushioned by timeouts or fallbacks.",
-   "Wrong: The dependency runs from the building block to the service and is thus outgoing (efferent). Afferent counts how many other building blocks depend on this one.",
-   "Wrong: An SLA covers at most availability and response times, not API changes, version changes or deprecations. The structural coupling remains.",
-   "Correct: If the external API is scattered across the code, every call site has to be adapted on a switch. Encapsulation in one place would concentrate the effort.",
-   "Correct: Outgoing dependencies on an externally controlled, volatile element increase instability in the sense of the stability metric: the building block has to react to changes in the service.",
-   "Wrong: At development time too, the code depends on the provider’s data types, libraries and calling conventions. The coupling shows up when compiling and testing."
+   "Correct: If the map service is down or slow, the building block notices immediately, even if nothing changed in the API. This can only be cushioned with timeouts or fallbacks.",
+   "Wrong: Memory aid: afferent means arriving, i.e. how many others depend on this building block. But the building block uses the service, so the dependency goes outward. That is efferent, not afferent.",
+   "Wrong: An SLA guarantees at most availability and response times. It does not guarantee that the API stays the same or is not discontinued. The dependency in the code remains.",
+   "Correct: If the service is built in directly at 40 places, switching providers means changing 40 places. If it is encapsulated behind an own adapter, it is only one place.",
+   "Correct: Efferent means exit, i.e. outgoing: the building block depends on the service. Instability = outgoing ÷ (incoming + outgoing) dependencies. The more outgoing dependencies, especially to external, changing services, the more often the building block has to react to others' changes.",
+   "Wrong: The code depends on the provider already during development: on its data types, libraries and calling conventions. The coupling shows up when compiling and testing, not only at runtime."
   ],
   "explanation": "Directly and scatteredly integrated external services couple the building block efferently to an externally controlled, volatile element: outages, API changes and provider switches hit it. Traps: SLA as the solution, confusing afferent with efferent, seeing coupling only at runtime."
  },
@@ -6165,12 +6165,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Even in sequential programs effects are hard to predict because every place can change the state. Concurrency merely aggravates the problem.",
-   "Correct: A function reads or changes the state without this appearing in parameters or return values. This hampers understanding and testing.",
-   "Correct: The building blocks are linked through the shared state: a change by one acts on all others. This is coupling without a visible call.",
-   "Wrong: Documentation makes the dependencies visible but does not remove them. The interactions and the dependence of tests on each other remain.",
-   "Wrong: Immutable values cannot be changed by other places. The core problem, uncontrolled effects through changes, is absent.",
-   "Correct: The result of a test depends on what earlier tests left in the state, for example when the order changes."
+   "Wrong: Even without threads you never know for sure which place changed the state last. Picture a whiteboard that anyone may write on. Concurrency only makes the problem worse, it does not cause it.",
+   "Correct: A function secretly reads or changes a global variable. Its parameters and return value do not show this. Anyone who wants to understand or test the function first has to discover this hidden dependency.",
+   "Correct: Two building blocks never call each other but are connected via the shared variable: if one changes the value, the other notices. That is coupling without a visible call.",
+   "Wrong: Documentation makes the dependencies visible but does not remove them. The building blocks still influence each other, and tests remain dependent on each other. Signal word: “eliminates”.",
+   "Wrong: Nobody can change a constant. That removes the core problem that some place changes the value unnoticed. Mutable global state is what causes trouble.",
+   "Correct: Test 1 leaves a value in the global state, so test 2 fails, but only in this order. The tests are then no longer isolated from each other."
   ],
   "explanation": "Global state hides dependencies, couples building blocks without visible calls and makes tests order-dependent. Traps: seeing the problem only with concurrency, documentation as a remedy, and equating immutable values with mutable state."
  },
@@ -6745,12 +6745,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: A view-based approach can be combined with top-down and bottom-up and covers different questions.",
-   "Wrong: The design so far remains valid. The framework is a constraint that is incorporated through bottom-up parts.",
-   "Correct: Heuristics give orientation for getting started; whether the design holds is only shown by its evaluation.",
-   "Wrong: Heuristics are rules of thumb, not guarantees. The result must still be evaluated against requirements and qualities.",
-   "Wrong: This is a case-by-case trade-off. A fixed framework can also influence the domain structure; cost and risks must be weighed.",
-   "Correct: Depending on the state of knowledge and constraints one switches between the directions."
+   "Correct: Views can be combined with top-down and bottom-up. Each view answers different questions (structure, runtime, deployment) and thus helps secure the structure from several angles.",
+   "Wrong: The framework is a constraint, not proof that the previous design was wrong. It is incorporated bottom-up into the existing design instead of throwing everything away.",
+   "Correct: A heuristic is a rule of thumb that tells you where to start. Whether the design holds up in the end is only shown by evaluating it against the requirements.",
+   "Wrong: “Divide and conquer” only says that you should decompose, not how to cut correctly. You can apply the rule correctly and still decompose badly. Heuristics are rules of thumb, not guarantees, so evaluation is still needed. Signal word: “can be omitted”.",
+   "Wrong: “Technology must always follow the domain” is too absolute. A given framework can also influence the domain structure. Whether to adapt the framework or the structure is a case-by-case trade-off of costs and risks.",
+   "Correct: In practice you switch between directions depending on what you know: plan roughly from the top, adapt to given parts such as the framework at the bottom, then reconcile at the top again."
   ],
   "explanation": "Top-down and bottom-up are combined and applied iteratively; heuristics (riskiest first, divide and conquer) give starting points but do not replace evaluation; views complement. Traps: restarting instead of adjusting, heuristics as binding."
  },
