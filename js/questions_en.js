@@ -61,11 +61,11 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: The white box complements the black box. Responsibility, interfaces and assurances for users of the block remain described in the black box.",
-   "Wrong: The required interfaces also belong to the outside view. The black box hides the inside, not the dependencies towards the outside.",
-   "Correct: The white box refines the black box with the inside view. Both describe the same building block and must be consistent.",
-   "Wrong: Black box and white box distinguish the level of detail (outside vs. inside view), not the view. Both occur e.g. in the building block view.",
-   "Wrong: Every contained building block has its black-box description (responsibility, interfaces). Only when needed is it itself opened as a white box."
+   "Wrong: The white box complements the black box, it does not replace it. Picture a coffee machine: the black box says what the machine delivers (coffee at the push of a button) and what it needs (power, water). The white box shows the inside (grinder, pump, heater). Whoever only wants to use the machine still reads the black box.",
+   "Wrong: What a building block needs is also part of the outside view. For the coffee machine, the power connection and water tank are in the user manual, because nobody can use it without them. The black box hides the inside, not the dependencies on the outside.",
+   "Correct: The white box shows how grinder, pump and heater together deliver what the black box promises, e.g. coffee in 30 seconds. The white box must then not show a heater that takes two minutes. Both describe the same building block and must fit together.",
+   "Wrong: Black box and white box differ in how deep you look (from outside or inside), not in which view is used. The building block view contains both: first the black box, then the white box when needed.",
+   "Wrong: Every building block in the white box immediately gets its black-box description: what is it responsible for, which interfaces does it have? The grinder is described, for example, as “grinds beans on request”. It is only opened (as a white box) when that is needed."
   ],
   "explanation": "Black box = outside view (WHAT), white box = inside view (HOW), consistent and complementary. Traps: confusing black/white box with building block view/runtime view, assigning required interfaces to the white box, treating the white box as a replacement."
  },
@@ -270,12 +270,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Very fine-grained building blocks tear apart what belongs together and create more relationships between building blocks. Coupling then tends to rise rather than fall.",
-   "Correct: What belongs together functionally lies in the same building block. A change to this aspect then affects few building blocks.",
-   "Correct: Cohesion (inside) and coupling (outside) are independent criteria. A building block that is consistent in itself can have many dependencies on others.",
-   "Wrong: A wide interface exposes internals and makes clients depend on more details. This increases coupling and violates information hiding.",
-   "Wrong: That describes coupling. Cohesion denotes the internal unity within a building block, not the relationships to neighbours.",
-   "Correct: A business-oriented cut bundles what belongs together (cohesion) and thereby needs fewer relationships between building blocks. It is a tendency, not a guarantee."
+   "Wrong: If you cut too finely, things that belong together end up in different building blocks that then have to talk to each other constantly. Example: splitting an order into separate building blocks “order header”, “order line” and “order total” creates more relationships, not fewer. Signal word: “The more … the lower”.",
+   "Correct: High cohesion means that what belongs together functionally lives in the same building block. If, for example, the discount rule changes, you only touch the “Discount” building block, not five different ones.",
+   "Correct: Cohesion looks inward (does the content fit together?), coupling looks outward (how much do I know about others?). The two are independent: an “Invoice” building block can be consistent in itself and still call many neighbours directly.",
+   "Wrong: The more a building block offers to the outside, the more details users can rely on and the more they depend on it. Picture a company that gives every customer the direct line of every employee instead of a hotline. Every internal reorganisation then hits the customers.",
+   "Wrong: That is the definition of coupling. Memory aid: cohesion is the togetherness inside (like within a team), coupling is the connections to the outside (like cables to the neighbours).",
+   "Correct: If you cut by functional responsibility (e.g. ordering, shipping, invoicing), things that belong together stay together (high cohesion) and fewer outward connections are needed (low coupling). Note the word “tends”: it is a tendency, not a guarantee."
   ],
   "explanation": "Well-cut building blocks have high cohesion inside and loose coupling outside, oriented towards business responsibility. Both criteria are independent. Traps: confusing cohesion and coupling, regarding fine granularity as decoupling, interpreting wide interfaces as decoupling."
  },
@@ -1240,12 +1240,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Swapped. Efferent means outgoing: this building block depends on others. The building blocks that depend on it form the afferent (incoming) coupling.",
-   "Correct: Besides usage and messaging, the curriculum names inheritance, creation, composition and temporal coupling. A subclass depends strongly on its base class.",
-   "Wrong: Events decouple in time and technically, but sender and receiver still share the format and meaning of the message. This dependency remains.",
-   "Wrong: Cohesion describes the internal unity of a building block, not its external relationships. A highly cohesive building block can still use services of others.",
-   "Correct: Afferent means incoming: many clients depend on the building block. An interface change affects all of them and requires coordination.",
-   "Correct: Both goals do not always pull in the same direction. Distributing related logic across several building blocks may reduce size but creates additional dependencies and reduces cohesion."
+   "Wrong: Swapped. Memory aid: efferent = exit, i.e. outgoing (what do I depend on?). Afferent = arriving (who depends on me?). The building blocks that depend on this one therefore form the afferent coupling.",
+   "Correct: Coupling is more than “A calls B”. Whoever inherits from a class depends on it: if the base class changes, the subclass's behaviour changes too. And whoever creates a concrete class itself (new) is bound to its type and constructor. The curriculum also lists usage, message exchange, composition and temporal coupling.",
+   "Wrong: Like a mailbox: the receiver does not have to be there at the same time, but both still have to speak the same language. The format and meaning of the event remain a shared dependency. Signal word: “eliminates”.",
+   "Wrong: Cohesion only concerns the inside of a building block. An “Invoice” building block can fit together perfectly and still use the “Customer” building block. Signal word: “no”.",
+   "Correct: Afferent = arriving: many others depend on this building block. If you change its interface, you have to adapt all these users or coordinate with them. Example: a logging library used by 50 building blocks.",
+   "Correct: The two goals do not always pull in the same direction. Example: you split a large “Order” building block into two smaller ones to make it clearer. If the logic belongs closely together, the two parts now have to talk constantly: more coupling, less cohesion."
   ],
   "explanation": "Coupling describes relationships between building blocks (including inheritance, creation), cohesion the internal unity. Both goals can conflict. Traps: swapping afferent and efferent, seeing events as eliminating the functional dependency, equating cohesion with freedom from dependencies."
  },
@@ -1264,11 +1264,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: According to Parnas the criterion is the likelihood of change of a design decision, not its relevance to users. Irrelevant but stable details need not be hidden.",
-   "Correct: Decisions prone to change, such as the storage format, sit behind a stable interface. Changes thereby stay local to the building block.",
-   "Wrong: It is a design principle independent of the language. Parnas formulated it for modules, long before object orientation became widespread.",
-   "Correct: If, for example, a return type reveals the storage format, the secret is hidden only seemingly and the interface breaks with the change.",
-   "Correct: Only the contract of the interface is guaranteed. Whoever relies on unguaranteed internals depends on details that may change without notice."
+   "Wrong: Parnas's criterion is not “Does the user care?” but “Is this likely to change?”. What might change is hidden so that the change stays inside the building block. A stable detail that nobody cares about does not necessarily have to be hidden.",
+   "Correct: That is the core of Parnas's idea. Example: whether an address book stores its data in a file, as JSON or in a database may change. If this decision sits behind an interface such as findContact(name), no user notices when it is switched.",
+   "Wrong: Information hiding is a design principle, not a language feature. Parnas described it in 1972 for modules, before object orientation was widespread. It can be applied in any language, including C or functional languages.",
+   "Correct: Example: the address book supposedly hides that it uses a database, but findContact() returns a database result object. Then every user sees the database after all, and switching to JSON breaks the interface. The secret is only seemingly hidden.",
+   "Correct: Only what the interface states is guaranteed. Example: a team reads a private field via reflection because it is technically possible. If the owner changes the field, this code breaks, and rightly so, because the field was never promised."
   ],
   "explanation": "Information hiding conceals decisions likely to change behind a stable interface that itself reveals nothing about them. Traps: relevance instead of likelihood of change as the criterion, tying it to object orientation, and interfaces that leak internals."
  },
@@ -1288,12 +1288,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: Layers are a logical structuring, tiers a physical distribution. Several layers often run in the same process.",
-   "Correct: The abstraction level determines the cut; the dependency points downward to the interface of the lower layer, which eases replacement.",
-   "Wrong: Skipping characterizes the relaxed (open) variant. In the strict variant a layer uses only the one directly below it, even if that one merely passes through.",
-   "Correct: The callback interface belongs to the lower layer, the higher one implements it. The dependency in the code still points downward, only the call goes upward at runtime (e.g. observer).",
-   "Correct: Each layer is a stage through which calls and data are passed, which can cost runtime. A typical trade-off in favor of better modifiability.",
-   "Wrong: Layering regulates the direction between layers, not dependencies within a layer. Cycles can arise there and must be avoided separately."
+   "Wrong: Layers are a logical structure in the code, tiers a physical distribution over machines. A typical web application has UI, logic and data access layers in a single process. The network only comes into play when layers are deliberately distributed.",
+   "Correct: Picture a high-rise with floors. Each floor has its own level of abstraction, e.g. user interaction at the top, data access at the bottom. As long as the “staircase” (the interface) stays the same, a floor can be completely rebuilt without the floors above noticing.",
+   "Wrong: High-rise picture: strict means you may only take the stairs to the floor directly below, even if you only pass through it. Skipping floors (like with an elevator) is only allowed in the open (relaxed) variant.",
+   "Correct: The lower layer itself defines an interface, e.g. “Notifier”, and the upper one implements it. In the code, the lower layer only knows its own interface, so the dependency still points downwards. Only the call goes upwards at runtime, like a callback number left with someone (observer).",
+   "Correct: Each layer is a station through which calls and data are passed. That costs some runtime. You pay this price for better modifiability.",
+   "Wrong: Layering only governs the direction between floors. Within a floor, two building blocks can still call each other. Such cycles have to be avoided separately."
   ],
   "explanation": "Layers: dependencies point only downward; callbacks via interfaces of the lower layer are allowed. Strict = only the directly underlying layer, relaxed = skipping allowed. Traps: layers are logical, not each one is a tier; cycles within a layer remain possible."
  },
@@ -1313,12 +1313,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Correct: The core defines what it needs and offers (ports); adapters implement them. The dependency therefore points inward (dependency inversion).",
-   "Wrong: Swapped: the port is the core’s interface formulated in business terms, the adapter handles the technical connection.",
-   "Correct: Incoming ports (e.g. use cases) are offered by the core, outgoing ones (e.g. repository) are defined by the core and implemented by adapters.",
-   "Wrong: This is exactly what is reversed: the core defines a port, data storage implements it as an adapter. The dependency points toward the core, not toward data storage.",
-   "Correct: Because the core knows only ports, adapters for UI and database can be replaced by test substitutes. This is a major advantage.",
-   "Wrong: Outgoing calls also go through ports (e.g. a repository interface); otherwise the core would be bound to concrete technology."
+   "Correct: Picture this: the domain core has its own “sockets” (ports), e.g. “save order”. Adapters are like travel plugs that connect concrete technology such as a database or a web UI to these sockets. The core only knows its sockets, so all dependencies point inwards (dependency inversion).",
+   "Wrong: Swapped. The port is the core's interface, phrased in domain terms, e.g. “save order”. The adapter is the technical part, e.g. the JDBC class that implements this interface with SQL.",
+   "Correct: Incoming: others want to use the core, e.g. a web controller calls the port “place order”. Outgoing: the core needs something from outside, e.g. the port “save order”, which a database adapter implements.",
+   "Wrong: That is exactly what the pattern reverses. With classic layers, the logic depends on data storage. With ports and adapters, the core defines the port and data storage implements it as an adapter. So the dependency points to the core.",
+   "Correct: Because the core only knows its ports, a test adapter is plugged in instead of the real database in tests, e.g. a simple in-memory list. That way the domain logic is tested without a database and without a UI.",
+   "Wrong: Outgoing calls also go through ports, e.g. via a repository interface. If the core called the database class directly, it would be bound to the technology again, and the point of the pattern would be lost."
   ],
   "explanation": "Ports and adapters puts the domain core at the center: it defines ports, adapters implement them for UI, database or external systems, dependencies point inward. Traps: swapping the roles of port and adapter, dependency from the core to data storage."
  },
@@ -1338,9 +1338,9 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: Functional cuts keep changes local and enable independent teams. Technical cuts create tight dependencies between services.",
-   "Wrong: Own data ownership makes cross-service queries and atomic consistency harder; it is accepted in exchange for independence.",
-   "Wrong: Individual services are easier to test, but integration and end-to-end tests across service boundaries and network become more costly. Net effort typically does not drop.",
+   "Correct: Example: an online shop with the services “Catalog”, “Order” and “Shipping”. A change to orders stays in the “Order” service. If instead you cut into “UI service”, “logic service” and “DB service”, every service has to be touched for every new field.",
+   "Wrong: If each service has its own database, you can no longer simply write a query across customers and orders, and there is no shared transaction across both either. You accept this drawback for the sake of independence. Signal word: “easier”.",
+   "Wrong: Testing a single service is easy. But whether all of them work together over the network has to be checked with integration and end-to-end tests, and those become more costly. Overall, the testing effort usually does not drop.",
    "Correct: The independence holds only within the agreed contract. This is the prerequisite for scaling development across teams.",
    "Wrong: Independent deployment presupposes compatible interfaces. Incompatible changes force consumers to adapt at the same time.",
    "Correct: More deployment units require automation, distributed logging and tracing. This is the usual price of independence."
@@ -1362,11 +1362,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: Being tolerant in what you accept does not mean accepting invalid input unchecked. Input at trust boundaries must be validated; tolerance applies e.g. to unknown additional fields.",
-   "Correct: This is the statement of the robustness principle (Postel's law), to which \"expect errors\" is traced back. Inputs at trust boundaries must still be validated.",
-   "Wrong: That is YAGNI. KISS demands keeping solutions as simple as possible.",
-   "Correct: Uniformity and consistency are its core. This lowers onboarding effort and makes behavior predictable.",
-   "Correct: Interfaces are abstractions. Whoever depends on them is decoupled from concrete implementations."
+   "Wrong: Postel's Law says “be liberal in what you accept”, not “accept unchecked”. Liberal means, for example, ignoring unknown additional fields. Invalid or dangerous input at trust boundaries must still be checked and rejected.",
+   "Correct: “Expect errors” goes back to the robustness principle (Postel's Law): what you send yourself sticks exactly to the contract. With what you receive, you are generous, e.g. with unknown fields. Input at trust boundaries is still validated.",
+   "Wrong: “Don't build in advance” is YAGNI (You Ain't Gonna Need It). KISS (Keep It Simple, Stupid) means keeping the solution you build as simple as possible. Memory aid: YAGNI asks “Do we need this at all?”, KISS asks “Can this be simpler?”.",
+   "Correct: Conceptual integrity means that the same problems are solved the same way everywhere. Example: all building blocks handle errors in the same way. Whoever has understood one part finds their way around everywhere.",
+   "Correct: Interfaces are abstractions. Example: an order service depends on the interface “Payment”, not on the concrete class “PayPalPayment”. Then the payment provider can be swapped without changing the order service."
   ],
   "explanation": "Typical mapping traps: swapping KISS and YAGNI, equating tolerance with accepting input unchecked. Correctly mapped are Postel's law (expect errors), conceptual integrity (uniformity) and abstraction (depending on abstractions)."
  },
@@ -1459,11 +1459,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: This describes the blackboard pattern with a shared knowledge store. Pipes and Filters has no shared state; data flows only between neighboring stages.",
-   "Correct: A fixed sequence of transformation steps, each processing the output of the previous one, is the standard case.",
-   "Wrong: This is a mediator or broker structure. In Pipes and Filters there is no central control; the stages are chained via pipes.",
-   "Wrong: Feedback contradicts the idea of independent filters chained in one direction and complicates error handling and concurrency.",
-   "Correct: A data stream, independent transformation stages and a uniform pipe format fit the pattern exactly."
+   "Wrong: That is the blackboard pattern. Picture several experts standing at a blackboard, taking turns adding what they know. Pipes and filters has no shared blackboard; data flows like on an assembly line, only from one station to the next.",
+   "Correct: That is the textbook case: the lexer splits the text into words, the parser builds a syntax tree from them, the optimizer improves it, the code generator produces machine code. Each stage only processes the output of the previous one, like stations on an assembly line.",
+   "Wrong: That is a mediator or broker structure, like a telephone switchboard that connects calls. Pipes and filters has no central station: each station simply passes its result on to the next.",
+   "Wrong: An assembly line runs in one direction. If a late station has to re-trigger earlier stations, that does not fit the idea of independent filters connected in series, and it complicates error handling and concurrency.",
+   "Correct: The measurements flow as a data stream through independent stations: normalize, validate, enrich. Each station does one task and passes the result on in the same format. That is exactly what the pattern is made for."
   ],
   "explanation": "Pipes and Filters fits when a data stream is processed in independent, linearly chained transformation steps. Distinctions: blackboard (shared data store), broker/mediator (central distribution), feedback (not a pure flow)."
  },
@@ -1504,12 +1504,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: The using building block defines the interface according to its own needs; the adapter implements it. Only then does the dependency point from the technology towards the domain logic.",
-   "Wrong: That describes dependency injection, a technique. Even injected concrete classes leave the domain logic directly dependent on the technology; the DIP concerns the direction of dependency on abstractions.",
-   "Correct: Every abstraction costs effort and comprehensibility. It pays off where the dependency is likely to change or should be isolated.",
-   "Wrong: At runtime the domain logic still calls the adapter. What is inverted is the direction of the source code dependency, not the call path.",
-   "Wrong: The domain logic would then remain dependent on the technology module, so the direction would not be inverted. The abstraction lies on the side of the user.",
-   "Correct: DI supplies instances from outside. Whether the domain logic thereby depends on an abstraction or on a concrete class is decided by the design."
+   "Correct: Example: the order service (domain logic) itself defines the interface OrderRepository with exactly the operations it needs. The database class (technology) implements it. As a result, the dependency in the code points from the technology to the domain logic and no longer the other way round. That is the “inversion”.",
+   "Wrong: Two terms are being confused here. Dependency injection only means you receive your object from outside, e.g. via the constructor. If you pass the concrete class MySqlOrderDb there, the domain logic still depends directly on the technology. The DIP is about the direction of the dependency, not about how the object gets in.",
+   "Correct: Every additional interface is one more type and one more jump when reading. That pays off where the technology may really change or where you want to replace it in tests, e.g. the database. For a helper function that never changes, it is just effort.",
+   "Wrong: At runtime the order service still calls the database class, just via the interface. What is inverted is the source-code dependency (who imports whom?), not the call path.",
+   "Wrong: If the interface lives in the database module, the domain logic has to import that module and still depends on the technology. Then nothing is inverted. Remember: with the DIP, the interface belongs to the user who needs it.",
+   "Correct: DI is only the mechanism by which an object comes in from outside. Whether that is an interface (DIP satisfied) or a concrete class (DIP not satisfied) is decided by the design. DI helps with the DIP but does not guarantee it."
   ],
   "explanation": "With the DIP, domain logic and technology both depend on an abstraction owned by the user. Traps: equating the DIP with dependency injection, relating the inversion to runtime, and introducing abstractions without need."
  },
@@ -1528,12 +1528,12 @@ const QUESTIONS_EN = {
    "Microservices"
   ],
   "rowExpl": [
-   "A guideline on dependency direction (abstractions rather than details); patterns such as ports and adapters apply it.",
-   "A general guideline for separating concerns, without prescribed building block types.",
-   "A concrete structure of levels with directed dependencies.",
-   "A principle of hiding internal decisions behind an interface; independent of a concrete structure.",
-   "A pattern of processing steps connected via data streams.",
-   "An architectural style with independently deployable, functionally cut services."
+   "Design principle: it only says in which direction dependencies should point (towards abstractions), not which building blocks exist. Rule of thumb: a pattern prescribes a structure, a principle is a guideline. Patterns such as ports and adapters apply the DIP.",
+   "Design principle: “separate concerns” is a guideline and does not say which building blocks arise. Layers, components or pipes and filters are possible structures that implement it.",
+   "Architectural pattern: it prescribes a concrete structure: levels stacked on top of each other, dependencies only downwards. That is a blueprint, not just a guideline.",
+   "Design principle: “hide decisions that may change behind an interface” is a guideline. It does not determine which structure the system has.",
+   "Architectural pattern: it prescribes a concrete structure: processing stations (filters) connected in series via data channels (pipes), like an assembly line.",
+   "Architectural pattern (more precisely: architectural style): it prescribes a concrete structure: independently deployable services, cut by domain, that communicate via interfaces."
   ],
   "explanation": "Patterns prescribe a concrete structure with building block types and relationships; principles are guidelines applicable in many structures. A principle can motivate a pattern (e.g. separation of concerns motivates layering) but is not a structure itself."
  },
@@ -1574,10 +1574,10 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: DRY refers to knowledge and decisions, wherever they are recorded. Duplicate configuration values or documentation can also drift apart.",
-   "Wrong: Shared logic creates a dependency of all users on the shared building block. DRY trades distributed copies for explicit coupling, so it can increase it.",
-   "Correct: What matters is whether the same decision is recorded more than once. Similar code with a different domain background does not violate DRY.",
-   "Wrong: Merging code without a shared domain meaning couples independent reasons for change. This is a misunderstanding of DRY."
+   "Wrong: DRY means any knowledge, wherever it is written down. Example: the server address is in three configuration files. If you change it in only two of them, the system drifts apart. That is just as much a DRY violation as copied code.",
+   "Wrong: Before, each building block had its own copy and was independent of the others. Afterwards, all depend on the shared building block: if you change it, it affects all of them. DRY trades hidden copies for visible coupling, so coupling may even increase.",
+   "Correct: What matters is whether the same decision is recorded in several places. Example: VAT and an employee discount happen to both be 19 %, so the code looks the same. Functionally, though, they are two different rules that change independently. That is not duplication.",
+   "Wrong: If you merge VAT and the employee discount just because both are 19 %, the discount changes unintentionally when the tax rate rises. You have chained two independent reasons for change together. That is a misunderstanding of DRY."
   ],
   "explanation": "DRY means: every decision has one authoritative representation, in code, configuration and documentation. Traps: merging by appearance instead of meaning, and assuming that merging lowers coupling."
  },
@@ -1593,10 +1593,10 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: The OCP rather supports extension points than contradicts them. It says nothing about whether an assumed extension justifies the effort.",
-   "Wrong: Information hiding conceals decisions that are likely to change. It does not justify building in advance, but it does not argue against speculative extension points either.",
-   "Wrong: It demands solving similar things in a similar way. It does not answer whether functionality is needed.",
-   "Correct: You Ain't Gonna Need It: functionality that is not needed increases complexity and maintenance effort without providing benefit. Assumed requirements do not justify advance work."
+   "Wrong: The OCP says: enable extension without modification. So it tends to support extension points rather than argue against them. It does not answer whether an extension point for a merely assumed requirement is worth it.",
+   "Wrong: Information hiding hides decisions that are likely to change. It says nothing about whether to build functions for assumed requirements, neither for nor against.",
+   "Wrong: Conceptual integrity demands that similar things are solved similarly. Whether something is needed at all is not its question.",
+   "Correct: YAGNI = You Ain't Gonna Need It. That fits exactly here: extension points for merely assumed requirements cost time, make the code more complicated and are often never used. You build it when the requirement is really there."
   ],
   "explanation": "YAGNI argues against functionality and flexibility in advance. Trap: OCP and information hiding sound like extensibility but do not justify speculative extension points."
  },
@@ -1616,12 +1616,12 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Correct: Patterns are compromises: layers improve modifiability at the expense of runtime, pipes and filters improve replaceability at the expense of error handling.",
+   "Correct: Patterns are trade-offs. Examples: layers improve modifiability but cost runtime through passing calls along. Pipes and filters make stages interchangeable but make error handling harder.",
    "Correct: A system combines patterns, for example layers internally and publish/subscribe between subsystems. What matters is that they do not contradict each other.",
-   "Wrong: A pattern is an abstract solution template, not an implementation. It has to be shaped for each context.",
+   "Wrong: A pattern is a solution idea, not finished code. Picture a cooking technique such as “braising”, not a finished dish. How it is implemented concretely depends on the system.",
    "Correct: Distinguishing by scope is common: architectural patterns structure the system, design patterns act within building blocks.",
-   "Wrong: Patterns are regularly adapted (e.g. relaxed instead of strict layers). What matters is that the basic idea and its consequences are preserved.",
-   "Wrong: A pattern raises the likelihood of achieving qualities but does not guarantee them; context and realization decide."
+   "Wrong: Patterns are almost always adapted, e.g. open instead of strict layers. It remains the same pattern as long as the basic idea and its consequences are preserved.",
+   "Wrong: A pattern makes it more likely to achieve a quality goal but does not guarantee it. Layers, for example, only help modifiability if their rules are actually followed. Signal word: “guarantees”."
   ],
   "explanation": "Patterns are solution templates with advantages and disadvantages, combinable and adaptable, but no guarantee and no ready-made implementation. Trap: describing the structure is not the same as proving a quality."
  },
@@ -1638,11 +1638,11 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: Swapped: the controller accepts input and controls model and view; the view presents.",
-   "Wrong: MVC separates interaction concerns (data, presentation, control), not technical layers; view and controller are also closely linked.",
-   "Wrong: The model contains data and domain logic; the controller mediates between input, model and view.",
-   "Correct: The model is independent of presentation, so several views can be put on the same model without changing it.",
-   "Wrong: MVC structures the responsibilities of interaction. Where the parts run (client, server) is independent of it."
+   "Wrong: Swapped. Picture a video game: the controller is the gamepad; it takes the input and steers model and view. The view is the screen; it only displays.",
+   "Wrong: MVC divides the tasks of a user interaction (data, display, control), not technical layers such as presentation, logic and database. Also, view and controller work closely together and are not stacked on top of each other.",
+   "Wrong: The model contains data and domain logic, in a video game e.g. the game state and the game rules. The controller only mediates between input, model and view.",
+   "Correct: The game state (model) does not know whether it is shown on the screen, a minimap or a leaderboard. The views fetch the data and display it. That is why several views can sit on the same model without changing the model.",
+   "Wrong: MVC distributes responsibilities (who displays, who controls, who holds the data), not machines. Whether the parts run in the browser or on the server is a separate decision."
   ],
   "explanation": "MVC separates model (data and domain logic), view (presentation) and controller (control of the interaction). The model does not know the view. Traps: confusion with layers, swapping the roles of view and controller."
  },
@@ -1662,12 +1662,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: To test A you need B and vice versa. Changes propagate in both directions, and reusing a single building block drags the other along.",
-   "Wrong: The layering rule concerns dependencies between layers. Within a layer, building blocks in a cycle remain dependent on each other and can only be changed together.",
-   "Correct: If A defines an interface that B implements, B depends on A rather than the other way round, and both dependencies point in the same direction (dependency inversion).",
-   "Wrong: Events only remove the direct, static reference. Functionally, A and B remain dependent on the meaning and structure of each other’s messages, just less visibly.",
-   "Wrong: Dependencies between data types or modules at development time also form cycles and hamper understanding, change and test. What matters is the dependency structure.",
-   "Correct: If A and B belong together functionally, the cycle points to a wrong cut. Merging then increases cohesion instead of decoupling artificially via abstractions."
+   "Correct: A needs B, and B needs A. To test A you need B, and for that A again. To use A in another project, B has to come along. Picture two interlocked puzzle pieces that can only be removed together.",
+   "Wrong: The layering rule only says something about dependencies between layers. If two building blocks within one layer depend on each other, they still have all the problems of a cycle: they can only be changed, tested and understood together.",
+   "Correct: Example: A calls B, and B calls back A. You let B define its own interface (e.g. “Callback”), which A implements. Now B only knows its own interface, no longer A. Both dependencies now point from A to B, and the cycle is broken (dependency inversion).",
+   "Wrong: With events, only the visible reference in the code disappears. A still reacts to events from B and vice versa, and both have to know the message format. The cycle still exists functionally, it is just harder to see.",
+   "Wrong: Even if two data types use each other (e.g. Customer knows Order, Order knows Customer), the modules depend on each other in a circle at development time. They can only be compiled, changed and tested together. Signal word: “only”.",
+   "Correct: A cycle is often a hint: maybe A and B actually belong together. Then merging them is more honest than an artificial interface in between. The new building block has higher cohesion, and the cycle is gone."
   ],
   "explanation": "Cycles hamper isolated testing, changing and reuse, regardless of layer or kind of dependency. Solutions: invert a dependency via an abstraction or merge the building blocks. Traps: events do not remove the functional dependency, belonging to a layer does not relativize the cycle."
  },
@@ -1689,13 +1689,13 @@ const QUESTIONS_EN = {
    6
   ],
   "optExpl": [
-   "Wrong: Semantics (effect, pre- and postconditions, error behaviour) are part of the contract. The caller still has to know them and depends on them.",
-   "Correct: The caller depends only on the contract, not on data structures or helper classes of the implementation. If the contract itself changes, callers have to be adapted.",
-   "Wrong: Compatible signatures are not enough. An implementation must also adhere to the agreed semantics; otherwise it is not substitutable despite matching types (Liskov).",
-   "Correct: Behind the interface, a mock or stub can be used in tests. This enables isolated tests without a real database or external services.",
-   "Correct: Whoever fulfils the contract can be added without callers changing. This corresponds to the open/closed principle.",
-   "Wrong: The dependency on the interface itself still exists at development time; only the assignment to the concrete implementation happens later.",
-   "Correct: Interfaces are not free: more types, more indirection and harder traceability. Without actual variation needs this is effort without benefit."
+   "Wrong: An interface hides how something is done, but not what happens. Example: with save(customer), the caller still has to know whether an ID is assigned afterwards and which error occurs if the customer already exists. This meaning is part of the contract. Signal word: “eliminates”.",
+   "Correct: The caller does not know whether a database, a file or a web service is behind it (implementation details). But it relies on what the interface promises (contract). If this promise changes, the caller has to change too.",
+   "Wrong: Matching signatures only mean the compiler is satisfied. Example: two implementations of sort(list), one sorts ascending, the other descending. Same signature, but not interchangeable. Only an implementation that also keeps the promised behaviour is interchangeable (Liskov).",
+   "Correct: If the database is behind an interface, a stand-in can be used in tests that, for example, simply returns a fixed list (mock or stub). That way the logic is tested without a real database or real external service.",
+   "Correct: Example: a new implementation “CreditCard” is added to the interface “Payment”. The callers stay unchanged as long as the new class keeps the contract. That corresponds to the open/closed principle.",
+   "Wrong: Which implementation is behind it is only decided at runtime. But the caller already has to know and import the interface itself when programming. This development-time dependency remains. Signal word: “no longer”.",
+   "Correct: Interfaces are not free: one more type, one more jump when reading. If there is only ever one implementation and a second one never comes, you pay these costs without benefit."
   ],
   "explanation": "Programming against interfaces decouples from implementation details, enables replacement, extension and test doubles, but has costs (indirection, more types). Traps: the dependency on the interface remains statically, and signature compatibility without matching semantics does not suffice for replacement."
  },
@@ -1713,11 +1713,11 @@ const QUESTIONS_EN = {
    "A defect in the building block affects many other building blocks."
   ],
   "rowExpl": [
-   "The building block uses others; the dependencies go out from it: efferent (exit). It would be afferent if other building blocks used it.",
-   "Many building blocks depend on this one; the dependencies arrive at it: afferent (arrival). Efferent would be the opposite direction, i.e. what the building block uses itself.",
-   "The test effort arises because the building block needs many others – these are outgoing, efferent dependencies. Many afferent dependencies, by contrast, make changes harder, not the isolated test.",
-   "The adaptations arise at the users of the building block, so these are incoming, afferent dependencies. Many afferent dependencies make changes risky.",
-   "Whoever depends on the building block is affected by its failure. These are incoming, afferent dependencies; defects spread against the direction of the dependency."
+   "The building block uses inventory, shipping and accounting, so the dependencies go out from it. Memory aid: efferent = exit (outgoing), afferent = arriving. So this is efferent.",
+   "Twelve other building blocks use this building block, so the dependencies arrive at it: afferent = arriving. Efferent would be what the building block itself uses.",
+   "Ask yourself: who needs whom? The building block needs its neighbours to work, so they have to be provided in the test. These are outgoing, i.e. efferent dependencies. Many afferent dependencies would make changing harder, not isolated testing.",
+   "The adaptations occur at the users of the building block, i.e. those that depend on it. These are arriving, afferent dependencies. Remember: many afferent dependencies make changes expensive.",
+   "A fault hits everyone who uses the building block, i.e. everyone who depends on it: afferent. Faults travel against the direction of dependency, from the used building block to its users."
   ],
   "explanation": "Efferent = outgoing (the building block uses others), afferent = incoming (others use the building block). Many efferent dependencies make understanding, reuse and isolated testing harder; many afferent ones make changes risky. Trap: the terms are easily swapped – the direction always refers to the building block under consideration."
  },
@@ -1736,7 +1736,7 @@ const QUESTIONS_EN = {
    "Law of Demeter"
   ],
   "rowExpl": [
-   "The open/closed principle is the “O” in SOLID: building blocks should be open for extension but closed for modification. It belongs to SOLID.",
+   "The open/closed principle is the “O” in SOLID: building blocks should be open for extension and closed for modification. Memory aid for all five: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.",
    "Information hiding is a general design principle (Parnas) and related to encapsulation, but it is none of the five letters of SOLID.",
    "Separation of concerns resembles the single responsibility principle but is a separate, more general principle and not part of SOLID.",
    "The Liskov substitution principle is the “L” in SOLID: subtypes must be usable wherever the base type is expected.",
@@ -1759,11 +1759,11 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Correct: The using building block stays unchanged, new variants only add. Strategy is a typical pattern for this.",
-   "Wrong: The principle refers to extensions, not to a ban on changes. Bugs and new requirements outside the intended variability still require changes.",
-   "Wrong: Composition with delegation to exchangeable implementations also satisfies the OCP, often more flexibly than inheritance.",
-   "Correct: There is no complete closure. The abstraction must hit the expected direction of change; an abstraction for extensions that never occur is effort without benefit.",
-   "Wrong: The LSP concerns behavioral conformance of subtypes. It supports the OCP but is an independent principle and not its origin."
+   "Correct: Example: an order service calculates shipping costs via an interface “ShippingMethod”. When “Express shipping” is added, you write a new class that implements the interface. The order service stays unchanged: open for extension, closed for modification. That is the strategy pattern.",
+   "Wrong: The OCP is not a ban on changes. Bugs still have to be fixed, and requirements that do not fit the intended extension require changes. The point is to be able to add foreseeable variants without modification.",
+   "Wrong: In the example, the order service simply holds an object of the interface “ShippingMethod” and delegates the calculation to it (composition). Inheritance is not needed for that, and composition is often even more flexible. Signal word: “only”.",
+   "Correct: You cannot be closed against everything. The interface “ShippingMethod” makes new shipping methods easy. But if a shipment suddenly has to be split into several parcels, you have to change the order service after all. The abstraction only helps in the direction that was foreseen.",
+   "Wrong: The LSP demands that subtypes behave as promised. That helps the OCP, because new variants have to fit in correctly. But it is a principle of its own and not the origin of the OCP."
   ],
   "explanation": "OCP: extension by adding instead of modifying, related to expected axes of change. Traps: the OCP as a ban on changes, tying it to inheritance, mixing it up with the LSP, and building abstractions without need for change."
  },
@@ -1780,11 +1780,11 @@ const QUESTIONS_EN = {
    1
   ],
   "optExpl": [
-   "Wrong: The ISP argues from the clients' side. A cut from the implementation's view can keep burdening clients with operations they do not need.",
-   "Correct: Narrow, role-specific interfaces prevent changes to unused operations from affecting clients. A class can implement several of them.",
-   "Wrong: That would be an exaggerated interpretation. The aim is role-specific groups of related operations, not one-operation interfaces.",
-   "Wrong: That is the dependency inversion principle. The ISP governs how large and how tailored the abstraction is.",
-   "Wrong: It typically leads to more and narrower interfaces. The number of interfaces rises, the dependency of each client falls."
+   "Wrong: The ISP thinks from the user (client): what does it need? If you cut the interface by what the implementing class can do, clients still see operations they never need.",
+   "Correct: Example: a multifunction device can print, scan and fax. Instead of one large interface there are “Printer”, “Scanner” and “Fax”. A client that only prints only knows “Printer” and is not affected by changes to faxing. The device still implements all three.",
+   "Wrong: That would be exaggerated. In the printer example, “print” and “query print status” belong together in the role “Printer”. The goal is groups of related operations per role, not one interface per method. Signal word: “Every”.",
+   "Wrong: That describes the dependency inversion principle. The ISP asks something else: how large and how tailored should the abstraction be? Memory aid: DIP says “depend on abstractions”, ISP adds “and keep them narrow”.",
+   "Wrong: It is the other way round. The one large interface “MultifunctionDevice” becomes three small ones. So there are more and narrower interfaces, and each client depends on less."
   ],
   "explanation": "ISP: clients depend only on what they use; interfaces are cut role-specifically. Traps: cutting from the implementation's view, confusion with the DIP, and exaggeration down to one-operation interfaces."
  },
@@ -1801,11 +1801,11 @@ const QUESTIONS_EN = {
    1
   ],
   "optExpl": [
-   "Wrong: Postconditions may only be strengthened. If the subtype weakens them, a caller can no longer rely on the guarantees of the base type.",
-   "Correct: A subtype may accept more and guarantee more than the base type. Every caller that expects the base type is then still served correctly.",
-   "Wrong: Compilers check signatures, not behavior. A subtype can be type-correct and still break the expected behavior.",
-   "Wrong: Every subtype relation is affected, including interface implementations. A caller may rely on the contract of the interface.",
-   "Wrong: Overriding is allowed as long as the contractually guaranteed behavior is preserved. The LSP demands behavioral conformance, not immutability."
+   "Wrong: Example: the base type promises “always returns a price ≥ 0” (postcondition). If a subtype suddenly also returns negative prices, a caller who relies on that promise calculates wrongly. A subtype must not promise less. Postconditions may only become stricter.",
+   "Correct: Rule of thumb: a subtype may accept more and promise more, but never less. Example: the base type accepts parcels up to 30 kg and promises a price ≥ 0. A subtype that accepts up to 50 kg (precondition weakened) and always returns a price > 0 (postcondition strengthened) fits everywhere the base type is expected.",
+   "Wrong: The compiler only checks signatures, not behaviour. Classic example: Square inherits from Rectangle. That compiles, but whoever calls setWidth(5) and expects the height to stay the same is surprised by the square.",
+   "Wrong: The LSP applies to every subtype relationship. Whoever implements an interface must keep its contract just as a subclass must keep that of its superclass.",
+   "Wrong: Overriding is allowed. A subtype may implement a method differently, e.g. faster or with another algorithm, as long as the promised behaviour holds. What is required is that the behaviour keeps the contract, not that the code stays the same."
   ],
   "explanation": "LSP: a subtype must be able to take the place of the base type in a behavior-conforming way; do not strengthen preconditions, do not weaken postconditions. Traps: swapping the direction, equating type correctness with behavioral conformance, and restricting the principle to class inheritance."
  },
@@ -1821,10 +1821,10 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: This describes a queue with competing consumers (point-to-point). With publish/subscribe, all interested subscribers receive the event.",
-   "Wrong: The business dependency remains: both must agree on event types, format and meaning. Only the direct knowledge disappears.",
-   "Correct: The publisher publishes without addressing receivers; coupling exists via the event as a contract.",
-   "Wrong: That would be synchronous communication. Publish/subscribe is typically asynchronous; the publisher continues after publishing."
+   "Wrong: That is a queue with competing consumers, like a ticket counter with queue numbers: each number is served by exactly one counter. Publish/subscribe is like a radio station: everyone who has tuned in hears the same broadcast.",
+   "Wrong: The radio station does not know its listeners, but both have to use the same frequency and language. In the same way, publisher and subscriber have to agree on event type, format and meaning. Signal word: “no”.",
+   "Correct: The publisher broadcasts like a radio station without knowing who is listening. What connects both is the event itself, i.e. its type and format. That is their contract.",
+   "Wrong: A radio station does not wait until every listener reports “understood”. Publish/subscribe is typically asynchronous: the publisher publishes and immediately carries on. Waiting for a confirmation would be synchronous communication."
   ],
   "explanation": "Publish/subscribe decouples sender and receiver with regard to knowledge and time, not with regard to the event format. Traps: equating it with point-to-point queues, complete disappearance of dependency and synchronous confirmation."
  },
@@ -1840,9 +1840,9 @@ const QUESTIONS_EN = {
    1
   ],
   "optExpl": [
-   "Wrong: Roles relate to an interaction. A building block can be a server for its users and at the same time a client of another service, e.g. a web service with a database.",
-   "Correct: Clients call services via the server’s interface; the server reacts and needs no knowledge of its clients.",
-   "Wrong: Client and server are logical roles; they can run in the same process or on the same machine. Distribution is an option, not a prerequisite.",
+   "Wrong: A role always applies only to a specific interaction. Picture a restaurant: the waiter is a server for the guests and at the same time a client of the kitchen. In the same way, a web service is a server for its users and a client of its database.",
+   "Correct: In a restaurant, the guest calls the waiter, not the other way round. The server offers its services and waits for requests. It does not need to know in advance which clients will come.",
+   "Wrong: Client and server are roles, not machines. Both can run in the same process or on the same machine, e.g. an application with a local database. Distribution is an option, not a prerequisite. Signal word: “must”.",
    "Wrong: The pattern does not determine how logic is distributed. Clients can also contain domain logic (rich client); that is a trade-off."
   ],
   "explanation": "Client-server describes the roles in an interaction: clients use services of a server via its interface. Traps: roles as a fixed assignment or distribution on machines, and domain logic only on the server."
@@ -1863,12 +1863,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: A subclass sees protected details of the superclass and can depend on them (whitebox reuse). With composition only the contract of the interface is visible.",
-   "Wrong: Composition requires passing calls on to the parts explicitly, whereas inheritance takes over methods automatically. More delegation code is a typical drawback.",
-   "Correct: The heuristic is a precedence rule, not a ban. Where a real subtype relation in the sense of the LSP exists, inheritance is a legitimate choice.",
-   "Wrong: Inheritance is not excluded but only ranked lower. Interfaces are also subtype relations and can be combined with composition.",
-   "Wrong: Polymorphism arises via shared interfaces. A composed part can be exchanged behind an interface, even without an inheritance relation.",
-   "Correct: A referenced part can be replaced, for example via Strategy. The superclass of an instance, however, is fixed with the class definition."
+   "Correct: A subclass also sees the protected parts of the superclass and can depend on them. If the superclass changes its internals, the subclass can break. With composition you only use a part via its public interface, like a customer who only sees the counter and not the office behind it.",
+   "Wrong: It is the other way round. With inheritance the subclass gets all methods automatically. With composition you have to pass on every call to the part yourself, e.g. start() { engine.start(); }. More delegation code is a typical drawback of composition.",
+   "Correct: “Composition over inheritance” means “when in doubt, composition first”, not “never inheritance”. If the subtype really can behave like the base type everywhere (LSP), inheritance is fine.",
+   "Wrong: The heuristic is a rule of precedence, not a ban. Inheritance remains allowed, it is just not the first choice. Interfaces are subtype relationships too and combine well with composition. Signal word: “excludes”.",
+   "Wrong: Polymorphism arises via a shared interface, not only via inheritance. Example: a car holds an object of the interface “Engine”, behind which there can be a petrol or an electric engine. That is polymorphism without the car inheriting from anything.",
+   "Correct: In the car example, the engine can be swapped at runtime, e.g. engine = new ElectricEngine() (strategy). Which superclass an object inherits from, on the other hand, is fixed as soon as the class is written."
   ],
   "explanation": "Composition over inheritance means: prefer reuse through composition because it couples more weakly and allows runtime exchange; the price is more delegation code. Traps: regarding inheritance as forbidden and tying polymorphism to inheritance."
  },
@@ -1888,12 +1888,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Sticky sessions tie state to an instance; the service is then stateful, with the known drawbacks for failure and scaling.",
-   "Correct: Because no instance holds session knowledge, any instance can handle any request; instances can be added or replaced.",
-   "Correct: Information travels with the request (token, IDs) or is fetched from external storage; the instance does not have to know anything about earlier requests.",
-   "Wrong: Usually the effort per request grows because context (token, parameters) is sent along every time.",
-   "Wrong: The service can persist data (e.g. a database); stateless refers to session state between requests, not to storage.",
-   "Correct: The state moves to a database, cache or client. There it must be available and scalable; the responsibility is shifted, not eliminated."
+   "Wrong: Picture a hotline: with sticky sessions you always end up with the same agent, because only they remember the last conversation. Then the state is back in that one instance after all. If it fails, the session is gone, and the load cannot be distributed freely.",
+   "Correct: Picture a hotline: because you give your customer number on every call, any agent can help. In the same way, with a stateless service any instance can handle any request. So instances can simply be added or replaced.",
+   "Correct: The request brings everything that is needed, e.g. a token or a customer ID, like the customer number on a call. Missing data is fetched by the instance from external storage. It does not have to remember earlier requests.",
+   "Wrong: Rather the opposite: because the service remembers nothing, every request has to send its context along, e.g. token and parameters. Requests tend to become larger as a result.",
+   "Wrong: “Stateless” only concerns session state between requests. The service may well store data permanently in a database. The hotline also has a customer database, only the individual agent remembers nothing.",
+   "Correct: The state does not disappear, it only moves, e.g. into a database, a cache or to the client. There it has to be available and fast enough. If the hotline's customer database fails, no agent can help any more."
   ],
   "explanation": "Stateless services move state outward and ease load balancing and scaling; the external store then bears the load. Traps: sticky sessions, equating it with missing persistence, and smaller messages."
  },
@@ -1910,11 +1910,11 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: That describes retry. A circuit breaker interrupts calls to an obviously disturbed service so that it can recover and callers are not blocked.",
-   "Wrong: A timeout only limits the waiting time. Whether the operation was executed at the partner after all remains unknown; repeating non-idempotent operations can trigger them twice.",
-   "Wrong: In the open state calls are rejected immediately (fail fast). Trial calls only occur in the half-open state after a waiting period.",
-   "Correct: Unthrottled retries create additional load and can aggravate a failure. They are therefore combined with an upper limit, waiting time (backoff) and often a circuit breaker.",
-   "Wrong: Retry rather leads to multiple execution (at least once). At most once would mean not repeating after a failure."
+   "Wrong: Repeating is retry. A circuit breaker works like a fuse in a fuse box: if there are too many errors, it trips and further calls are rejected immediately. That way the faulty service can recover and callers do not wait forever.",
+   "Wrong: A timeout only says “I won't wait any longer”. Whether the partner carried out the action anyway is unknown. Example: a bank transfer runs into a timeout but was booked after all. A retry then books it a second time. That is exactly what “not idempotent” means: executing twice has double the effect.",
+   "Wrong: With a fuse: when it is open (tripped), no current flows. In the same way, an open circuit breaker rejects all calls immediately (fail fast). Only after a waiting period does it go into the half-open state and let individual trial calls through.",
+   "Correct: Picture an overcrowded shop where everyone who cannot get in immediately pushes again. That only makes the crowd bigger. That is why retries are limited, the wait between attempts grows (backoff), and they are often combined with a circuit breaker.",
+   "Wrong: Retry tends to lead to “at least once”: when in doubt, it is sent several times, as with the double-booked transfer. “At most once” would mean not repeating after an error."
   ],
   "explanation": "Timeout, retry and circuit breaker deal with failures of remote calls but have side effects: retries need idempotency and limits, the circuit breaker rejects calls in the open state. Traps: swapping retry and circuit breaker, and confusing timeout with protection by idempotency."
  },
@@ -2000,11 +2000,11 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Correct: Clear module boundaries and interfaces in the monolith are good preparation if parts have to be extracted later.",
-   "Wrong: Complexity shifts into distribution, network, operations and consistency. Overall complexity typically increases.",
-   "Correct: Locally an ACID transaction suffices; across services you need patterns such as sagas or accept eventual consistency, which affects the business domain.",
-   "Wrong: A shared database couples the services via data and prevents precisely independent changes.",
+   "Wrong: Each individual service becomes simpler, but network, distribution, operations and consistency between the services are added. Complexity shifts and usually increases overall. Picture this: ten small shops are each easier to oversee than a department store, but logistics and coordination between them take more effort.",
+   "Correct: In a monolith, order and stock are booked in one database transaction: either both succeed or nothing does. Across two services that is not so easy. You need patterns such as sagas or accept that the data does not match for a short time (eventual consistency).",
+   "Wrong: A shared database connects the services via the data: if one changes the schema, the other can break. That prevents precisely independent changes. Signal word: “only … if”.",
    "Correct: Independence and targeted scaling are offset by higher effort for operations, monitoring, versioning and fault tolerance.",
-   "Wrong: Module boundaries can also be enforced in the monolith, e.g. by module systems, package rules and automated architecture checks. A network boundary is not necessary."
+   "Wrong: Module boundaries can also be enforced in a monolith, e.g. with module systems, visibility rules and automated architecture tests in the build. No network boundary is needed for that."
   ],
   "explanation": "Microservices trade independence for distribution complexity and consistency problems; a modular monolith is often a sufficient compromise. Traps: overall complexity does not decrease, a shared database contradicts independence, module boundaries are enforceable without a network."
  },
@@ -2115,11 +2115,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: Building blocks have to work together, so dependencies remain necessary. The goal is to limit them to defined interfaces and keep them minimal.",
-   "Correct: Related decisions sit in one module so that changes act locally. With a bad cut, changes ripple through many modules.",
-   "Wrong: Modularization is a logical structuring. Distribution is a separate decision that neither requires modules nor replaces them.",
-   "Correct: Indirection via interfaces and calls across module boundaries can cost performance. This is a trade-off against modifiability.",
-   "Correct: Clearly defined interfaces allow parallel development. The coordination shifts to the interfaces."
+   "Wrong: Modules have to work together, so they need dependencies. The goal is not zero dependencies but few and clearly defined ones, namely via interfaces. Signal word: “no”.",
+   "Correct: Well cut means that what changes together lives in the same module. Example: if the discount rules change, you only touch the “Discount” module. With a bad cut, the same rules are spread over five modules.",
+   "Wrong: Modularization is a logical structure, e.g. into packages within one application. Whether parts are distributed over several machines is a separate decision. A modular monolith runs in a single process.",
+   "Correct: Every call across a module boundary and every additional interface can cost some computing time. That is a trade-off: better modifiability versus some performance.",
+   "Correct: Once team A and team B have agreed on the interface between their modules, each team can work on its internals without constantly talking to the other. Coordination is only needed when the interface changes."
   ],
   "explanation": "Modularization limits changes, enables parallel work and exchangeability, but costs interface effort and possibly runtime. Traps: freedom from dependencies as a goal, and confusing modularization with distribution."
  },
@@ -2139,12 +2139,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Many clients (high afferent coupling) make a building block stable in the sense of hard to change. It is many outgoing dependencies that make it unstable.",
-   "Correct: Fewer duplicates do not mean less coupling. All clients now depend on the same building block, and changes to it affect them jointly.",
-   "Correct: To serve different clients, a building block needs configuration, variants and extension points. This generality costs complexity.",
-   "Wrong: Swapped. That many building blocks use it is incoming (afferent) coupling. Efferent counts the dependencies the building block itself has to the outside.",
-   "Wrong: Widely used, stable building blocks in particular should rather be abstract so that they can be extended without being changed. A concrete implementation makes adaptation harder with many clients.",
-   "Correct: Every change to interface or contract requires adaptation or coordination for all clients. Therefore the interface should be stable and versioned."
+   "Wrong: In the stability metric, “stable” means hard to change because many depend on it. Many users (afferent, arriving) therefore make a building block stable. It becomes unstable through many outgoing dependencies. Picture a foundation with many houses on it: you cannot simply move it.",
+   "Correct: Before, each building block had its own copy and was independent. Afterwards, all depend on the shared building block. A bug or change in it now hits all of them at once. Fewer duplicates therefore do not automatically mean less coupling.",
+   "Correct: The more different users, the more wishes: one wants to log to a file, another to the cloud, a third in JSON format. For that the building block needs configuration and extension points, and it gets more complicated.",
+   "Wrong: Swapped. Memory aid: afferent = arriving (many use it), efferent = exit (what it uses itself). Many users mean high afferent coupling.",
+   "Wrong: Precisely because many use the building block, every change to it is expensive. That is why it should rather be abstract, e.g. an interface “Logger” that can be extended through new implementations without changing the building block itself.",
+   "Correct: Every change to the interface has to be followed by all users. That is why it is kept stable and versioned, so that users can migrate in a controlled way."
   ],
   "explanation": "Extensive reuse increases afferent coupling, demands stable interfaces and usually leads to more general, more complex building blocks. Fewer duplicates do not equal less coupling. Traps: swapping efferent and afferent, confusing stable with unproblematic, concrete instead of abstract."
  },
@@ -2163,12 +2163,12 @@ const QUESTIONS_EN = {
    "Dependencies run only downwards along a layering."
   ],
   "rowExpl": [
-   "Even a heavily depended-upon building block is manageable if its interface is stable and versioned. Changes reach clients in a controlled and rare manner, which promotes maintainability.",
-   "A layer without variation need adds types and indirection without easing changes. It hampers understanding and traceability and harms maintainability.",
-   "Every change to a central, heavily used building block affects almost all clients. Frequent changes at exactly this point make the system change-prone, which harms.",
-   "Business terms in the interface hide internal structures (information hiding). Internal changes thus do not propagate outwards, which promotes maintainability.",
-   "A catch-all building block without internal relation has low cohesion. Changes affect an unpredictable number of clients, and the building block grows uncontrolled, which harms.",
-   "A dependency direction without cycles allows building blocks to be understood, changed and tested individually. This promotes maintainability."
+   "Many users alone are not a problem if the interface rarely changes and is versioned. Picture the plug socket standard: millions of devices use it, but because it hardly changes, nobody minds. That supports maintainability.",
+   "A layer with only one caller that is never replaced is a detour without benefit: you make one more jump when reading but gain no flexibility. That harms maintainability.",
+   "That is the dangerous combination: almost everyone depends on it, and it changes constantly. Every change can affect almost the whole system. That harms maintainability.",
+   "Example: the interface offers “create customer” instead of “insert row into table T_CUSTOMER”. Then the tables can be restructured internally without users noticing (information hiding). That supports maintainability.",
+   "Date functions, text helpers and much more end up in “Util”, without any connection (low cohesion). Almost everyone depends on it, and the building block grows unchecked. That harms maintainability.",
+   "If dependencies only point downwards, there are no cycles. Then the lower layers can be understood and tested without knowing the upper ones. That supports maintainability."
   ],
   "explanation": "Stable, versioned interfaces, business-oriented interfaces and acyclic, directed dependencies promote maintainability. A frequently changed central building block, catch-all building blocks with low cohesion and abstraction without variation need harm it. Trap: many clients alone are not a problem; the rate of change is decisive."
  },
@@ -2279,12 +2279,12 @@ const QUESTIONS_EN = {
    "A building block uses from another one only one operation of a narrow, self-defined interface."
   ],
   "rowExpl": [
-   "A shared table makes the schema a shared interface. Every schema change affects both building blocks, and internals are not hidden. That is tight coupling.",
-   "The building block knows only the interface, not the concrete implementation (dependency injection). Coupling stays limited to the contract and is rather loose.",
-   "Creating a concrete class binds to its type and constructor. This is the coupling kind “creation” and rather tight, even if it occurs in only one place.",
-   "The versioned message format is the only shared contract; classes and internals are not shared. That is rather loose, though not free of dependency.",
-   "Assuming an initialization order is temporal coupling. It is often not visible in the code and binds to the temporal behaviour of the other building block.",
-   "A narrow, self-defined interface limits what the building block must know about the other and is easy to replace. That is rather loose coupling."
+   "A shared table is like a shared fridge in a flat share: if one person rearranges it, the other can't find anything. Every schema change hits both building blocks, and neither can hide its internals. That is rather tight coupling.",
+   "The building block only knows the interface; the concrete implementation is given to it from outside (dependency injection). So it only depends on the contract. That is rather loose coupling.",
+   "Whoever writes new ConcreteClass() themselves is bound to exactly this class and its constructor and cannot simply swap it. That is the coupling type “creation” and rather tight, even if it appears in only one place.",
+   "Only the message format is shared, no classes and no internals. Thanks to versioning, both sides can evolve separately. That is rather loose, even if the format remains a dependency.",
+   "That is temporal coupling: the building block only works if the other one was started first. You often cannot see this in the code; you notice it only when the order is different for once. That is rather tight.",
+   "The building block has defined what it needs itself and uses only one operation of it. So it knows very little about the other one, which can easily be replaced. That is rather loose coupling."
   ],
   "explanation": "Tight coupling arises from shared internals (common schema), creation of concrete classes and temporal assumptions. Loose coupling arises when building blocks share only a narrow, explicit contract. Trap: a single instantiation or temporal assumption seems harmless but is a real dependency."
  },
@@ -2326,11 +2326,11 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: Instability results from many outgoing dependencies. A has none, and twelve clients who rather resist frequent changes.",
-   "Wrong: Swapped. Incoming dependencies form afferent coupling. A has no outgoing (efferent) dependencies.",
-   "Correct: Many incoming and no outgoing dependencies mean maximum stability in the sense of hard to change. Every interface change affects all clients.",
-   "Wrong: “Stable” here is a statement about the coupling structure, not about quality or maturity. A widely used building block can still be defective.",
-   "Wrong: Stable building blocks in particular should rather be abstract so that they remain extensible without being changed. Implemented concretely, they make necessary changes harder with twelve clients."
+   "Wrong: In the stability metric: instability = outgoing ÷ (incoming + outgoing) dependencies. A has 0 outgoing, so 0 ÷ 12 = 0, maximally stable. Twelve users rather ensure that the interface rarely changes, because every change hits twelve building blocks.",
+   "Wrong: Swapped. Memory aid: afferent = arriving, efferent = exit. Twelve incoming dependencies are afferent coupling. A has not a single efferent dependency.",
+   "Correct: Instability = 0 ÷ (12 + 0) = 0, i.e. maximally stable. “Stable” here means hard to change, because every change to the interface affects twelve users. Picture a foundation with twelve houses on it.",
+   "Wrong: Trap! In the metric, “stable” only means that many depend on it, so it is hard to change. It says nothing about quality or maturity. A heavily used building block can be full of bugs.",
+   "Wrong: Because A is so hard to change, it should rather be abstract, e.g. consist of interfaces. Then new behaviour can be added via new implementations without changing A itself. Concrete code in A would have to be changed for every adjustment, and that hits all twelve users."
   ],
   "explanation": "Afferent means incoming: many clients make a building block stable in the sense of hard to change, which is why it should rather be abstract. Traps: swapping afferent and efferent, reading “stable” as mature, choosing a concrete instead of an abstract design."
  },
@@ -2411,10 +2411,10 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: Swapped: skipping characterizes the relaxed variant; the strict variant prohibits it.",
-   "Wrong: The dependency still points downward. A violation would be dependencies from bottom to top.",
-   "Wrong: The more layers the UI knows directly, the more tightly it is bound to the data access layer; replacement becomes harder rather than easier.",
-   "Correct: Skipping saves passing-through and effort but creates additional dependencies. The skipped layer can no longer be changed independently."
+   "Wrong: Swapped. High-rise picture: strict means you always take the stairs to the next floor. Skipping floors (elevator) only exists in the open variant.",
+   "Wrong: Whoever skips a floor still goes downwards. So the dependency still points downwards. Layering would only be violated if a lower layer knew an upper one.",
+   "Wrong: The more layers the UI knows directly, the more it depends on them. If you want to replace the data access layer, you now also have to adapt the UI. Replacement becomes harder, not easier.",
+   "Correct: Example: the UI bypasses the logic layer and accesses data access directly. That saves passing calls along. But now the UI depends on two layers, and whoever changes data access also has to check the UI."
   ],
   "explanation": "Layer bridging is allowed in relaxed layering and trades simplicity and performance for additional dependencies and lower replaceability. Trap: it is still layering as long as dependencies point only downward."
  },
@@ -2434,11 +2434,11 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: That is a business (vertical) cut. Layers are cut by technical abstraction level (horizontal).",
+   "Wrong: Order, inventory and shipping are a domain cut, in the picture vertical columns. Layers cut horizontally by technical level of abstraction, e.g. UI, logic, data access.",
    "Correct: This is the core rule of the strict variant: each layer knows only the interface of the layer immediately below.",
    "Wrong: Dependencies in the code point only downward. Calls upward are possible only via a callback interface defined by the lower layer.",
    "Wrong: Skipping is the characteristic of the relaxed variant and has nothing to do with cycles; in the strict variant it is excluded.",
-   "Correct: Because only the layer directly above depends on it, changes remain limited if the interface is preserved.",
+   "Correct: In the strict variant, only the layer directly above depends on a layer. If you replace a floor, at most the floor directly above can be affected, and with an unchanged interface not even that.",
    "Correct: The rules are formal (direction, adjacency) and therefore checkable with tools, e.g. as architecture tests."
   ],
   "explanation": "Strict layering: technical, abstraction-oriented layers, use of the directly underlying layer only, dependencies only downward. Traps: business instead of technical cut, skipping (relaxed variant) and dependency in both directions."
@@ -2458,7 +2458,7 @@ const QUESTIONS_EN = {
    "Wrong: Strict layering permits dependencies only downward; cycles between layers are thereby excluded, not unavoidable.",
    "Wrong: Because each layer knows only the interface of the one below, they can be tested in isolation with test substitutes.",
    "Wrong: More layers do not fundamentally change the replaceability of the individual layer; the interface is decisive. The typical price is effort, not rigidity.",
-   "Correct: Each strict layer passes calls on and possibly converts data structures; this costs latency and creates boilerplate code."
+   "Correct: Example: the UI only wants to display a customer name. Still, the request runs through the logic, service and data access layers, and each may convert the data into its own object. That costs time and a lot of code that only passes things on."
   ],
   "explanation": "Many strict layers increase indirection: passing through and converting cost runtime and code. What is gained is modifiability and comprehensibility. Traps: cycles, testability and replaceability do not typically suffer from the number of layers."
  },
@@ -2474,10 +2474,10 @@ const QUESTIONS_EN = {
    1
   ],
   "optExpl": [
-   "Wrong: Active filters also communicate via pipes and do not know their neighbors; that is precisely the purpose of pipes.",
-   "Correct: The active filter runs with its own control flow and drives the data flow. A passive filter is called when data is pushed or requested.",
-   "Wrong: Pull and push are not a matter of passivity: an active filter can fetch itself (pull) or push itself. The assignment is half right but swapped.",
-   "Wrong: Both kinds of filter transform data. The difference lies in the control flow, not in the task."
+   "Wrong: Active filters do not know their neighbours either; they only read and write via pipes. That is exactly what pipes are for. The difference between active and passive lies elsewhere: in who sets the pace.",
+   "Correct: Picture an assembly line: an active filter is like a worker who goes and fetches the next part (pull) or pushes the finished part on (push). A passive filter is like a machine that only works when someone puts a part in or takes one out. Active means: own control flow. Passive means: gets called.",
+   "Wrong: Push and pull only say in which direction the trigger goes. An active filter can do both: fetch itself (pull) or push itself (push). A passive filter, by contrast, is triggered from outside. So the assignment in the statement is mixed up.",
+   "Wrong: Both kinds process data. The difference is not what they do but who sets the pace: the filter itself (active) or its neighbour or the pipe (passive)."
   ],
   "explanation": "Active filters have their own control flow and drive the data flow (pull or push); passive ones are called. All filters transform and know their neighbors only via pipes. Trap: do not equate pull/push with active/passive."
  },
@@ -2497,12 +2497,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: Stages can process different records at the same time. As on an assembly line, the slowest stage limits the throughput.",
-   "Wrong: Filters are coupled via the pipe format and do not know their neighbors; the predecessor’s implementation is hidden.",
-   "Wrong: Every record passes through all stages one after another; additional stages lengthen its turnaround time even if throughput stays high.",
-   "Correct: Rollback, retry and consistency across several stages are difficult because each stage knows only its part.",
-   "Wrong: Feedback contradicts the one-way chaining and complicates concurrency and error handling; the pattern fits poorly for it.",
-   "Correct: A uniform data format at the pipes makes filters exchangeable, reusable and recombinable."
+   "Correct: Picture an assembly line: while station 2 works on part A, station 1 is already working on part B. But if station 3 needs 10 seconds per part, at most one part comes out at the end every 10 seconds, no matter how fast the others are.",
+   "Wrong: Filters only know the format that comes through the pipe, not the predecessor's code. Like on an assembly line: station 2 needs to know what the part looks like, not how station 1 made it.",
+   "Wrong: Throughput and latency are two different things. A single part still has to pass through each station one after the other. Every additional station therefore lengthens its processing time, even if many parts per minute are finished overall.",
+   "Correct: When station 4 notices that a part is faulty, station 3 may already have made ten more from it. Rolling back or retrying is hard, because each station only knows its own section and there is no return channel.",
+   "Wrong: An assembly line runs in one direction. Feedback to earlier stations contradicts this idea and complicates concurrency and error handling. The pattern fits poorly for that.",
+   "Correct: If all stations accept and deliver the same part format, stations can be swapped, rearranged or new ones inserted. Picture building blocks with a uniform connector system."
   ],
   "explanation": "Pipes and filters: concurrent, exchangeable and combinable thanks to a uniform pipe format; in return demanding error handling and higher latency per record. Traps: confusing throughput and latency, knowledge of neighbors, feedback."
  },
@@ -2522,12 +2522,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Correct: A schema change affects all users and accesses bypassing the contract become possible. Independence is lost.",
+   "Correct: Even if the services otherwise only talk via interfaces: if they share a database, the schema is a hidden second interface. If service A renames a column, service B breaks. And anyone can write directly into the tables, bypassing the contract.",
    "Wrong: The interface contract is standardized, not the internal format. Shared internals would couple the services.",
-   "Wrong: Synchronous calls are allowed and common; they do create temporal coupling (availability of the callee) and are therefore a trade-off, not a prohibition.",
+   "Wrong: Synchronous calls are allowed and widespread. But they have a price: if the called service is currently unreachable, the caller is stuck too. So it is a trade-off, not a ban. Signal word: “not permitted”.",
    "Correct: Only then can the schema and persistence technology of a service change without affecting others. This is a core principle of the style.",
    "Correct: The caller need not wait for a response; in return only eventual consistency is possible and duplicates or loss must be handled.",
-   "Wrong: The library couples the services through types and release cycles; changes force coordinated releases. Uniformity is no decoupling gain here."
+   "Wrong: A shared library with classes such as “Customer” binds all services to the same types and the same version. If someone changes the class, all services have to be rebuilt and released in a coordinated way. Uniform here means: tightly coupled."
   ],
   "explanation": "Microservices are meant to remain independently changeable and deployable. Any shared internals (schema, domain library) couple the services even if they communicate through interfaces on the outside. Asynchronous events decouple in time but shift complexity into consistency and error handling."
  },
@@ -2546,12 +2546,12 @@ const QUESTIONS_EN = {
    "An error in a middle step is hard to report back to the originator of the chain."
   ],
   "rowExpl": [
-   "Encapsulating technical concerns per level is the goal of layering. Pipes and filters have no levels with technology responsibility.",
+   "Picture this: with layers, each floor has a technical task, e.g. data access at the very bottom. If you change the database, ideally you only rebuild this floor. Pipes and filters has no such floors, but stations on an assembly line.",
    "Pass-through is a known disadvantage of strict layering. Filters in a pipeline each perform a processing task.",
    "Filters know neither predecessor nor successor, only the pipe data format. In layers a new step changes interfaces.",
    "Higher levels use lower ones, never the reverse. In pipes and filters the order follows the data flow.",
-   "The pipe format is the only interface between filters. In layers interfaces are service-oriented, not stream-oriented.",
-   "Filters run decoupled and there is no direct return channel. In layers errors return along the call path."
+   "With pipes and filters, the format on the assembly line is the only interface between two stations. If it changes, the station before (which delivers it) and the station after (which accepts it) have to be adapted.",
+   "An assembly line has no return channel: station 3 cannot simply report to whoever started the chain that something went wrong. With layers, by contrast, an error comes back along the call path, like the answer to a question."
   ],
   "explanation": "Layers order by abstraction level with one-way dependency; typical weaknesses are pass-through and changes cutting across layers. Pipes and filters structure by processing steps; typical weaknesses are the data format between steps and error feedback."
  },
@@ -4296,10 +4296,10 @@ const QUESTIONS_EN = {
   ],
   "rowExpl": [
    "Many deployment units require automation, tracing and distributed logging.",
-   "Filters do not know their neighbors; the connection runs through pipes or the data stream.",
+   "Filters do not know their neighbours. Like on an assembly line, each station puts its result on the belt (the pipe) instead of handing it directly to the next station.",
    "Independent deployment requires compatible contracts; incompatible changes force coordinated adaptation of consumers.",
-   "Upward calls are not intended in either variant. The difference lies in skipping deeper layers.",
-   "Exactly this distinguishes the relaxed from the strict variant.",
+   "Calls upwards are not intended in either variant. High-rise picture: strict means you only take the stairs one floor down. Relaxed means you may also take the elevator further down. Going up is not possible in either case.",
+   "That is exactly what distinguishes the relaxed from the strict variant: you may skip lower floors (elevator down), but never go up.",
    "Modularity concerns internal structure, deployment concerns delivery. Both can be chosen independently."
   ],
   "explanation": "Typical traps: relaxed layering only allows skipping downward, filters do not know their neighbors, and independent deployment does not make contract coordination unnecessary."
@@ -4454,11 +4454,11 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: Coupling and cohesion are independent criteria. Two modules that are consistent in themselves can still be tightly coupled.",
-   "Correct: Every dependency is a path along which changes propagate. If, for example, the customer structure changes, the invoicing module may be affected too.",
-   "Wrong: Documentation does not remove the dependency. If one module changes, the other is affected, so coordination between the teams remains necessary.",
-   "Correct: If the modules belong together functionally and are mostly changed together, tight coupling is less problematic. A shared building block may even be the better cut.",
-   "Wrong: Coupling is primarily a maintainability issue. Tightly coupled local calls can even be faster than loosely coupled calls over a network."
+   "Wrong: Coupling (outward) and cohesion (inward) are independent. The invoicing module can be consistent in itself and still use many details of the customer module.",
+   "Correct: Every dependency is a path along which changes spread. Example: the customer module splits “name” into “first name” and “last name”. The invoicing module, which reads the name directly, has to be changed as well.",
+   "Wrong: Documentation describes the dependency, but it remains. If one team changes something, the other has to follow. Without coordination, something breaks.",
+   "Correct: If invoicing and customer are almost always changed together, the tight coupling does little harm. Maybe they even belong in one shared building block. Coupling is expensive mainly when parts are supposed to change independently.",
+   "Wrong: Coupling is a maintainability topic, not a speed topic. Often it is even the other way round: a direct local call (tight) is faster than a message over the network (loose)."
   ],
   "explanation": "Tight coupling propagates changes across module boundaries and requires coordination; it is not wrong per se if the modules belong together functionally. Traps: equating coupling with cohesion, seeing documentation as decoupling, confusing coupling with performance."
  },
@@ -4477,11 +4477,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: Even read access creates a dependency on details. If the structure changes, the reading users break just the same.",
-   "Correct: Users use what is visible, even without a guarantee. Later internal changes then break seemingly uninvolved users.",
-   "Wrong: Precisely because users depend on the internals, a replacement has to reproduce these details. The exchange becomes harder.",
-   "Correct: Direct access to internals eases checking but ties the tests to the implementation. They become fragile under refactorings.",
-   "Correct: Whatever is exposed effectively becomes part of the interface. The more belongs to it, the less the building block can be changed without consequences for users."
+   "Wrong: Even someone who only reads relies on the structure. Example: a user reads the public field customer.zip. If it becomes customer.address.zip, their code breaks even though they never changed anything.",
+   "Correct: What is visible gets used, whether it was promised or not. If the building block later changes its internals, users break that nobody ever thought of.",
+   "Wrong: It is the other way round. Because users depend on the internals, a replacement has to recreate exactly these internals. That makes replacement harder, not easier.",
+   "Correct: A test that looks directly into internal fields is quickly written. But every internal change, even one without changed behaviour, makes it fail. Such tests are brittle.",
+   "Correct: Everything that is exposed effectively becomes part of the interface, even if it was never meant that way. The larger the interface, the less can be changed without hitting someone."
   ],
   "explanation": "Without information hiding, every implementation detail effectively becomes interface: users bind to it, changes and replacement become more expensive, tests become more fragile. Traps: regarding read access as harmless, and openness as an aid for replacement."
  },
@@ -4501,12 +4501,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Correct: Domain discount rules, document format and date presentation change for different reasons. A building block that changes for several reasons has low cohesion.",
-   "Wrong: Cohesion measures the unity within a building block; dependencies between building blocks concern coupling. Here cohesion is low.",
-   "Correct: Whoever only needs date formatting depends on the whole building block and is affected by changes to PDF export and discount logic.",
-   "Wrong: Broad usage rather increases the damage: every change affects many users. Cohesion cannot be compensated by reuse.",
-   "Wrong: That confuses cohesion with coupling. A building block can have low cohesion and still few dependencies.",
-   "Correct: Smaller, focused building blocks are more cohesive. Against this stand more building blocks and interfaces that have to be maintained."
+   "Correct: Ask yourself: who would trigger a change? Discount rules are changed by the business department, the PDF layout by marketing, the date format perhaps by a new country variant. Three different triggers in one building block mean low cohesion.",
+   "Wrong: The definition is swapped here. Cohesion measures the togetherness within a building block, coupling the dependencies between building blocks. The problem of “Utils” is that unrelated things live inside it, i.e. low cohesion.",
+   "Correct: Whoever only needs date formatting still has to include the whole building block. If someone changes the PDF export or the discount logic, they can be affected too, e.g. because they have to rebuild and retest.",
+   "Wrong: It is rather the other way round: the more users, the more each change hits. Broad use makes low cohesion worse, not better.",
+   "Wrong: That confuses cohesion and coupling. “Utils” might use no other building blocks at all and still have low cohesion, because nothing inside fits together.",
+   "Correct: If you split “Utils” into “Date”, “PDF” and “Discount”, each part is consistent in itself. In return there are now three building blocks with three interfaces instead of one. That is not free either."
   ],
   "explanation": "Low cohesion means: a building block bundles things that do not belong together and changes for several reasons; its users couple to unneeded things. Traps: swapping cohesion and coupling, and regarding reusability as compensation."
  },
@@ -4525,11 +4525,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Wrong: The UI building block bundles things that do not belong together (low cohesion) and additionally depends directly on database schema and technology (tight coupling). Both are affected.",
-   "Correct: Without separation of concerns the UI depends on the schema. Changes to persistence act directly on the UI code.",
-   "Correct: Whoever wants to check UI logic then needs the database as well. Separate building blocks would allow tests with test doubles.",
-   "Wrong: The coupling to the database already exists with a single UI. Several UIs only aggravate it through additional duplication.",
-   "Correct: Additional indirection can cost performance. This is a real trade-off, which is usually no reason to put SQL into the UI."
+   "Wrong: Both are affected. Cohesion: the UI building block now also contains database knowledge that does not belong there. Coupling: the UI depends directly on tables and columns of the database.",
+   "Correct: Example: the column customer_name is renamed to name. Because the SQL query sits directly in the UI code, you have to change the UI even though nothing about the UI itself has changed.",
+   "Correct: Whoever wants to check whether the UI reacts correctly needs a running database with suitable data. If data access lived in its own building block behind an interface, a stand-in could be used in tests.",
+   "Wrong: The dependency on the database already exists with a single UI, as the example with the renamed column shows. Several UIs only make it worse, because the queries are then copied several times. Signal word: “only”.",
+   "Correct: A separate persistence building block is one more detour and can cost some performance. That has to be weighed against better modifiability. Usually, though, the price is small and no reason to put SQL into the UI."
   ],
   "explanation": "Missing separation of concerns couples the UI to the database and hinders testing; a separation costs some runtime and effort, which has to be weighed. Traps: seeing only cohesion or only coupling, and suspecting the problem only with multiple use."
  },
@@ -4548,11 +4548,11 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Correct: The dependency lies in the shared decision, not in a call. It is not visible in the code as a dependency and is easily overlooked.",
-   "Wrong: DRY applies to every form of knowledge. A limit value recorded several times can drift apart just like copied logic.",
-   "Correct: Accidental similarity is no duplication of knowledge. Whoever merges it couples independent reasons for change.",
-   "Wrong: There is no static dependency between the copies. Precisely for that reason the logical coupling stays invisible in such analyses.",
-   "Correct: Every change has to be carried over to all places. The more copies exist, the more likely one is forgotten."
+   "Correct: Example: the rule “customers aged 18 and over” exists as a copy in registration and ordering. Neither calls the other, but if the limit drops to 16, both have to be changed. This coupling lies in the shared decision and is not visible in the code.",
+   "Wrong: DRY applies to all knowledge. If the age limit 18 is a constant in three files, it can drift apart just like copied logic.",
+   "Correct: Coincidentally similar code is not duplication. Example: VAT and an employee discount are both 19 %. If you merge them and the tax rate changes, the discount changes unintentionally too.",
+   "Wrong: The copies do not know each other; there is no import and no call. That is why an analysis tool sees no connection. That is exactly what makes this coupling so treacherous: it is invisible.",
+   "Correct: Every change has to be applied to all copies. With two copies you rarely forget one, with ten copies you almost certainly will at some point."
   ],
   "explanation": "Duplicated decisions create hidden logical coupling and a risk of inconsistency. Traps: considering only logic, trusting static analyses, and merging similar things blindly."
  },
@@ -4572,8 +4572,8 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Correct: The lower layer only knows an abstract interface it defines itself, not the concrete upper layer. The dependency direction stays downward.",
-   "Correct: Deviations between intended and actual structure are the core of architecture erosion. Static analysis or build rules make them visible.",
-   "Correct: If a lower layer knows the upper one, it can no longer be understood, tested or replaced independently.",
+   "Correct: “Strict” was planned, something else was built. This creeping deviation between target and actual state is called architecture erosion. A tool that checks dependencies (static analysis or rules in the build) makes it visible.",
+   "Correct: If the lower layer calls the upper one directly, they know each other, which is a cycle. Then the lower layer can no longer be understood, tested or replaced on its own, because it always needs the upper one too.",
    "Wrong: Skipping a layer creates dependencies on the details of deeper layers. These can then no longer be replaced without also adapting the skipping layers.",
    "Wrong: Relaxed layering only allows skipping lower layers, not upward calls. These remain a violation in every variant."
   ],
@@ -4695,10 +4695,10 @@ const QUESTIONS_EN = {
   "optExpl": [
    "Correct: A pattern that decomposes processing into independent steps connected by data streams.",
    "Correct: A design approach that aligns structure with business contexts and a shared model.",
-   "Wrong: A method for evaluating architectures using quality scenarios; not a design pattern.",
+   "Wrong: ATAM is a method for evaluating architectures based on quality scenarios. It does not say how to build a system. Remember: patterns describe how a system is structured. ATAM, C4 and arc42 help with evaluating or documenting.",
    "Correct: A pattern that separates the domain core from technical adapters via ports.",
-   "Wrong: A model for visualizing architecture at four levels of detail; neither a structural pattern nor a layering of the system.",
-   "Wrong: A template for documenting architectures; it does not prescribe a system structure."
+   "Wrong: C4 is a way of drawing architecture at four zoom levels (context, container, component, code), like maps at different scales. It does not prescribe a structure for the system.",
+   "Wrong: arc42 is an outline template for architecture documentation, like a table of contents with fixed chapters. It does not prescribe how the system is structured."
   ],
   "explanation": "Patterns and approaches (pipes and filters, ports and adapters, DDD) describe how a system is structured. arc42, C4 and ATAM instead support documentation, visualization and evaluation, but do not prescribe a system structure."
  },
@@ -4744,7 +4744,7 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Correct: Acyclic dependencies make it possible to understand and test layers bottom-up.",
-   "Wrong: Layers cut by technical concerns. A new business attribute typically touches UI, logic and persistence.",
+   "Wrong: Layers cut by technology, not by domain. Example: a new field “date of birth” for the customer affects the input form (UI), validation rules (logic) and table (data access), i.e. all layers.",
    "Wrong: Layers are initially logical structures. Independent scaling requires separate deployment units, as offered e.g. by microservices.",
    "Correct: The upper layer knows only the interface of the lower one, not its realization. This makes replacement possible.",
    "Wrong: Layering is not a performance measure; passing calls through several layers tends to cost runtime.",
@@ -4767,10 +4767,10 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Wrong: Strict layering allows only downward dependencies and is therefore acyclic. Cycles arise only through violations (upward calls).",
-   "Correct: In the strict variant a layer may use only the one directly below; simple accesses therefore traverse every layer.",
+   "Correct: In the strict variant, a layer may only use the one directly below. If the UI only wants one value from the database, the call still runs through every intermediate layer, which often just passes it on.",
    "Wrong: Precisely the binding through defined interfaces makes replacement possible. This is an advantage of layering, not a disadvantage.",
    "Wrong: Layers are logical structures and can run within a single process. Distribution is a separate decision.",
-   "Correct: Layers cut by technical concerns, not by business function. Functional changes are therefore not local."
+   "Correct: Layers cut by technology, not by domain. A new field “date of birth” therefore has to be added to form, logic and database and passed through every layer."
   ],
   "explanation": "Disadvantages of strict layering: functional changes pass through all layers, and intermediate layers often merely pass calls on. Layers remain replaceable, are not necessarily separately deployed, and layering can be combined with other styles, without cyclic dependencies."
  },
@@ -4885,12 +4885,12 @@ const QUESTIONS_EN = {
    "Coupling between two building blocks can exist even without direct calls, for example via shared data formats."
   ],
   "rowExpl": [
-   "What belongs together communicates internally instead of across building block boundaries. High cohesion therefore usually helps to reduce dependencies between building blocks; the statement is correct.",
-   "Building blocks have to work together, so dependencies are necessary. Loose coupling means limiting them to what is necessary; the statement is wrong.",
-   "Abstraction forms appropriate generalizations, information hiding conceals decisions likely to change. They complement each other but are not identical; the statement is wrong.",
-   "Principles are aids for weighing, not a checklist. They are weighted in the context of the requirements; the statement is correct.",
-   "A layer cut distributes domain-related things that belong together across several modules. Domain cohesion requires a domain-oriented cut; the statement is wrong.",
-   "Shared assumptions about data formats or structures bind building blocks to each other even without a call. Coupling goes beyond call relations; the statement is correct."
+   "What belongs together lives in the same building block and talks internally instead of across building-block boundaries. Example: if all discount logic is in the “Discount” building block, no calls between three scattered discount parts are needed. The statement is true.",
+   "Without dependencies, building blocks could not work together. Loose coupling means knowing as little about each other as necessary, not nothing at all. Signal word: “completely”. The statement is false.",
+   "Abstraction means showing what is essential, e.g. “save document”. Information hiding means hiding decisions that might change, e.g. the storage format. The two work together but are not the same. The statement is false.",
+   "Principles are aids for weighing, not a checklist. A prototype for a trade fair needs less abstraction than a system that will be maintained for 15 years. The statement is true.",
+   "If you cut by layers (UI, logic, data), “Order”, for example, is spread over all three. Things that belong together functionally are then precisely not together. The statement is false.",
+   "Example: two building blocks write and read the same CSV file. Neither calls the other, but if one changes the column order, the other breaks. The statement is true."
   ],
   "explanation": "Correct: high cohesion tends to reduce dependencies between building blocks, principles are weighted depending on requirements, and coupling exists even without calls. Wrong: loose coupling does not mean free of dependencies, abstraction and information hiding are different principles, and a layer cut does not ensure domain cohesion."
  },
@@ -5116,12 +5116,12 @@ const QUESTIONS_EN = {
    4
   ],
   "optExpl": [
-   "Correct: They are the contract towards the outside on which users of the block rely.",
-   "Wrong: Interfaces between inner building blocks describe the inside view and belong in the white box.",
-   "Correct: Required interfaces are also part of the outside view, since they show what the block depends on. The inside nevertheless stays hidden.",
-   "Wrong: That is an implementation detail of the inside view. The black box says what the block provides, not how.",
-   "Correct: It states briefly what the block is responsible for, without explaining its structure.",
-   "Wrong: Decomposition and rationale belong to the white box, i.e. the inner workings."
+   "Correct: Test question: does a user need to know this to use the building block? Then it belongs in the black box. The provided interfaces are exactly what users call, i.e. their contract.",
+   "Wrong: Test question: does a user need this? No. How the inner parts talk to each other is internal and belongs in the white box. For a coffee machine, that would be the pipe between pump and heater.",
+   "Correct: Whoever wants to use the building block has to know what to provide, for a coffee machine e.g. power and water. The required interfaces are therefore part of the outside view, even though they reveal nothing about the inside.",
+   "Wrong: Algorithms and data structures say how the building block works. The user only wants to know what it delivers. That is internal and belongs in the white box or in the code.",
+   "Correct: One or two sentences on what the building block is responsible for, e.g. “Calculates rates for car insurance”. From this a user can tell whether they are in the right place.",
+   "Wrong: Which parts the building block consists of and why it was decomposed that way is internal. That belongs in the white box."
   ],
   "explanation": "Black box: responsibility, provided and required interfaces (and assurances). White box: sub-building blocks, their interplay, interfaces between them and rationale. Trap: required interfaces belong to the outside view."
  },
@@ -5142,10 +5142,10 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Correct: That is the core of the inside view: which blocks the building block consists of and how they interact.",
-   "Wrong: That is implementation detail. The white box ends at building block level; finer details belong to the next refinement or the code.",
-   "Wrong: Distribution decisions belong in the deployment view, not in the description of the inner building block structure.",
+   "Wrong: The white box shows the next level, i.e. the sub-building blocks, not their classes and methods. Picture a floor plan that shows the rooms, not every socket. Finer details belong in the next refinement or in the code.",
+   "Wrong: Which server something runs on is a deployment question and belongs in the deployment view. The white box only describes which building blocks something consists of and how they work together.",
    "Correct: The interfaces of the inner blocks show how they cooperate and are part of the inside view.",
-   "Wrong: Organisational assignments do not belong in the structural description of the building block.",
+   "Wrong: Which team builds what is organisation, not structure. The white box describes the building block itself, regardless of who implements it.",
    "Correct: Reasons for the decomposition and alternatives make the inside view comprehensible and verifiable."
   ],
   "explanation": "White box: sub-building blocks, relationships, important interfaces between them and rationale for the decomposition. Not included: classes/methods, allocation to servers, organisational assignments."
@@ -5187,12 +5187,12 @@ const QUESTIONS_EN = {
    3
   ],
   "optExpl": [
-   "Wrong: This pulls the provider’s structures and changes into the own model. An anti-corruption layer, by contrast, translates deliberately into the own model.",
-   "Correct: An adapter or anti-corruption layer bundles the dependency in one place. If the provider changes its API, only this abstraction needs adapting.",
-   "Wrong: Several tailored clients spread the dependency across the system again. Provider changes then have to be followed up in many places.",
-   "Correct: Timeouts limit waiting times, and a circuit breaker stops calls to a failed service. Both prevent outages from propagating into the own system.",
-   "Wrong: Immediate, unthrottled repetitions can additionally overload the already disturbed service and tie up own resources. Retries need limits and waiting time.",
-   "Wrong: Automatically using the latest version lets provider changes hit unplanned. Versions are fixed deliberately and migrated in a controlled way."
+   "Wrong: Then you take the provider's terms and structures into your own domain model, and every change at the provider runs through your own system. Better is a translation layer (anti-corruption layer), like an interpreter at the border.",
+   "Correct: You build your own interface in your own terms, e.g. “calculate route”, and only an adapter behind it talks to the foreign API. If the provider changes something, you only adapt the adapter. Switching provider also only affects this one place.",
+   "Wrong: Then there are five places that talk directly to the foreign API. If the provider changes something, all five have to be adapted. That is exactly the spread you wanted to avoid.",
+   "Correct: A timeout ensures you don't wait forever for an answer. The circuit breaker is like a fuse: if errors pile up, calls are rejected immediately. That way a failed service does not paralyse your own system.",
+   "Wrong: Like an overcrowded shop where everyone immediately pushes again: unchecked retries put even more load on the faulty service and tie up your own resources. Retries need an upper limit and waiting times.",
+   "Wrong: Whoever automatically always uses the latest version gets every provider change into the system unplanned. Better: deliberately fix a version and migrate on purpose when you are ready. Signal word: “Always”."
   ],
   "explanation": "Volatile external services are encapsulated centrally behind an own abstraction, and fluctuating availability is handled with resilience patterns such as timeout and circuit breaker. Traps: adopting the foreign model, spreading the dependency, unthrottled retries, automatic version switches."
  },
@@ -5293,8 +5293,8 @@ const QUESTIONS_EN = {
    "The team has little experience with distributed systems and operations automation."
   ],
   "rowExpl": [
-   "Mis-cut services are more expensive to correct than module boundaries in a monolith.",
-   "A shared data store allows ACID transactions; across service boundaries only eventual consistency is realistic.",
+   "If you don't yet know exactly where the boundaries lie, you will have to move them. In a monolith you move code between modules. With microservices you have to migrate data, change interfaces and adapt deployments, which is much more expensive.",
+   "In a monolith with a shared database, a transaction across order and inventory succeeds completely or not at all (ACID). Across service boundaries that is hardly feasible; there the data is only consistent “eventually”.",
    "Technology-neutral interfaces allow technology choice per service.",
    "Separately deployable services can be scaled selectively instead of replicating the whole system.",
    "Independent deployment is a core benefit of microservices.",
@@ -5541,7 +5541,7 @@ const QUESTIONS_EN = {
    "Wrong: An architectural rule only takes effect if it is implemented in the code. Building block boundaries should be reflected in the structure of the source code.",
    "Correct: Only then are building block boundaries and dependency rules traceable and enforceable in the code.",
    "Wrong: Building block boundaries can also be implemented within one deployment through modules or packages. Distribution is a separate decision.",
-   "Correct: Restricted visibility prevents the interface from being bypassed in the code.",
+   "Correct: Example: the class RouteOptimizer is not made public, only the interface RoutePlanning. Then order management cannot bypass the interface at all, even if someone tries.",
    "Correct: Dependency rules are verifiable in the code and can be integrated into the build.",
    "Wrong: Only the direction order management → route planning is regulated. Feedback is possible e.g. via callbacks or events through an interface."
   ],
@@ -5590,7 +5590,7 @@ const QUESTIONS_EN = {
   "optExpl": [
    "Wrong: Depth is not uniform: risky or complex building blocks are refined earlier and deeper. Uniform depth wastes effort on simple parts.",
    "Correct: Effort is concentrated where uncertainty and risk are greatest.",
-   "Wrong: Swapped. In the context the system is a black box; the first building block level is its white box.",
+   "Wrong: Swapped. In the system context, you see the system from outside, as a box with neighbours around it, i.e. as a black box. Only the first building block level opens the box and shows the inside, i.e. the white box.",
    "Wrong: The sub-building blocks are black boxes again and are opened as white boxes on the next level when needed.",
    "Correct: This alternation of black box and white box forms the stepwise refinement.",
    "Correct: The stopping criterion is implementability, not reaching the class level."
@@ -6235,12 +6235,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: Namespaces organize names and avoid collisions. They isolate nothing at runtime; processes, containers or class loaders are responsible for that.",
-   "Correct: Packages only group. Whether dependencies between them are cleanly directed depends on the design and has to be checked separately.",
-   "Correct: What is not visible outside cannot be used there. These types are not part of the package's interface and may change freely.",
-   "Wrong: Everything public is interface and has to be kept stable. More public types mean more binding and less freedom to change.",
-   "Wrong: A layer cut distributes a domain function across several packages. Domain cohesion rather requires a domain-oriented cut.",
-   "Correct: The smaller the scope, the fewer places can access the variable. This reduces unwanted dependencies."
+   "Wrong: Namespaces organise names, e.g. so that de.shop.Customer and de.crm.Customer can exist without confusion. At runtime they separate nothing. Processes, containers or class loaders are responsible for that.",
+   "Correct: Packages are just folders for code. Package A can use package B and B can use A again; that is a cycle even though everything sits neatly in packages. Whether the dependencies are cleanly directed has to be checked separately.",
+   "Correct: What is not visible outside the package cannot be used there by anyone. These types are not part of the interface, so they can be changed freely without hitting anyone.",
+   "Wrong: It is the other way round. Everything public is interface, and someone can rely on it. The more is public, the more has to be kept stable and the less freedom there is for changes.",
+   "Wrong: With a cut by layers, “Order”, for example, is spread over the packages ui, logic and data. Things that belong together functionally are therefore precisely not together.",
+   "Correct: A variable that only applies within one method can only be changed by that method. A variable visible in the whole program can be changed by any place. The smaller the scope, the fewer hidden dependencies."
   ],
   "explanation": "Packages and visibility limit the surface for dependencies but do not guarantee a good architecture. Traps: namespaces as runtime isolation, public equals stable, layer packages equal cohesion."
  },
@@ -6477,12 +6477,12 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: What is uniform is the solution of similar problems, not the technology. A uniform concept can also be implemented with different technologies.",
-   "Correct: Prescribing a concept restricts local optimization. Consistency is weighed against the best individual solution in each case.",
-   "Wrong: Without agreed concepts teams decide independently and arrive at different solutions. Communication helps but does not replace an explicit agreement.",
-   "Correct: Whoever has understood a pattern once recognizes it throughout the system. This also lowers the effort of failure analysis.",
-   "Wrong: Conceptual integrity concerns the system as a whole. Precisely between building blocks, inconsistent solutions lead to confusion.",
-   "Correct: The concept defines how a problem is solved everywhere in the system, for example error handling or connection of external services."
+   "Wrong: What must be uniform is the way similar problems are solved, not the technology. Example: a Java team and a Python team can use the same error format and the same logging convention.",
+   "Correct: If all building blocks have to do it the same way, a single building block cannot choose the special solution that would be perfect for it. So you trade some local freedom for consistency as a whole.",
+   "Wrong: Even teams that communicate well make different decisions without an agreement. Uniformity only arises through explicitly defined concepts. Signal word: “by itself”.",
+   "Correct: Whoever has understood how one building block handles errors knows it for all of them. New team members learn faster, and when debugging you know where to look.",
+   "Wrong: Conceptual integrity concerns the whole system; uniformity is especially important between building blocks. Example: if every building block reports errors differently, every user has to understand three different error formats.",
+   "Correct: A cross-cutting concept defines for the whole system how a recurring problem is solved, e.g. error handling, logging or connecting external services. That creates uniformity."
   ],
   "explanation": "Conceptual integrity means: similar things are solved in a similar way, mostly via crosscutting concepts; it eases onboarding and predictability but costs local freedom to optimize. Traps: demanding the same technology, assuming uniformity arises by itself, applying it only within building blocks."
  },
@@ -6789,12 +6789,12 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Correct: “Strict sending” means producing only contract-conforming messages yourself. Only then can partners rely on your behaviour.",
-   "Correct: This is the tolerance when accepting. Senders can add new fields without breaking existing receivers, which eases independent evolution of interfaces.",
-   "Correct: This is a well-known drawback. Because deviations pass without errors, senders do not notice that they violate the contract, and the deviation becomes entrenched.",
-   "Wrong: Tolerance concerns the inessential, such as unknown additional fields. Missing mandatory data must be detected and rejected; silently filling in defaults produces wrong data.",
-   "Wrong: The principle is meant to allow sender and receiver to exist in different versions as long as changes are backward-compatible extensions.",
-   "Wrong: The contract is the basis for strict sending and for deciding what is essential and what may be tolerated. It must still be documented."
+   "Correct: “Be strict in what you send” means: what I send sticks exactly to the contract, even if the receiver would forgive deviations. Only then can every partner rely on me.",
+   "Correct: Example: the sender adds the new field “deliveryNote” to its message. A tolerant receiver simply ignores it and keeps running. That way the sender can extend its interface without having to adapt all receivers at the same time.",
+   "Correct: If the receiver silently accepts faulty messages, the sender never notices it is doing something wrong. The error remains, and eventually everyone relies on it. That is a known drawback.",
+   "Wrong: You are tolerant with unimportant things, e.g. unknown additional fields. But if a mandatory item such as the delivery address is missing, the message must be rejected. If you silently fill it with a default value, the delivery goes to the wrong address.",
+   "Wrong: The principle is meant precisely to allow sender and receiver to have different versions. As long as new versions only add fields, an old receiver can cope with a new message. Signal word: “always”.",
+   "Wrong: Without a contract you know neither what you must send strictly nor what is important and what may be tolerated. The contract remains the basis and must be documented."
   ],
   "explanation": "Postel’s Law: strict in what you send, tolerant in what you accept. Tolerance applies only to the inessential and has a price (masked contract violations). Traps: silently completing mandatory data, presupposing identical versions, or considering the contract dispensable."
  },
@@ -6813,12 +6813,12 @@ const QUESTIONS_EN = {
    "The reporting module produces output via an exporter behind which PDF and Excel generation are interchangeable."
   ],
   "rowExpl": [
-   "The same time format in all services means solving similar things in a similar way. That is uniformity; nothing is hidden behind a layer.",
-   "The business logic knows only its own model and not the provider’s details. That is abstraction: the inessential is faded out so that users can focus on the essential.",
-   "Equal naming and error conventions across all interfaces are uniformity. An abstraction, by contrast, would hide implementation details.",
-   "The client uses an operation at the business level and does not know the technology behind it. That is abstraction, not standardization.",
-   "A common configuration mechanism solves the similar task the same way everywhere. That is uniformity, even if it may relieve the user of technical details.",
-   "Behind the exporter, concrete formats are interchangeable. The reporting module depends on an abstraction rather than on concrete implementations."
+   "Ask yourself: is something being hidden here, or done the same way everywhere? The same time format in all services means similar things are solved similarly. Nothing is hidden, so this is uniformity.",
+   "The domain logic only sees its own model “Shipment”; which logistics provider is behind it is hidden. Something is being hidden here, so this is abstraction.",
+   "All interfaces name things the same way and report errors the same way. Nothing is hidden here, it is done the same way everywhere, so this is uniformity.",
+   "The client only says “save document” and does not know whether a database or a file is behind it. The technology is hidden, so this is abstraction.",
+   "Trap: the mechanism may also take work off the building blocks. What matters, though, is that the same task (loading configuration) is solved the same way everywhere. So this is uniformity.",
+   "The reporting module only knows the “Exporter”. Whether PDF or Excel is produced behind it is hidden and interchangeable. So this is abstraction."
   ],
   "explanation": "Abstraction fades out the inessential and separates usage from concrete realization. Uniformity solves similar things in a similar way everywhere. Trap: uniform mechanisms can hide details as well; what matters is whether interchangeability behind an interface or sameness of the solution is the point."
  },

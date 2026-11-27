@@ -85,11 +85,11 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Die Whitebox ergänzt die Blackbox. Verantwortung, Schnittstellen und Zusicherungen für Nutzer des Bausteins bleiben in der Blackbox beschrieben.",
-   "Falsch: Auch die benötigten Schnittstellen gehören zur Außensicht. Die Blackbox verbirgt das Innere, nicht die Abhängigkeiten nach außen.",
-   "Richtig: Die Whitebox verfeinert die Blackbox um die Innensicht. Beide beschreiben denselben Baustein und müssen konsistent sein.",
-   "Falsch: Blackbox und Whitebox unterscheiden die Detailtiefe (Außen- bzw. Innensicht), nicht die Sicht. Beide kommen z. B. in der Bausteinsicht vor.",
-   "Falsch: Jeder enthaltene Baustein hat seine Blackbox-Beschreibung (Verantwortung, Schnittstellen). Erst bei Bedarf wird er selbst als Whitebox geöffnet."
+   "Falsch: Die Whitebox ergänzt die Blackbox, sie ersetzt sie nicht. Bild Kaffeemaschine: Die Blackbox sagt, was die Maschine leistet (Kaffee auf Knopfdruck) und was sie braucht (Strom, Wasser). Die Whitebox zeigt das Innere (Mahlwerk, Pumpe, Heizung). Wer die Maschine nur benutzen will, liest weiterhin die Blackbox.",
+   "Falsch: Auch was ein Baustein braucht, gehört zur Außensicht. Bei der Kaffeemaschine stehen Stromanschluss und Wassertank in der Bedienungsanleitung, denn ohne sie kann sie niemand benutzen. Die Blackbox verbirgt das Innere, nicht die Abhängigkeiten nach außen.",
+   "Richtig: Die Whitebox zeigt, wie Mahlwerk, Pumpe und Heizung zusammen das liefern, was die Blackbox verspricht, z. B. Kaffee in 30 Sekunden. Dann darf die Whitebox keine Heizung zeigen, die zwei Minuten braucht. Beide beschreiben denselben Baustein und müssen zusammenpassen.",
+   "Falsch: Blackbox und Whitebox unterscheiden, wie tief man hineinschaut (von außen oder von innen), nicht, welche Sicht man nutzt. In der Bausteinsicht gibt es beides: erst die Blackbox, dann bei Bedarf die Whitebox.",
+   "Falsch: Jeder Baustein in der Whitebox bekommt gleich seine Blackbox-Beschreibung: Wofür ist er zuständig, welche Schnittstellen hat er? Das Mahlwerk wird also z. B. mit „mahlt Bohnen auf Anforderung“ beschrieben. Geöffnet (als Whitebox) wird es erst, wenn das nötig ist."
   ],
   "explanation": "Blackbox = Außensicht (WAS), Whitebox = Innensicht (WIE), beide konsistent und ergänzend. Fallen: Blackbox/Whitebox mit Bausteinsicht/Laufzeitsicht verwechseln, benötigte Schnittstellen der Whitebox zuschlagen, die Whitebox als Ersatz sehen."
  },
@@ -356,12 +356,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Sehr feine Bausteine reißen Zusammengehöriges auseinander und erzeugen mehr Beziehungen zwischen Bausteinen. Die Kopplung steigt dann eher, als dass sie sinkt.",
-   "Richtig: Was fachlich zusammengehört, liegt im selben Baustein. Eine Änderung an diesem Aspekt trifft dann wenige Bausteine.",
-   "Richtig: Kohäsion (innen) und Kopplung (außen) sind unabhängige Kriterien. Ein in sich stimmiger Baustein kann viele Abhängigkeiten zu anderen haben.",
-   "Falsch: Eine breite Schnittstelle legt Interna offen und lässt Nutzer von mehr Details abhängen. Das erhöht die Kopplung und verletzt Information Hiding.",
-   "Falsch: Das beschreibt Kopplung. Kohäsion bezeichnet den inneren Zusammenhalt innerhalb eines Bausteins, nicht die Beziehungen zu Nachbarn.",
-   "Richtig: Ein fachlich orientierter Schnitt bündelt Zusammengehöriges (Kohäsion) und braucht dadurch weniger Beziehungen zwischen den Bausteinen. Es ist eine Tendenz, keine Garantie."
+   "Falsch: Zerlegt man zu fein, landet Zusammengehöriges in verschiedenen Bausteinen, die dann ständig miteinander reden müssen. Beispiel: Wer die Bestellung in „Bestellkopf“, „Bestellposition“ und „Bestellsumme“ als eigene Bausteine trennt, hat danach mehr Beziehungen statt weniger. Signalwort: „Je feiner … desto“.",
+   "Richtig: Hohe Kohäsion heißt: Was fachlich zusammengehört, liegt im selben Baustein. Ändert sich z. B. die Rabattregel, fasst man nur den Baustein „Rabatt“ an und nicht fünf verschiedene.",
+   "Richtig: Kohäsion schaut nach innen (passt der Inhalt zusammen?), Kopplung nach außen (wie viel weiß ich über andere?). Beides ist unabhängig: Ein Baustein „Rechnung“ kann in sich stimmig sein und trotzdem viele Nachbarn direkt aufrufen.",
+   "Falsch: Je mehr ein Baustein nach außen anbietet, desto mehr Details können Nutzer verwenden und desto mehr hängen sie davon ab. Bild: Eine Firma gibt jedem Kunden die Durchwahl aller Mitarbeiter statt einer Hotline. Jede interne Umstrukturierung trifft dann die Kunden.",
+   "Falsch: Das ist die Definition von Kopplung. Eselsbrücke: Kohäsion ist der Zusammenhalt nach innen (wie in einem Team), Kopplung sind die Verbindungen nach außen (wie Kabel zu den Nachbarn).",
+   "Richtig: Schneidet man nach fachlicher Verantwortung (z. B. Bestellung, Versand, Rechnung), liegt Zusammengehöriges beisammen (hohe Kohäsion), und es braucht weniger Verbindungen nach außen (geringe Kopplung). Wichtig ist das Wort „tendenziell“: Es ist eine Tendenz, keine Garantie."
   ],
   "explanation": "Gut geschnittene Bausteine haben hohe Kohäsion innen und lose Kopplung außen, orientiert an fachlicher Verantwortung. Beide Kriterien sind unabhängig. Fallen: Kohäsion und Kopplung verwechseln, feine Granularität als Entkopplung ansehen, breite Schnittstellen als Entkopplung deuten."
  },
@@ -1574,12 +1574,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Vertauscht. Efferent heißt ausgehend: dieser Baustein hängt von anderen ab. Die Bausteine, die von ihm abhängen, bilden die afferente (eingehende) Kopplung.",
-   "Richtig: Das Curriculum nennt neben Benutzung und Nachrichtenaustausch auch Vererbung, Erzeugung, Komposition und zeitliche Kopplung. Eine Unterklasse hängt stark von ihrer Basisklasse ab.",
-   "Falsch: Events entkoppeln zeitlich und technisch, aber Sender und Empfänger teilen weiterhin Format und Bedeutung der Nachricht. Diese Abhängigkeit besteht fort.",
-   "Falsch: Kohäsion beschreibt den inneren Zusammenhalt eines Bausteins, nicht seine Außenbeziehungen. Ein hochkohäsiver Baustein kann trotzdem Dienste anderer nutzen.",
-   "Richtig: Afferent heißt eingehend: Viele Nutzer hängen vom Baustein ab. Eine Schnittstellenänderung betrifft alle und erfordert Abstimmung.",
-   "Richtig: Beide Ziele ziehen nicht immer in dieselbe Richtung. Wer zusammengehörige Logik auf mehrere Bausteine verteilt, senkt womöglich die Größe, erzeugt aber zusätzliche Abhängigkeiten und reduziert die Kohäsion."
+   "Falsch: Vertauscht. Eselsbrücke: Efferent = Exit, also ausgehend (wovon hänge ich ab?). Afferent = Ankommend (wer hängt von mir ab?). Die Bausteine, die von diesem Baustein abhängen, bilden also die afferente Kopplung.",
+   "Richtig: Kopplung ist mehr als „A ruft B auf“. Wer von einer Klasse erbt, hängt an ihr: Ändert sich die Basisklasse, ändert sich das Verhalten der Unterklasse mit. Und wer selbst eine konkrete Klasse erzeugt (new), ist an deren Typ und Konstruktor gebunden. Das Curriculum nennt außerdem Benutzung, Nachrichtenaustausch, Komposition und zeitliche Kopplung.",
+   "Falsch: Wie beim Briefkasten: Der Empfänger muss nicht gleichzeitig da sein, aber beide müssen dieselbe Sprache sprechen. Format und Bedeutung des Events bleiben eine gemeinsame Abhängigkeit. Signalwort: „beseitigt“.",
+   "Falsch: Kohäsion betrifft nur das Innere eines Bausteins. Ein Baustein „Rechnung“ kann in sich perfekt zusammenpassen und trotzdem den Baustein „Kunde“ nutzen. Signalwort: „keine“.",
+   "Richtig: Afferent = Ankommend: Viele andere hängen von diesem Baustein ab. Ändert man seine Schnittstelle, muss man alle diese Nutzer anpassen oder sich mit ihnen abstimmen. Beispiel: eine Logging-Bibliothek, die 50 Bausteine nutzen.",
+   "Richtig: Beide Ziele ziehen nicht immer in dieselbe Richtung. Beispiel: Man teilt einen großen Baustein „Bestellung“ in zwei kleinere, damit er übersichtlicher wird. Gehört die Logik aber eng zusammen, müssen die beiden Teile nun ständig miteinander reden: mehr Kopplung, weniger Kohäsion."
   ],
   "explanation": "Kopplung beschreibt Beziehungen zwischen Bausteinen (auch Vererbung, Erzeugung), Kohäsion den inneren Zusammenhalt. Beide Ziele können sich widersprechen. Fallen: afferent und efferent vertauschen, Events als Beseitigung der fachlichen Abhängigkeit sehen, Kohäsion mit Abhängigkeitsfreiheit gleichsetzen."
  },
@@ -1603,11 +1603,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Das Kriterium nach Parnas ist die Änderungswahrscheinlichkeit einer Entwurfsentscheidung, nicht ihre Relevanz für Nutzer. Irrelevante, aber stabile Details müssen nicht verborgen werden.",
-   "Richtig: Änderungsträchtige Entscheidungen, etwa das Speicherformat, liegen hinter einer stabilen Schnittstelle. Änderungen bleiben dadurch lokal im Baustein.",
-   "Falsch: Es ist ein Entwurfsprinzip, unabhängig von der Sprache. Parnas formulierte es für Module, lange vor der Verbreitung der Objektorientierung.",
-   "Richtig: Gibt etwa ein Rückgabetyp das Speicherformat preis, ist das Geheimnis nur scheinbar verborgen und die Schnittstelle bricht mit der Änderung.",
-   "Richtig: Zugesichert ist nur der Vertrag der Schnittstelle. Wer sich auf unzugesicherte Interna stützt, macht sich von Details abhängig, die sich ohne Ankündigung ändern dürfen."
+   "Falsch: Das Kriterium nach Parnas ist nicht „Interessiert das den Nutzer?“, sondern „Wird sich das wahrscheinlich ändern?“. Verborgen wird, was sich ändern könnte, damit die Änderung im Baustein bleibt. Ein stabiles Detail, das niemanden interessiert, muss nicht zwingend versteckt werden.",
+   "Richtig: Das ist der Kern nach Parnas. Beispiel: Ob ein Adressbuch seine Daten in einer Datei, als JSON oder in einer Datenbank speichert, kann sich ändern. Steckt diese Entscheidung hinter einer Schnittstelle wie findeKontakt(name), merkt kein Nutzer etwas, wenn man umstellt.",
+   "Falsch: Information Hiding ist ein Entwurfsprinzip, keine Spracheigenschaft. Parnas beschrieb es 1972 für Module, also bevor Objektorientierung verbreitet war. Man kann es in jeder Sprache anwenden, auch in C oder in funktionalen Sprachen.",
+   "Richtig: Beispiel: Das Adressbuch verbirgt angeblich, dass es eine Datenbank nutzt, gibt bei findeKontakt() aber ein Datenbank-Ergebnisobjekt zurück. Dann sieht jeder Nutzer doch die Datenbank, und beim Wechsel auf JSON bricht die Schnittstelle. Das Geheimnis ist nur scheinbar verborgen.",
+   "Richtig: Zugesichert ist nur, was in der Schnittstelle steht. Beispiel: Ein Team liest per Reflection ein privates Feld aus, weil es technisch geht. Ändert der Eigentümer das Feld, bricht dieser Code, und zwar zu Recht, denn das Feld war nie versprochen."
   ],
   "explanation": "Information Hiding verbirgt änderungswahrscheinliche Entscheidungen hinter einer stabilen Schnittstelle, die selbst nichts von ihnen preisgibt. Fallen: Relevanz statt Änderungswahrscheinlichkeit als Kriterium, Bindung an Objektorientierung und Schnittstellen, die Interna durchsickern lassen."
  },
@@ -1632,12 +1632,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Schichten sind eine logische Gliederung, Tiers eine physische Verteilung. Mehrere Schichten laufen oft im selben Prozess.",
-   "Richtig: Das Abstraktionsniveau bestimmt den Schnitt; die Abhängigkeit zeigt nach unten auf die Schnittstelle der tieferen Schicht, was den Austausch erleichtert.",
-   "Falsch: Überspringen kennzeichnet die offene (relaxed) Variante. In der strikten Variante nutzt eine Schicht nur die direkt darunterliegende, auch wenn diese bloß durchreicht.",
-   "Richtig: Die Callback-Schnittstelle gehört der tieferen Schicht, die höhere implementiert sie. Die Abhängigkeit im Code zeigt weiter nach unten, nur der Aufruf läuft zur Laufzeit nach oben (z. B. Observer).",
-   "Richtig: Jede Schicht ist eine Stufe, durch die Aufrufe und Daten durchgereicht werden, das kann Laufzeit kosten. Typischer Trade-off zugunsten besserer Änderbarkeit.",
-   "Falsch: Schichtung regelt die Richtung zwischen Schichten, nicht die Abhängigkeiten innerhalb einer Schicht. Dort können Zyklen entstehen und müssen separat vermieden werden."
+   "Falsch: Schichten sind eine logische Gliederung im Code, Tiers eine physische Verteilung auf Rechner. Eine typische Webanwendung hat UI-, Logik- und Datenzugriffsschicht in einem einzigen Prozess. Netzwerk kommt erst ins Spiel, wenn man Schichten bewusst verteilt.",
+   "Richtig: Bild: ein Hochhaus mit Stockwerken. Jedes Stockwerk hat ein eigenes Abstraktionsniveau, z. B. oben die Bedienung, unten der Datenzugriff. Solange die „Treppe“ (die Schnittstelle) gleich bleibt, kann man ein Stockwerk komplett umbauen, ohne dass die Stockwerke darüber es merken.",
+   "Falsch: Hochhaus-Bild: Strikt heißt, man darf nur die Treppe ins direkt darunterliegende Stockwerk nehmen, auch wenn man dort nur durchläuft. Stockwerke überspringen (wie mit dem Aufzug) erlaubt nur die offene (relaxed) Variante.",
+   "Richtig: Die untere Schicht definiert selbst eine Schnittstelle, z. B. „Benachrichtiger“, und die obere implementiert sie. Im Code kennt die untere Schicht also nur ihre eigene Schnittstelle, die Abhängigkeit zeigt weiter nach unten. Nur der Aufruf läuft zur Laufzeit nach oben, wie bei einer hinterlegten Rückrufnummer (Observer).",
+   "Richtig: Jede Schicht ist eine Station, durch die Aufrufe und Daten durchgereicht werden. Das kostet etwas Laufzeit. Diesen Preis bezahlt man für bessere Änderbarkeit.",
+   "Falsch: Die Schichtung regelt nur die Richtung zwischen den Stockwerken. Innerhalb eines Stockwerks können sich zwei Bausteine trotzdem gegenseitig aufrufen. Solche Zyklen muss man separat vermeiden."
   ],
   "explanation": "Schichten: Abhängigkeiten zeigen nur nach unten; Callbacks über Schnittstellen der tieferen Schicht sind erlaubt. Strikt = nur die direkt darunterliegende, offen = Überspringen erlaubt. Fallen: Schichten sind logisch, nicht jede ist ein eigenes Tier; Zyklen innerhalb einer Schicht bleiben möglich."
  },
@@ -1663,12 +1663,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Richtig: Der Kern definiert, was er braucht und anbietet (Ports); Adapter implementieren sie. Die Abhängigkeit zeigt daher nach innen (Dependency Inversion).",
-   "Falsch: Vertauscht: Der Port ist die fachlich formulierte Schnittstelle des Kerns, der Adapter übernimmt die technische Anbindung.",
-   "Richtig: Eingehende Ports (z. B. Anwendungsfälle) werden vom Kern angeboten, ausgehende (z. B. Repository) vom Kern definiert und von Adaptern implementiert.",
-   "Falsch: Gerade das wird umgekehrt: Der Kern definiert einen Port, die Datenhaltung implementiert ihn als Adapter. Die Abhängigkeit zeigt zum Kern, nicht zur Datenhaltung.",
-   "Richtig: Weil der Kern nur Ports kennt, lassen sich Adapter für UI und Datenbank durch Testersatz austauschen. Das ist ein wesentlicher Vorteil.",
-   "Falsch: Auch ausgehende Aufrufe laufen über Ports (z. B. ein Repository-Interface); sonst wäre der Kern an konkrete Technik gebunden."
+   "Richtig: Bild: Der Fachkern hat eigene „Steckdosen“ (Ports), z. B. „Bestellung speichern“. Adapter sind wie Reisestecker, die konkrete Technik wie eine Datenbank oder eine Web-Oberfläche an diese Steckdosen anschließen. Der Kern kennt nur seine Steckdosen, deshalb zeigen alle Abhängigkeiten nach innen (Dependency Inversion).",
+   "Falsch: Vertauscht. Der Port ist die fachlich formulierte Schnittstelle des Kerns, z. B. „Bestellung speichern“. Der Adapter ist der technische Teil, z. B. die JDBC-Klasse, die diese Schnittstelle mit SQL umsetzt.",
+   "Richtig: Eingehend: Andere wollen den Kern nutzen, z. B. ruft ein Web-Controller den Port „Bestellung aufgeben“ auf. Ausgehend: Der Kern braucht etwas von außen, z. B. den Port „Bestellung speichern“, den ein Datenbank-Adapter implementiert.",
+   "Falsch: Genau das dreht das Muster um. Bei klassischen Schichten hängt die Logik von der Datenhaltung ab. Bei Ports and Adapters definiert der Kern den Port, und die Datenhaltung implementiert ihn als Adapter. Die Abhängigkeit zeigt also zum Kern.",
+   "Richtig: Weil der Kern nur seine Ports kennt, steckt man im Test statt der echten Datenbank einen Testadapter ein, z. B. eine einfache Liste im Speicher. So testet man die Fachlogik ohne Datenbank und ohne Oberfläche.",
+   "Falsch: Auch ausgehende Aufrufe laufen über Ports, z. B. über ein Repository-Interface. Würde der Kern direkt die Datenbankklasse aufrufen, wäre er wieder an die Technik gebunden, und der Sinn des Musters wäre weg."
   ],
   "explanation": "Ports and Adapters stellt den Fachkern ins Zentrum: Er definiert Ports, Adapter implementieren sie für UI, Datenbank oder externe Systeme, Abhängigkeiten zeigen nach innen. Fallen: Rollen von Port und Adapter vertauschen, Abhängigkeit von Kern zur Datenhaltung."
  },
@@ -1693,9 +1693,9 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Fachliche Schnitte halten Änderungen lokal und ermöglichen unabhängige Teams. Technische Schnitte erzeugen enge Abhängigkeiten zwischen den Services.",
-   "Falsch: Eigene Datenhaltung erschwert gerade serviceübergreifende Abfragen und atomare Konsistenz; sie wird für Unabhängigkeit in Kauf genommen.",
-   "Falsch: Einzelne Services sind leichter zu testen, Integrations- und End-to-End-Tests über Servicegrenzen und Netzwerk werden aber aufwendiger. Netto sinkt der Aufwand typischerweise nicht.",
+   "Richtig: Beispiel Onlineshop mit den Services „Katalog“, „Bestellung“ und „Versand“: Eine Änderung an Bestellungen bleibt im Service „Bestellung“. Schneidet man dagegen in „UI-Service“, „Logik-Service“ und „DB-Service“, muss für jedes neue Feld jeder Service angefasst werden.",
+   "Falsch: Hat jeder Service seine eigene Datenbank, kann man nicht mehr einfach eine Abfrage über Kunden und Bestellungen schreiben, und eine gemeinsame Transaktion über beide gibt es auch nicht. Diesen Nachteil nimmt man für die Unabhängigkeit in Kauf. Signalwort: „einfacher“.",
+   "Falsch: Einen einzelnen Service zu testen ist leicht. Ob aber alle zusammen über das Netzwerk funktionieren, muss man mit Integrations- und End-to-End-Tests prüfen, und die werden aufwendiger. Unterm Strich sinkt der Testaufwand meist nicht.",
    "Richtig: Die Unabhängigkeit gilt nur innerhalb des vereinbarten Vertrags. Das ist die Voraussetzung für das Skalieren der Entwicklung über mehrere Teams.",
    "Falsch: Unabhängiges Deployment setzt kompatible Schnittstellen voraus. Inkompatible Änderungen zwingen Konsumenten zur gleichzeitigen Anpassung.",
    "Richtig: Mehr Deployment-Einheiten erfordern Automatisierung, verteiltes Logging und Tracing. Das ist der übliche Preis der Unabhängigkeit."
@@ -1722,11 +1722,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Tolerant annehmen heißt nicht, ungültige Eingaben ungeprüft zu akzeptieren. Eingaben an Vertrauensgrenzen müssen validiert werden; tolerant ist man etwa gegenüber unbekannten zusätzlichen Feldern.",
-   "Richtig: Das ist die Aussage des Robustheitsgrundsatzes (Postel's Law), auf den „Erwarte Fehler“ zurückgeführt wird. Eingaben an Vertrauensgrenzen sind trotzdem zu validieren.",
-   "Falsch: Das ist YAGNI. KISS fordert, Lösungen so einfach wie möglich zu halten.",
-   "Richtig: Einheitlichkeit und Konsistenz sind ihr Kern. Das senkt die Einarbeitung und macht Verhalten vorhersagbar.",
-   "Richtig: Schnittstellen sind Abstraktionen. Wer von ihnen abhängt, ist von konkreten Implementierungen entkoppelt."
+   "Falsch: Postel's Law sagt „tolerant annehmen“, nicht „ungeprüft annehmen“. Tolerant heißt z. B.: unbekannte Zusatzfelder ignorieren. Ungültige oder gefährliche Eingaben an Vertrauensgrenzen muss man trotzdem prüfen und ablehnen.",
+   "Richtig: „Erwarte Fehler“ geht auf den Robustheitsgrundsatz (Postel's Law) zurück: Was man selbst sendet, hält sich genau an den Vertrag. Bei dem, was man empfängt, ist man großzügig, z. B. bei unbekannten Feldern. Eingaben an Vertrauensgrenzen werden trotzdem geprüft.",
+   "Falsch: „Nichts auf Vorrat bauen“ ist YAGNI (You Ain't Gonna Need It). KISS (Keep It Simple, Stupid) heißt: die Lösung, die man baut, so einfach wie möglich halten. Eselsbrücke: YAGNI fragt „Brauchen wir das überhaupt?“, KISS fragt „Geht das auch einfacher?“.",
+   "Richtig: Konzeptionelle Integrität heißt: Gleiche Probleme werden überall gleich gelöst. Beispiel: Alle Bausteine behandeln Fehler auf dieselbe Weise. Wer einen Teil verstanden hat, findet sich überall zurecht.",
+   "Richtig: Schnittstellen sind Abstraktionen. Beispiel: Ein Bestellservice hängt von der Schnittstelle „Zahlung“ ab, nicht von der konkreten Klasse „PayPalZahlung“. Dann kann man den Zahlungsanbieter tauschen, ohne den Bestellservice zu ändern."
   ],
   "explanation": "Typische Zuordnungsfallen: KISS und YAGNI vertauschen, Toleranz mit ungeprüfter Annahme gleichsetzen. Richtig zugeordnet sind Postel's Law (Erwarte Fehler), konzeptionelle Integrität (Einheitlichkeit) und Abstraktion (Abhängigkeit von Abstraktionen)."
  },
@@ -1839,11 +1839,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Das beschreibt das Blackboard-Muster mit gemeinsamem Wissensspeicher. Pipes and Filters kennt keinen gemeinsamen Zustand, Daten fließen nur zwischen benachbarten Stufen.",
-   "Richtig: Eine feste Folge von Transformationsschritten, die jeweils die Ausgabe des vorherigen verarbeitet, ist der Standardfall.",
-   "Falsch: Das ist eine Vermittler- bzw. Broker-Struktur. Bei Pipes and Filters gibt es keine zentrale Steuerung, die Stufen sind über Pipes verkettet.",
-   "Falsch: Rückkopplungen widersprechen der Idee unabhängiger, in eine Richtung verketteter Filter und machen Fehlerbehandlung und Nebenläufigkeit komplizierter.",
-   "Richtig: Datenstrom, unabhängige Transformationsstufen und ein einheitliches Pipe-Format passen genau auf das Muster."
+   "Falsch: Das ist das Blackboard-Muster. Bild: Mehrere Experten stehen an einer Tafel und ergänzen abwechselnd, was sie wissen. Bei Pipes and Filters gibt es keine gemeinsame Tafel, die Daten fließen wie auf einem Fließband nur von einer Station zur nächsten.",
+   "Richtig: Das ist der Lehrbuchfall: Der Lexer zerlegt den Text in Wörter, der Parser baut daraus einen Syntaxbaum, der Optimierer verbessert ihn, der Codegenerator erzeugt Maschinencode. Jede Stufe verarbeitet nur die Ausgabe der vorherigen, wie Stationen an einem Fließband.",
+   "Falsch: Das ist eine Vermittler- oder Broker-Struktur, wie eine Telefonzentrale, die Anrufe weiterverbindet. Bei Pipes and Filters gibt es keine Zentrale: Jede Station gibt ihr Ergebnis einfach an die nächste weiter.",
+   "Falsch: Ein Fließband läuft in eine Richtung. Muss eine späte Station frühere Stationen neu anstoßen, passt das nicht zur Idee unabhängiger, hintereinandergeschalteter Filter und macht Fehlerbehandlung und Nebenläufigkeit kompliziert.",
+   "Richtig: Die Messwerte fließen als Datenstrom durch unabhängige Stationen: normalisieren, prüfen, anreichern. Jede Station erledigt eine Aufgabe und gibt das Ergebnis im gleichen Format weiter. Genau dafür ist das Muster gemacht."
   ],
   "explanation": "Pipes and Filters passt, wenn ein Datenstrom in unabhängigen, linear verketteten Transformationsschritten verarbeitet wird. Abgrenzung: Blackboard (gemeinsamer Datenbestand), Broker/Mediator (zentrale Verteilung), Rückkopplung (kein reiner Fluss)."
  },
@@ -1895,12 +1895,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Der nutzende Baustein definiert die Schnittstelle nach eigenem Bedarf; der Adapter implementiert sie. Erst dadurch zeigt die Abhängigkeit von der Technik zur Fachlogik.",
-   "Falsch: Das beschreibt Dependency Injection, eine Technik. Auch injizierte konkrete Klassen lassen die Fachlogik direkt von der Technik abhängen; das DIP betrifft die Richtung der Abhängigkeit zu Abstraktionen.",
-   "Richtig: Jede Abstraktion kostet Aufwand und Verständlichkeit. Sie lohnt sich dort, wo die Abhängigkeit voraussichtlich wechselt oder isoliert werden soll.",
-   "Falsch: Zur Laufzeit ruft die Fachlogik weiterhin den Adapter auf. Invertiert wird die Richtung der Quelltext-Abhängigkeit, nicht der Aufrufweg.",
-   "Falsch: Dann bliebe die Fachlogik vom Technikmodul abhängig, die Richtung wäre nicht umgekehrt. Die Abstraktion liegt auf der Seite des Nutzers.",
-   "Richtig: DI stellt Instanzen von außen bereit. Ob die Fachlogik dabei von einer Abstraktion oder einer konkreten Klasse abhängt, entscheidet erst der Entwurf."
+   "Richtig: Beispiel: Der Bestellservice (Fachlogik) definiert selbst die Schnittstelle BestellRepository mit genau den Operationen, die er braucht. Die Datenbankklasse (Technik) implementiert sie. Dadurch zeigt die Abhängigkeit im Code von der Technik zur Fachlogik und nicht mehr umgekehrt. Das ist die „Umkehrung“.",
+   "Falsch: Hier werden zwei Begriffe verwechselt. Dependency Injection heißt nur: Man bekommt sein Objekt von außen, z. B. über den Konstruktor. Übergibt man dort aber die konkrete Klasse MySqlBestellDb, hängt die Fachlogik weiterhin direkt an der Technik. Beim DIP geht es um die Richtung der Abhängigkeit, nicht darum, wie das Objekt hereinkommt.",
+   "Richtig: Jede zusätzliche Schnittstelle ist ein Typ mehr und ein Sprung mehr beim Lesen. Das lohnt sich, wo die Technik wirklich wechseln kann oder man sie im Test ersetzen will, z. B. die Datenbank. Für eine Hilfsfunktion, die sich nie ändert, ist es nur Aufwand.",
+   "Falsch: Zur Laufzeit ruft der Bestellservice weiterhin die Datenbankklasse auf, nur eben über die Schnittstelle. Umgekehrt wird die Abhängigkeit im Quelltext (wer importiert wen?), nicht der Aufrufweg.",
+   "Falsch: Liegt die Schnittstelle im Datenbankmodul, muss die Fachlogik dieses Modul importieren und hängt weiter von der Technik ab. Dann ist nichts umgekehrt. Merke: Beim DIP gehört die Schnittstelle dem Nutzer, der sie braucht.",
+   "Richtig: DI ist nur der Mechanismus, mit dem ein Objekt von außen hereinkommt. Ob das eine Schnittstelle ist (DIP erfüllt) oder eine konkrete Klasse (DIP nicht erfüllt), entscheidet der Entwurf. DI hilft also beim DIP, garantiert es aber nicht."
   ],
   "explanation": "Beim DIP hängen Fachlogik und Technik von einer Abstraktion ab, die dem Nutzer gehört. Fallen: DIP mit Dependency Injection gleichsetzen, Inversion auf die Laufzeit beziehen und Abstraktionen ohne Bedarf einziehen."
  },
@@ -1943,12 +1943,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Leitlinie zur Richtung von Abhängigkeiten (Abstraktionen statt Details); Muster wie Ports and Adapters wenden sie an.",
-   "Allgemeine Leitlinie zur Trennung von Belangen, ohne vorgegebene Bausteinarten.",
-   "Konkrete Struktur aus Ebenen mit gerichteten Abhängigkeiten.",
-   "Prinzip, interne Entscheidungen hinter einer Schnittstelle zu verbergen; unabhängig von einer konkreten Struktur.",
-   "Muster mit Verarbeitungsschritten, die über Datenströme verbunden sind.",
-   "Architekturstil mit unabhängig deploybaren, fachlich geschnittenen Services."
+   "Entwurfsprinzip: Es sagt nur, in welche Richtung Abhängigkeiten zeigen sollen (zu Abstraktionen), aber nicht, welche Bausteine es gibt. Faustregel: Ein Muster gibt eine Struktur vor, ein Prinzip ist eine Leitlinie. Muster wie Ports and Adapters wenden das DIP an.",
+   "Entwurfsprinzip: „Trenne die Belange“ ist eine Leitlinie und sagt nicht, welche Bausteine entstehen. Schichten, Komponenten oder Pipes and Filters sind mögliche Strukturen, die es umsetzen.",
+   "Architekturmuster: Es gibt eine konkrete Struktur vor: Ebenen übereinander, Abhängigkeiten nur nach unten. Das ist ein Bauplan, keine bloße Leitlinie.",
+   "Entwurfsprinzip: „Verbirg Entscheidungen, die sich ändern können, hinter einer Schnittstelle“ ist eine Leitlinie. Welche Struktur das System dafür hat, legt es nicht fest.",
+   "Architekturmuster: Es gibt eine konkrete Struktur vor: Verarbeitungsstationen (Filter), die über Datenkanäle (Pipes) hintereinandergeschaltet sind, wie ein Fließband.",
+   "Architekturmuster (genauer: Architekturstil): Es gibt eine konkrete Struktur vor: unabhängig deploybare Services, die nach Fachlichkeit geschnitten sind und über Schnittstellen kommunizieren."
   ],
   "explanation": "Muster geben eine konkrete Struktur mit Bausteinarten und Beziehungen vor; Prinzipien sind Leitlinien, die in vielen Strukturen angewandt werden können. Ein Prinzip kann ein Muster begründen (z. B. Separation of Concerns die Schichtung), ist aber selbst keine Struktur."
  },
@@ -2000,10 +2000,10 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: DRY bezieht sich auf Wissen und Entscheidungen, egal wo sie festgehalten sind. Auch doppelte Konfigurationswerte oder Dokumentation können auseinanderlaufen.",
-   "Falsch: Gemeinsame Logik erzeugt eine Abhängigkeit aller Nutzer auf den gemeinsamen Baustein. DRY tauscht verteilte Kopien gegen explizite Kopplung, kann sie also erhöhen.",
-   "Richtig: Entscheidend ist, ob dieselbe Entscheidung mehrfach festgehalten wird. Ähnlicher Code mit unterschiedlichem fachlichen Hintergrund verletzt DRY nicht.",
-   "Falsch: Wer Code ohne gemeinsame fachliche Bedeutung zusammenführt, koppelt unabhängige Änderungsgründe. Das ist ein Missverständnis von DRY."
+   "Falsch: DRY meint jedes Wissen, egal wo es steht. Beispiel: Die Server-Adresse steht in drei Konfigurationsdateien. Ändert man sie nur in zweien, läuft das System auseinander. Das ist genauso eine DRY-Verletzung wie kopierter Code.",
+   "Falsch: Vorher hatte jeder Baustein seine eigene Kopie und war unabhängig von den anderen. Nachher hängen alle am gemeinsamen Baustein: Ändert man ihn, betrifft es alle. DRY tauscht versteckte Kopien gegen sichtbare Kopplung, die Kopplung kann also sogar steigen.",
+   "Richtig: Entscheidend ist, ob dieselbe Entscheidung an mehreren Stellen steht. Beispiel: Mehrwertsteuer und Mitarbeiterrabatt betragen zufällig beide 19 %, der Code sieht gleich aus. Fachlich sind es aber zwei verschiedene Regeln, die sich unabhängig ändern. Das ist keine Duplikation.",
+   "Falsch: Führt man Mehrwertsteuer und Mitarbeiterrabatt zusammen, nur weil beide 19 % sind, ändert sich bei einer Steuererhöhung der Rabatt ungewollt mit. Man hat zwei unabhängige Änderungsgründe aneinandergekettet. Das ist ein Missverständnis von DRY."
   ],
   "explanation": "DRY meint: Jede Entscheidung hat eine maßgebliche Repräsentation, in Code, Konfiguration und Dokumentation. Fallen: Zusammenführen nach Aussehen statt nach Bedeutung und die Annahme, Zusammenführen senke die Kopplung."
  },
@@ -2025,10 +2025,10 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Das OCP stützt Erweiterungspunkte eher, als dass es ihnen widerspricht. Es sagt aber nichts darüber, ob eine vermutete Erweiterung den Aufwand rechtfertigt.",
-   "Falsch: Information Hiding verbirgt Entscheidungen, deren Änderung wahrscheinlich ist. Es begründet kein Bauen auf Vorrat, argumentiert aber auch nicht gegen spekulative Erweiterungspunkte.",
-   "Falsch: Sie verlangt, Gleichartiges gleichartig zu lösen. Ob Funktionalität nötig ist, beantwortet sie nicht.",
-   "Richtig: You Ain't Gonna Need It: Funktionalität, die nicht gebraucht wird, erhöht Komplexität und Wartungsaufwand, ohne Nutzen zu stiften. Vermutete Anforderungen rechtfertigen keine Vorleistung."
+   "Falsch: Das OCP sagt: Erweitern ohne Ändern ermöglichen. Es spricht also eher für Erweiterungspunkte als dagegen. Ob sich ein Erweiterungspunkt für eine nur vermutete Anforderung lohnt, beantwortet es nicht.",
+   "Falsch: Information Hiding verbirgt Entscheidungen, die sich wahrscheinlich ändern. Es sagt nichts darüber, ob man Funktionen für vermutete Anforderungen bauen soll, weder dafür noch dagegen.",
+   "Falsch: Konzeptionelle Integrität fordert, dass Gleiches gleich gelöst wird. Ob etwas überhaupt gebraucht wird, ist nicht ihre Frage.",
+   "Richtig: YAGNI = You Ain't Gonna Need It, also „Du wirst es nicht brauchen“. Genau das passt hier: Erweiterungspunkte für nur vermutete Anforderungen kosten Zeit, machen den Code komplizierter und werden oft nie genutzt. Gebaut wird erst, wenn die Anforderung wirklich da ist."
   ],
   "explanation": "YAGNI richtet sich gegen Funktionalität und Flexibilität auf Vorrat. Falle: OCP und Information Hiding klingen nach Erweiterbarkeit, rechtfertigen aber keine spekulativen Erweiterungspunkte."
  },
@@ -2053,12 +2053,12 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Richtig: Muster sind Kompromisse: Schichten verbessern Änderbarkeit auf Kosten der Laufzeit, Pipes and Filters Austauschbarkeit auf Kosten der Fehlerbehandlung.",
+   "Richtig: Muster sind Kompromisse. Beispiele: Schichten verbessern die Änderbarkeit, kosten aber Laufzeit durch das Durchreichen. Pipes and Filters machen Stufen austauschbar, erschweren aber die Fehlerbehandlung.",
    "Richtig: Ein System kombiniert Muster, etwa Schichten im Innern und Publish/Subscribe zwischen Teilsystemen. Entscheidend ist, dass sie sich nicht widersprechen.",
-   "Falsch: Ein Muster ist eine abstrakte Lösungsschablone, keine Implementierung. Sie muss je Kontext ausgeprägt werden.",
+   "Falsch: Ein Muster ist eine Lösungsidee, kein fertiger Code. Bild: eine Zubereitungsart wie „Schmoren“, nicht ein fertiges Gericht. Wie man es konkret umsetzt, hängt vom jeweiligen System ab.",
    "Richtig: Die Unterscheidung nach Wirkungsbereich ist üblich: Architekturmuster strukturieren das System, Entwurfsmuster wirken innerhalb von Bausteinen.",
-   "Falsch: Muster werden regelmäßig angepasst (z. B. offene statt strikter Schichten). Entscheidend ist, dass die Grundidee und ihre Konsequenzen erhalten bleiben.",
-   "Falsch: Ein Muster erhöht die Wahrscheinlichkeit, Qualitäten zu erreichen, garantiert sie aber nicht; Kontext und Umsetzung entscheiden."
+   "Falsch: Muster werden fast immer angepasst, z. B. offene statt strikter Schichten. Es bleibt dasselbe Muster, solange die Grundidee und ihre Folgen erhalten bleiben.",
+   "Falsch: Ein Muster macht es wahrscheinlicher, ein Qualitätsziel zu erreichen, garantiert es aber nicht. Schichten helfen der Änderbarkeit z. B. nur, wenn man ihre Regeln auch einhält. Signalwort: „garantiert“."
   ],
   "explanation": "Muster sind Lösungsschablonen mit Vor- und Nachteilen, kombinierbar und anpassbar, aber keine Garantie und keine fertige Implementierung. Falle: Beschreibung der Struktur ist nicht gleichbedeutend mit Qualitätsnachweis."
  },
@@ -2081,11 +2081,11 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Vertauscht: Der Controller nimmt Eingaben entgegen und steuert Model und View; die View stellt dar.",
-   "Falsch: MVC trennt Aufgaben der Interaktion (Daten, Darstellung, Steuerung), nicht technische Schichten; View und Controller sind zudem eng verbunden.",
-   "Falsch: Das Model enthält Daten und Fachlogik; der Controller vermittelt zwischen Eingabe, Model und View.",
-   "Richtig: Das Model ist unabhängig von der Darstellung, dadurch lassen sich mehrere Views auf dasselbe Model setzen, ohne es zu ändern.",
-   "Falsch: MVC strukturiert die Verantwortlichkeiten der Interaktion. Wo die Teile laufen (Client, Server), ist unabhängig davon."
+   "Falsch: Vertauscht. Bild Videospiel: Der Controller ist das Gamepad, er nimmt die Eingaben entgegen und steuert Model und View. Die View ist der Bildschirm, sie stellt nur dar.",
+   "Falsch: MVC teilt die Aufgaben einer Benutzerinteraktion auf (Daten, Darstellung, Steuerung), nicht technische Schichten wie Präsentation, Logik und Datenbank. Außerdem arbeiten View und Controller eng zusammen und stehen nicht übereinander.",
+   "Falsch: Im Model stecken Daten und Fachlogik, im Videospiel z. B. Spielstand und Spielregeln. Der Controller vermittelt nur zwischen Eingabe, Model und View.",
+   "Richtig: Der Spielstand (Model) weiß nicht, ob er auf dem Bildschirm, einer Minikarte oder in einer Bestenliste angezeigt wird. Die Views holen sich die Daten und stellen sie dar. Deshalb kann man mehrere Views auf dasselbe Model setzen, ohne das Model zu ändern.",
+   "Falsch: MVC verteilt Verantwortlichkeiten (wer stellt dar, wer steuert, wer hält die Daten), nicht Rechner. Ob die Teile im Browser oder auf dem Server laufen, ist eine eigene Entscheidung."
   ],
   "explanation": "MVC trennt Model (Daten und Fachlogik), View (Darstellung) und Controller (Steuerung der Interaktion). Das Model kennt die View nicht. Fallen: Verwechslung mit Schichten, Vertauschen der Rollen von View und Controller."
  },
@@ -2110,12 +2110,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Zum Testen von A braucht man B und umgekehrt. Änderungen breiten sich in beide Richtungen aus, und eine Wiederverwendung eines einzelnen Bausteins zieht den anderen mit.",
-   "Falsch: Die Schichtenregel betrifft Abhängigkeiten zwischen Schichten. Innerhalb einer Schicht bleiben Bausteine im Zyklus voneinander abhängig und nur gemeinsam änderbar.",
-   "Richtig: Definiert A eine Schnittstelle, die B implementiert, hängt B von A ab statt umgekehrt, und beide Abhängigkeiten zeigen in dieselbe Richtung (Dependency Inversion).",
-   "Falsch: Events entfernen nur die direkte, statische Referenz. Fachlich bleiben A und B über Bedeutung und Struktur der Nachrichten voneinander abhängig, nur weniger sichtbar.",
-   "Falsch: Auch Abhängigkeiten zwischen Datentypen oder Modulen zur Entwicklungszeit bilden Zyklen und erschweren Verständnis, Änderung und Test. Entscheidend ist die Abhängigkeitsstruktur.",
-   "Richtig: Gehören A und B fachlich eng zusammen, spricht der Zyklus für einen falschen Schnitt. Zusammenlegen erhöht dann die Kohäsion, statt künstlich über Abstraktionen zu entkoppeln."
+   "Richtig: A braucht B, und B braucht A. Will man A testen, braucht man B, und dafür wieder A. Will man A in einem anderen Projekt nutzen, muss B mit. Bild: zwei verhakte Puzzleteile, die man nur zusammen herausnehmen kann.",
+   "Falsch: Die Schichtenregel sagt nur etwas über Abhängigkeiten zwischen Schichten. Hängen zwei Bausteine innerhalb einer Schicht gegenseitig voneinander ab, haben sie trotzdem alle Probleme eines Zyklus: nur gemeinsam änderbar, testbar und verständlich.",
+   "Richtig: Beispiel: A ruft B auf, und B ruft A zurück. Man lässt B eine eigene Schnittstelle definieren (z. B. „Rückmeldung“), die A implementiert. Jetzt kennt B nur noch seine eigene Schnittstelle, nicht mehr A. Beide Abhängigkeiten zeigen nun von A zu B, der Kreis ist aufgebrochen (Dependency Inversion).",
+   "Falsch: Mit Events verschwindet nur die sichtbare Referenz im Code. A reagiert aber weiterhin auf Ereignisse von B und umgekehrt, und beide müssen das Nachrichtenformat kennen. Der Zyklus besteht fachlich weiter, man sieht ihn nur schlechter.",
+   "Falsch: Auch wenn sich zwei Datentypen gegenseitig verwenden (z. B. Kunde kennt Bestellung, Bestellung kennt Kunde), hängen die Module zur Entwicklungszeit im Kreis aneinander. Man kann sie nur gemeinsam übersetzen, ändern und testen. Signalwort: „nur“.",
+   "Richtig: Ein Zyklus ist oft ein Hinweis: Vielleicht gehören A und B eigentlich zusammen. Dann ist Zusammenlegen ehrlicher als eine künstliche Schnittstelle dazwischen. Der neue Baustein hat eine höhere Kohäsion, und der Zyklus ist weg."
   ],
   "explanation": "Zyklen erschweren isoliertes Testen, Ändern und Wiederverwenden, unabhängig von Schicht oder Art der Abhängigkeit. Lösungen: Abhängigkeit über eine Abstraktion umkehren oder Bausteine zusammenlegen. Fallen: Events beseitigen die fachliche Abhängigkeit nicht, Schichtenzugehörigkeit relativiert den Zyklus nicht."
  },
@@ -2142,13 +2142,13 @@ const QUESTIONS = [
    6
   ],
   "optExpl": [
-   "Falsch: Die Semantik (Wirkung, Vor- und Nachbedingungen, Fehlerverhalten) gehört zum Vertrag. Der Aufrufer muss sie weiterhin kennen und ist davon abhängig.",
-   "Richtig: Der Aufrufer hängt nur vom Vertrag ab, nicht von Datenstrukturen oder Hilfsklassen der Implementierung. Ändert sich der Vertrag selbst, müssen Aufrufer angepasst werden.",
-   "Falsch: Kompatible Signaturen genügen nicht. Eine Implementierung muss auch die vereinbarte Semantik einhalten, sonst ist sie trotz passender Typen nicht substituierbar (Liskov).",
-   "Richtig: Hinter der Schnittstelle kann im Test ein Mock oder Stub stehen. Das ermöglicht isolierte Tests ohne echte Datenbank oder externe Dienste.",
-   "Richtig: Wer den Vertrag erfüllt, kann ergänzt werden, ohne dass Aufrufer sich ändern. Das entspricht dem Open/Closed-Principle.",
-   "Falsch: Die Abhängigkeit zur Schnittstelle selbst besteht weiterhin schon zur Entwicklungszeit, nur die Zuordnung zur konkreten Implementierung erfolgt später.",
-   "Richtig: Schnittstellen sind nicht kostenlos: Mehr Typen, mehr Indirektion und erschwerte Nachvollziehbarkeit. Ohne tatsächlichen Variationsbedarf ist das Aufwand ohne Nutzen."
+   "Falsch: Eine Schnittstelle verbirgt, wie etwas gemacht wird, aber nicht, was passiert. Beispiel: Bei speichere(kunde) muss der Aufrufer weiterhin wissen, ob danach eine ID vergeben ist und welcher Fehler kommt, wenn der Kunde schon existiert. Diese Bedeutung ist Teil des Vertrags. Signalwort: „beseitigt“.",
+   "Richtig: Der Aufrufer weiß nicht, ob dahinter eine Datenbank, eine Datei oder ein Webservice steckt (Implementierungsdetails). Er verlässt sich aber auf das, was die Schnittstelle verspricht (Vertrag). Ändert sich dieses Versprechen, muss auch er sich ändern.",
+   "Falsch: Passende Signaturen heißen nur, dass der Compiler zufrieden ist. Beispiel: Zwei Implementierungen von sortiere(liste), eine sortiert aufsteigend, die andere absteigend. Gleiche Signatur, aber nicht austauschbar. Austauschbar ist nur, wer auch das versprochene Verhalten einhält (Liskov).",
+   "Richtig: Steckt die Datenbank hinter einer Schnittstelle, kann man im Test eine Attrappe einsetzen, die z. B. einfach eine feste Liste zurückgibt (Mock oder Stub). So testet man die Logik ohne echte Datenbank und ohne echten externen Dienst.",
+   "Richtig: Beispiel: Zur Schnittstelle „Zahlung“ kommt eine neue Implementierung „Kreditkarte“ hinzu. Die Aufrufer bleiben unverändert, solange sich die neue Klasse an den Vertrag hält. Das entspricht dem Open/Closed-Prinzip.",
+   "Falsch: Welche Implementierung dahintersteckt, wird erst zur Laufzeit entschieden. Die Schnittstelle selbst muss der Aufrufer aber schon beim Programmieren kennen und importieren. Diese Abhängigkeit zur Entwicklungszeit bleibt. Signalwort: „keine“.",
+   "Richtig: Schnittstellen sind nicht gratis: ein Typ mehr, ein Sprung mehr beim Lesen. Gibt es immer nur eine Implementierung und kommt nie eine zweite, bezahlt man diese Kosten ohne Nutzen."
   ],
   "explanation": "Gegen Schnittstellen zu programmieren entkoppelt von Implementierungsdetails, ermöglicht Austausch, Erweiterung und Testdoubles, hat aber Kosten (Indirektion, mehr Typen). Fallen: Die Abhängigkeit zur Schnittstelle bleibt statisch bestehen, und Signaturkompatibilität reicht ohne passende Semantik nicht für einen Austausch."
  },
@@ -2187,11 +2187,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Der Baustein nutzt andere, die Abhängigkeiten gehen von ihm aus: efferent (exit). Afferent wäre es, wenn andere Bausteine ihn nutzen würden.",
-   "Viele Bausteine hängen vom betrachteten Baustein ab, die Abhängigkeiten kommen bei ihm an: afferent (arrival). Efferent wäre die umgekehrte Richtung, also was der Baustein selbst nutzt.",
-   "Der Testaufwand entsteht, weil der Baustein viele andere benötigt – das sind ausgehende, efferente Abhängigkeiten. Viele afferente Abhängigkeiten erschweren dagegen die Änderung, nicht den isolierten Test.",
-   "Die Anpassungen entstehen bei den Nutzern des Bausteins; es sind also eingehende, afferente Abhängigkeiten. Viele afferente Abhängigkeiten machen Änderungen riskant.",
-   "Wer vom Baustein abhängt, ist von seinem Ausfall betroffen. Das sind eingehende, afferente Abhängigkeiten; Fehler im Baustein breiten sich entgegen der Abhängigkeitsrichtung aus."
+   "Der Baustein benutzt Lager, Versand und Rechnungswesen, die Abhängigkeiten gehen also von ihm aus. Eselsbrücke: Efferent = Exit (ausgehend), Afferent = Ankommend. Hier also efferent.",
+   "Zwölf andere Bausteine nutzen diesen Baustein, die Abhängigkeiten kommen also bei ihm an: Afferent = Ankommend. Efferent wäre, was der Baustein selbst nutzt.",
+   "Frag dich: Wer braucht wen? Der Baustein braucht seine Nachbarn, um zu funktionieren, deshalb muss man sie im Test bereitstellen. Das sind ausgehende, also efferente Abhängigkeiten. Viele afferente Abhängigkeiten würden dagegen das Ändern erschweren, nicht das isolierte Testen.",
+   "Die Anpassungen fallen bei den Nutzern des Bausteins an, also bei denen, die von ihm abhängen. Das sind ankommende, afferente Abhängigkeiten. Merke: Viele afferente Abhängigkeiten machen Änderungen teuer.",
+   "Ein Fehler trifft alle, die den Baustein nutzen, also alle, die von ihm abhängen: afferent. Fehler wandern entgegen der Abhängigkeitsrichtung, vom genutzten Baustein zu seinen Nutzern."
   ],
   "explanation": "Efferent = ausgehend (der Baustein nutzt andere), afferent = eingehend (andere nutzen den Baustein). Viele efferente Abhängigkeiten erschweren Verständnis, Wiederverwendung und isolierten Test; viele afferente machen Änderungen riskant. Falle: Die Begriffe werden gern vertauscht – die Richtung gilt immer aus Sicht des betrachteten Bausteins."
  },
@@ -2235,7 +2235,7 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Das Open/Closed-Principle ist das „O“ in SOLID: Bausteine sollen für Erweiterungen offen, für Änderungen geschlossen sein. Es gehört dazu.",
+   "Das Open/Closed-Principle ist das „O“ in SOLID: Bausteine sollen für Erweiterungen offen, für Änderungen geschlossen sein. Merkhilfe für alle fünf: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.",
    "Information Hiding ist ein allgemeines Entwurfsprinzip (Parnas) und verwandt mit Kapselung, aber keiner der fünf Buchstaben von SOLID.",
    "Separation of Concerns ähnelt dem Single Responsibility Principle, ist aber ein eigenständiges, übergeordnetes Prinzip und nicht Teil von SOLID.",
    "Das Liskov Substitution Principle ist das „L“ in SOLID: Subtypen müssen sich überall dort verwenden lassen, wo der Basistyp erwartet wird.",
@@ -2263,11 +2263,11 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Richtig: Der nutzende Baustein bleibt unverändert, neue Varianten ergänzen nur. Strategy ist ein typisches Muster dafür.",
-   "Falsch: Das Prinzip bezieht sich auf Erweiterungen, nicht auf ein Änderungsverbot. Fehler und neue Anforderungen außerhalb der vorgesehenen Variabilität erfordern weiterhin Änderungen.",
-   "Falsch: Auch Komposition mit Delegation an austauschbare Implementierungen erfüllt das OCP, oft sogar flexibler als Vererbung.",
-   "Richtig: Es gibt keine vollständige Geschlossenheit. Die Abstraktion muss die erwartete Änderungsrichtung treffen; eine Abstraktion für nie eintretende Erweiterungen ist Aufwand ohne Nutzen.",
-   "Falsch: Das LSP betrifft die Verhaltenskonformität von Subtypen. Es unterstützt das OCP, ist aber ein eigenständiges Prinzip und nicht dessen Ursprung."
+   "Richtig: Beispiel: Ein Bestellservice berechnet Versandkosten über eine Schnittstelle „Versandart“. Kommt „Expressversand“ hinzu, schreibt man eine neue Klasse, die die Schnittstelle implementiert. Der Bestellservice bleibt unverändert: offen für Erweiterung, geschlossen für Änderung. Das ist das Strategy-Muster.",
+   "Falsch: Das OCP ist kein Änderungsverbot. Fehler müssen weiterhin behoben werden, und Anforderungen, die nicht zur vorgesehenen Erweiterung passen, erfordern Änderungen. Es geht darum, vorhersehbare Varianten ohne Änderung ergänzen zu können.",
+   "Falsch: Im Beispiel hält der Bestellservice einfach ein Objekt der Schnittstelle „Versandart“ und gibt die Berechnung daran weiter (Komposition). Vererbung braucht es dafür nicht, Komposition ist oft sogar flexibler. Signalwort: „nur“.",
+   "Richtig: Man kann nicht gegen alles geschlossen sein. Die Schnittstelle „Versandart“ macht neue Versandarten leicht. Soll eine Sendung aber plötzlich auf mehrere Pakete aufgeteilt werden, muss man den Bestellservice doch ändern. Die Abstraktion hilft nur in der Richtung, die man vorhergesehen hat.",
+   "Falsch: Das LSP verlangt, dass sich Subtypen so verhalten wie versprochen. Das hilft dem OCP, denn neue Varianten müssen sich korrekt einfügen. Es ist aber ein eigenes Prinzip und nicht der Ursprung des OCP."
   ],
   "explanation": "OCP: Erweiterung durch Hinzufügen statt Ändern, bezogen auf erwartete Änderungsachsen. Fallen: OCP als Änderungsverbot, an Vererbung binden, mit LSP vermischen und Abstraktionen ohne Änderungsbedarf bauen."
  },
@@ -2290,11 +2290,11 @@ const QUESTIONS = [
    1
   ],
   "optExpl": [
-   "Falsch: Das ISP argumentiert von den Clients her. Ein Schnitt nach Implementierungssicht kann Clients weiter mit Operationen belasten, die sie nicht brauchen.",
-   "Richtig: Schmale, rollenspezifische Schnittstellen verhindern, dass Änderungen an ungenutzten Operationen Clients betreffen. Eine Klasse kann mehrere davon implementieren.",
-   "Falsch: Das wäre eine übertriebene Auslegung. Ziel sind rollenspezifische Gruppen zusammengehöriger Operationen, nicht Ein-Operation-Schnittstellen.",
-   "Falsch: Das ist das Dependency-Inversion-Prinzip. Das ISP regelt, wie groß und wie zugeschnitten die Abstraktion ist.",
-   "Falsch: Es führt typischerweise zu mehr und schmaleren Schnittstellen. Die Zahl der Schnittstellen steigt, die Abhängigkeit der einzelnen Clients sinkt."
+   "Falsch: Das ISP denkt vom Nutzer (Client) her: Was braucht er? Schneidet man die Schnittstelle danach, was die implementierende Klasse alles kann, sehen Clients weiterhin Operationen, die sie nie brauchen.",
+   "Richtig: Beispiel: Ein Multifunktionsgerät kann drucken, scannen und faxen. Statt einer großen Schnittstelle gibt es „Drucker“, „Scanner“ und „Fax“. Ein Client, der nur druckt, kennt nur „Drucker“ und ist von Änderungen am Faxen nicht betroffen. Das Gerät implementiert trotzdem alle drei.",
+   "Falsch: Das wäre übertrieben. Im Drucker-Beispiel gehören „drucken“ und „Druckstatus abfragen“ zusammen in die Rolle „Drucker“. Ziel sind Gruppen zusammengehöriger Operationen pro Rolle, nicht eine Schnittstelle pro Methode. Signalwort: „Jede“.",
+   "Falsch: Das beschreibt das Dependency-Inversion-Prinzip. Das ISP fragt etwas anderes: Wie groß und wie zugeschnitten soll die Abstraktion sein? Eselsbrücke: DIP sagt „Hänge von Abstraktionen ab“, ISP ergänzt „und halte sie schmal“.",
+   "Falsch: Es ist umgekehrt. Aus der großen Schnittstelle „Multifunktionsgerät“ werden drei kleine. Es gibt also mehr und schmalere Schnittstellen, und jeder Client hängt von weniger ab."
   ],
   "explanation": "ISP: Clients hängen nur von dem ab, was sie nutzen; Schnittstellen sind rollenspezifisch geschnitten. Fallen: Schnitt nach Implementierungssicht, Verwechslung mit DIP und Übertreibung bis zur Ein-Operation-Schnittstelle."
  },
@@ -2317,11 +2317,11 @@ const QUESTIONS = [
    1
   ],
   "optExpl": [
-   "Falsch: Nachbedingungen dürfen nur verschärft werden. Schwächt der Subtyp sie ab, kann ein Aufrufer sich nicht mehr auf die Zusagen des Basistyps verlassen.",
-   "Richtig: Ein Subtyp darf mehr akzeptieren und mehr zusichern als der Basistyp. Dann bleibt jeder Aufrufer, der den Basistyp erwartet, korrekt bedient.",
-   "Falsch: Compiler prüfen Signaturen, nicht Verhalten. Ein Subtyp kann typkorrekt sein und dennoch das erwartete Verhalten brechen.",
-   "Falsch: Jede Subtyp-Beziehung ist betroffen, auch Schnittstellenimplementierungen. Ein Aufrufer darf sich auf den Vertrag der Schnittstelle verlassen.",
-   "Falsch: Überschreiben ist erlaubt, solange das vertraglich zugesicherte Verhalten erhalten bleibt. Das LSP fordert Verhaltenskonformität, nicht Unveränderlichkeit."
+   "Falsch: Beispiel: Der Basistyp verspricht „liefert immer einen Preis ≥ 0“ (Nachbedingung). Liefert ein Subtyp plötzlich auch negative Preise, rechnet ein Aufrufer, der sich auf das Versprechen verlässt, falsch. Ein Subtyp darf nicht weniger versprechen. Nachbedingungen dürfen nur strenger werden.",
+   "Richtig: Merksatz: Ein Subtyp darf mehr annehmen und mehr versprechen, aber nie weniger. Beispiel: Der Basistyp akzeptiert Pakete bis 30 kg und verspricht einen Preis ≥ 0. Ein Subtyp, der bis 50 kg akzeptiert (Vorbedingung abgeschwächt) und immer einen Preis > 0 liefert (Nachbedingung verschärft), passt überall, wo der Basistyp erwartet wird.",
+   "Falsch: Der Compiler prüft nur Signaturen, nicht Verhalten. Klassisches Beispiel: Quadrat erbt von Rechteck. Das kompiliert, aber wer setBreite(5) aufruft und erwartet, dass die Höhe gleich bleibt, wird beim Quadrat überrascht.",
+   "Falsch: Das LSP gilt für jede Subtyp-Beziehung. Wer eine Schnittstelle implementiert, muss sich genauso an ihren Vertrag halten wie eine Unterklasse an den der Oberklasse.",
+   "Falsch: Überschreiben ist erlaubt. Ein Subtyp darf eine Methode anders umsetzen, z. B. schneller oder mit einem anderen Algorithmus, solange das Versprochene gilt. Gefordert ist, dass das Verhalten den Vertrag einhält, nicht dass der Code gleich bleibt."
   ],
   "explanation": "LSP: Ein Subtyp muss verhaltenskonform an die Stelle des Basistyps treten können; Vorbedingungen nicht verschärfen, Nachbedingungen nicht abschwächen. Fallen: Richtung vertauschen, Typkorrektheit mit Verhaltenskonformität gleichsetzen und das Prinzip auf Klassenvererbung beschränken."
  },
@@ -2343,10 +2343,10 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Das beschreibt eine Queue mit konkurrierenden Empfängern (Punkt-zu-Punkt). Bei Publish/Subscribe erhalten alle interessierten Subscriber das Ereignis.",
-   "Falsch: Die fachliche Abhängigkeit bleibt: Beide müssen sich über Ereignistypen, Format und Bedeutung einig sein. Nur die direkte Kenntnis entfällt.",
-   "Richtig: Der Publisher veröffentlicht, ohne Empfänger zu adressieren; Kopplung besteht über das Ereignis als Vertrag.",
-   "Falsch: Das wäre synchrone Kommunikation. Publish/Subscribe ist typischerweise asynchron, der Publisher setzt nach dem Veröffentlichen fort."
+   "Falsch: Das ist eine Queue mit konkurrierenden Empfängern, wie ein Ticketschalter mit Wartenummern: Jede Nummer wird von genau einem Schalter bedient. Publish/Subscribe ist wie ein Radiosender: Alle, die eingeschaltet haben, hören dieselbe Sendung.",
+   "Falsch: Der Radiosender kennt seine Hörer nicht, aber beide müssen dieselbe Frequenz und Sprache nutzen. Genauso müssen sich Publisher und Subscriber über Ereignistyp, Format und Bedeutung einig sein. Signalwort: „keine“.",
+   "Richtig: Der Publisher sendet wie ein Radiosender, ohne zu wissen, wer zuhört. Was beide verbindet, ist das Ereignis selbst, also sein Typ und sein Format. Das ist ihr Vertrag.",
+   "Falsch: Ein Radiosender wartet nicht, bis jeder Hörer „verstanden“ meldet. Publish/Subscribe ist typischerweise asynchron: Der Publisher veröffentlicht und macht sofort weiter. Auf eine Bestätigung zu warten wäre synchrone Kommunikation."
   ],
   "explanation": "Publish/Subscribe entkoppelt Sender und Empfänger bezüglich Kenntnis und Zeit, nicht bezüglich des Ereignisformats. Fallen: Gleichsetzung mit Punkt-zu-Punkt-Queues, völliger Wegfall der Abhängigkeit und synchrone Bestätigung."
  },
@@ -2368,9 +2368,9 @@ const QUESTIONS = [
    1
   ],
   "optExpl": [
-   "Falsch: Rollen beziehen sich auf eine Interaktion. Ein Baustein kann Server für seine Nutzer und zugleich Client eines anderen Dienstes sein, z. B. ein Webdienst mit Datenbank.",
-   "Richtig: Clients rufen Dienste über die Schnittstelle des Servers auf; der Server reagiert und braucht keine Kenntnis seiner Clients.",
-   "Falsch: Client und Server sind logische Rollen; sie können im selben Prozess oder auf demselben Rechner laufen. Verteilung ist eine Option, keine Voraussetzung.",
+   "Falsch: Eine Rolle gilt immer nur für eine bestimmte Interaktion. Bild Restaurant: Der Kellner ist Server für die Gäste und zugleich Client der Küche. Genauso ist ein Webdienst Server für seine Nutzer und Client seiner Datenbank.",
+   "Richtig: Im Restaurant ruft der Gast den Kellner, nicht umgekehrt. Der Server bietet seine Dienste an und wartet auf Anfragen. Er muss nicht im Voraus wissen, welche Clients kommen werden.",
+   "Falsch: Client und Server sind Rollen, keine Rechner. Beide können im selben Prozess oder auf demselben Rechner laufen, z. B. eine Anwendung mit lokaler Datenbank. Verteilung ist eine Option, keine Voraussetzung. Signalwort: „müssen“.",
    "Falsch: Wie die Logik verteilt wird, legt das Muster nicht fest. Auch Clients können Fachlogik enthalten (Rich Client); das ist eine Abwägung."
   ],
   "explanation": "Client-Server beschreibt die Rollen bei einer Interaktion: Clients nutzen Dienste eines Servers über dessen Schnittstelle. Fallen: Rollen als feste Zuordnung oder Verteilung auf Rechner sowie Fachlogik nur auf dem Server."
@@ -2397,12 +2397,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Eine Unterklasse sieht geschützte Details der Oberklasse und kann von ihnen abhängen (Whitebox-Wiederverwendung). Bei Komposition ist nur der Vertrag der Schnittstelle sichtbar.",
-   "Falsch: Komposition verlangt, Aufrufe explizit an die Teile weiterzureichen, während Vererbung Methoden automatisch übernimmt. Mehr Delegationscode ist ein typischer Nachteil.",
-   "Richtig: Die Heuristik ist eine Vorrangregel, kein Verbot. Wo eine echte Subtyp-Beziehung im Sinne des LSP besteht, ist Vererbung eine zulässige Wahl.",
-   "Falsch: Vererbung wird nicht ausgeschlossen, sondern nur nachrangig behandelt. Auch Schnittstellen sind Subtyp-Beziehungen und können mit Komposition kombiniert werden.",
-   "Falsch: Polymorphie entsteht über gemeinsame Schnittstellen. Ein komponiertes Teil kann hinter einer Schnittstelle ausgetauscht werden, auch ohne Vererbungsbeziehung.",
-   "Richtig: Ein referenziertes Teil kann ersetzt werden, etwa per Strategy. Die Oberklasse einer Instanz steht dagegen mit der Klassendefinition fest."
+   "Richtig: Eine Unterklasse sieht auch die geschützten (protected) Teile der Oberklasse und kann davon abhängen. Ändert die Oberklasse ihr Innenleben, kann die Unterklasse brechen. Bei Komposition nutzt man ein Teil nur über seine öffentliche Schnittstelle, wie ein Kunde, der nur den Schalter sieht und nicht das Büro dahinter.",
+   "Falsch: Es ist umgekehrt. Bei Vererbung bekommt die Unterklasse alle Methoden automatisch. Bei Komposition muss man jeden Aufruf selbst an das Teil weiterreichen, z. B. starte() { motor.starte(); }. Mehr Delegationscode ist ein typischer Nachteil von Komposition.",
+   "Richtig: „Komposition vor Vererbung“ heißt „im Zweifel zuerst Komposition“, nicht „nie Vererbung“. Kann sich der Subtyp wirklich überall wie der Basistyp verhalten (LSP), ist Vererbung in Ordnung.",
+   "Falsch: Die Heuristik ist eine Vorrangregel, kein Verbot. Vererbung bleibt erlaubt, sie ist nur nicht die erste Wahl. Auch Schnittstellen sind Subtyp-Beziehungen und lassen sich gut mit Komposition kombinieren. Signalwort: „schließt … aus“.",
+   "Falsch: Polymorphie entsteht über eine gemeinsame Schnittstelle, nicht nur über Vererbung. Beispiel: Ein Auto hält ein Objekt der Schnittstelle „Motor“, dahinter kann ein Benzin- oder ein Elektromotor stecken. Das ist Polymorphie, ohne dass das Auto von irgendetwas erbt.",
+   "Richtig: Im Auto-Beispiel kann man den Motor zur Laufzeit austauschen, z. B. motor = new Elektromotor() (Strategy). Von welcher Oberklasse ein Objekt erbt, steht dagegen fest, sobald die Klasse geschrieben ist."
   ],
   "explanation": "Komposition vor Vererbung heißt: Wiederverwendung bevorzugt über Zusammensetzung, weil sie schwächer koppelt und Laufzeitaustausch erlaubt; Preis ist mehr Delegationscode. Fallen: Vererbung als verboten ansehen und Polymorphie an Vererbung binden."
  },
@@ -2428,12 +2428,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Sticky Sessions binden Zustand an eine Instanz; der Dienst ist dann zustandsbehaftet, mit den bekannten Nachteilen bei Ausfall und Skalierung.",
-   "Richtig: Weil keine Instanz Sitzungswissen hält, kann jede jede Anfrage bearbeiten; Instanzen lassen sich hinzufügen oder ersetzen.",
-   "Richtig: Informationen reisen mit der Anfrage (Token, IDs) oder werden aus externem Speicher geholt; die Instanz muss nichts über frühere Anfragen wissen.",
-   "Falsch: Meist wird der Aufwand pro Anfrage größer, weil Kontext (Token, Parameter) jedes Mal mitgeschickt wird.",
-   "Falsch: Der Dienst kann Daten persistieren (z. B. Datenbank); zustandslos bezieht sich auf Sitzungszustand zwischen Anfragen, nicht auf Speicherung.",
-   "Richtig: Der Zustand wandert in Datenbank, Cache oder Client. Dort muss er verfügbar und skalierbar sein; die Verantwortung wird verlagert, nicht beseitigt."
+   "Falsch: Bild Hotline: Bei Sticky Sessions landet man immer beim selben Mitarbeiter, weil nur der sich an das letzte Gespräch erinnert. Dann steckt der Zustand doch wieder in dieser einen Instanz. Fällt sie aus, ist die Sitzung weg, und die Last lässt sich nicht frei verteilen.",
+   "Richtig: Bild Hotline: Weil man bei jedem Anruf seine Kundennummer nennt, kann jeder Mitarbeiter helfen. Genauso kann bei einem zustandslosen Dienst jede Instanz jede Anfrage bearbeiten. Man kann also einfach Instanzen hinzufügen oder austauschen.",
+   "Richtig: Die Anfrage bringt alles mit, was nötig ist, z. B. ein Token oder eine Kunden-ID, wie die Kundennummer beim Anruf. Fehlende Daten holt sich die Instanz aus einem externen Speicher. An frühere Anfragen muss sie sich nicht erinnern.",
+   "Falsch: Eher das Gegenteil: Weil sich der Dienst nichts merkt, muss jede Anfrage ihren Kontext mitschicken, z. B. Token und Parameter. Die Anfragen werden dadurch eher größer.",
+   "Falsch: „Zustandslos“ betrifft nur den Sitzungszustand zwischen Anfragen. Der Dienst darf sehr wohl Daten dauerhaft in einer Datenbank speichern. Die Hotline hat ja auch eine Kundendatenbank, nur der einzelne Mitarbeiter merkt sich nichts.",
+   "Richtig: Der Zustand verschwindet nicht, er zieht nur um, z. B. in eine Datenbank, einen Cache oder zum Client. Dort muss er verfügbar und schnell genug sein. Fällt die Kundendatenbank der Hotline aus, kann kein Mitarbeiter mehr helfen."
   ],
   "explanation": "Zustandslose Dienste verlagern den Zustand nach außen und erleichtern Lastverteilung und Skalierung; dafür trägt der externe Speicher die Last. Fallen: Sticky Sessions, Gleichsetzung mit fehlender Persistenz und kleinere Nachrichten."
  },
@@ -2456,11 +2456,11 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Das beschreibt Retry. Ein Circuit Breaker unterbricht Aufrufe an einen offensichtlich gestörten Dienst, damit er sich erholen kann und Aufrufer nicht blockiert werden.",
-   "Falsch: Ein Timeout begrenzt nur die Wartezeit. Ob die Operation beim Partner doch ausgeführt wurde, bleibt unbekannt; eine Wiederholung nicht idempotenter Operationen kann sie doppelt auslösen.",
-   "Falsch: Im offenen Zustand werden Aufrufe sofort abgewiesen (Fail Fast). Probeaufrufe erfolgen erst im halboffenen Zustand nach Ablauf einer Wartezeit.",
-   "Richtig: Ungebremste Retries erzeugen zusätzliche Last und können eine Störung verschärfen. Deshalb werden sie mit Obergrenze, Wartezeit (Backoff) und oft einem Circuit Breaker kombiniert.",
-   "Falsch: Retry führt eher zu mehrfacher Ausführung (mindestens einmal). Höchstens einmal würde bedeuten, nach einem Fehler nicht zu wiederholen."
+   "Falsch: Wiederholen ist Retry. Ein Circuit Breaker funktioniert wie eine Sicherung im Sicherungskasten: Gibt es zu viele Fehler, springt er heraus, und weitere Aufrufe werden sofort abgewiesen. So kann sich der gestörte Dienst erholen, und die Aufrufer warten nicht ewig.",
+   "Falsch: Ein Timeout sagt nur „Ich warte nicht länger“. Ob der Partner die Aktion trotzdem ausgeführt hat, weiß man nicht. Beispiel: Eine Überweisung läuft in den Timeout, wurde aber doch gebucht. Ein Retry bucht sie dann ein zweites Mal. Genau das heißt „nicht idempotent“: Doppelt ausführen hat doppelte Wirkung.",
+   "Falsch: Bei der Sicherung gilt: Ist sie offen (herausgesprungen), fließt kein Strom. Genauso weist ein offener Circuit Breaker alle Aufrufe sofort ab (Fail Fast). Erst nach einer Wartezeit geht er in den halboffenen Zustand und lässt einzelne Probeaufrufe durch.",
+   "Richtig: Bild: Ein Laden ist überfüllt, und alle, die nicht hineinkommen, drängeln sofort wieder. Das macht den Andrang nur größer. Deshalb begrenzt man Retries, wartet zwischen den Versuchen immer länger (Backoff) und kombiniert das oft mit einem Circuit Breaker.",
+   "Falsch: Retry führt eher zu „mindestens einmal“: Im Zweifel wird mehrfach gesendet, wie bei der doppelt gebuchten Überweisung. „Höchstens einmal“ würde bedeuten, nach einem Fehler gerade nicht zu wiederholen."
   ],
   "explanation": "Timeout, Retry und Circuit Breaker gehen mit Fehlern entfernter Aufrufe um, haben aber Nebenwirkungen: Retries brauchen Idempotenz und Begrenzung, der Circuit Breaker weist im offenen Zustand ab. Fallen: Retry und Circuit Breaker vertauschen und Timeout mit Idempotenz-Schutz verwechseln."
  },
@@ -2584,11 +2584,11 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Richtig: Klare Modulgrenzen und Schnittstellen im Monolithen sind eine gute Vorbereitung, falls Teile später ausgelagert werden müssen.",
-   "Falsch: Die Komplexität verschiebt sich in Verteilung, Netzwerk, Betrieb und Konsistenz. Die Gesamtkomplexität steigt typischerweise.",
-   "Richtig: Lokal genügt eine ACID-Transaktion; über Services braucht man Muster wie Sagas oder akzeptiert Eventual Consistency, was die Fachlichkeit beeinflusst.",
-   "Falsch: Eine gemeinsame Datenbank koppelt die Services über Daten und verhindert gerade unabhängige Änderungen.",
+   "Falsch: Jeder einzelne Service wird einfacher, aber dazu kommen Netzwerk, Verteilung, Betrieb und Konsistenz zwischen den Services. Die Komplexität verschiebt sich und steigt insgesamt meist. Bild: Zehn kleine Läden sind einzeln übersichtlicher als ein Kaufhaus, aber Logistik und Abstimmung zwischen ihnen sind aufwendiger.",
+   "Richtig: Im Monolithen bucht man Bestellung und Lagerbestand in einer Datenbanktransaktion: Entweder klappt beides oder nichts. Über zwei Services geht das nicht so einfach. Man braucht Muster wie Sagas oder akzeptiert, dass die Daten kurzzeitig nicht übereinstimmen (Eventual Consistency).",
+   "Falsch: Eine gemeinsame Datenbank verbindet die Services über die Daten: Ändert einer das Schema, kann der andere brechen. Das verhindert gerade unabhängige Änderungen. Signalwort: „nur dann“.",
    "Richtig: Unabhängigkeit und gezielte Skalierung stehen höherem Aufwand für Betrieb, Monitoring, Versionierung und Fehlertoleranz gegenüber.",
-   "Falsch: Modulgrenzen lassen sich auch im Monolithen durchsetzen, etwa durch Modulsysteme, Paketregeln und automatisierte Architekturprüfungen. Die Netzwerkgrenze ist nicht notwendig."
+   "Falsch: Modulgrenzen lassen sich auch im Monolithen durchsetzen, z. B. mit Modulsystemen, Sichtbarkeitsregeln und automatischen Architekturtests im Build. Dafür braucht man keine Netzwerkgrenze."
   ],
   "explanation": "Microservices tauschen Unabhängigkeit gegen Verteilungskomplexität und Konsistenzprobleme; ein modularer Monolith ist ein oft ausreichender Kompromiss. Fallen: Gesamtkomplexität sinkt nicht, gemeinsame Datenbank widerspricht Unabhängigkeit, Modulgrenzen sind auch ohne Netzwerk durchsetzbar."
  },
@@ -2726,11 +2726,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Bausteine müssen zusammenarbeiten, also bleiben Abhängigkeiten nötig. Ziel ist, sie auf definierte Schnittstellen zu begrenzen und minimal zu halten.",
-   "Richtig: Zusammengehörige Entscheidungen liegen in einem Modul, sodass Änderungen lokal wirken. Bei schlechtem Schnitt ziehen Änderungen dagegen viele Module nach sich.",
-   "Falsch: Modularisierung ist eine logische Gliederung. Verteilung ist eine davon unabhängige Entscheidung, die Module nicht voraussetzt und die sie nicht ersetzt.",
-   "Richtig: Indirektion über Schnittstellen und Aufrufe über Modulgrenzen können Performance kosten. Das ist ein Zielkonflikt zur Änderbarkeit.",
-   "Richtig: Klar definierte Schnittstellen erlauben parallele Entwicklung. Die Abstimmung verlagert sich auf die Schnittstellen."
+   "Falsch: Module müssen zusammenarbeiten, also brauchen sie Abhängigkeiten. Ziel ist nicht null Abhängigkeiten, sondern wenige und klar definierte, nämlich über Schnittstellen. Signalwort: „keine“.",
+   "Richtig: Gut geschnitten heißt: Was sich gemeinsam ändert, liegt im selben Modul. Beispiel: Ändern sich die Rabattregeln, fasst man nur das Modul „Rabatt“ an. Bei schlechtem Schnitt sind dieselben Regeln über fünf Module verteilt.",
+   "Falsch: Modularisierung ist eine logische Gliederung, z. B. in Pakete innerhalb einer Anwendung. Ob man Teile auf mehrere Rechner verteilt, ist eine eigene Entscheidung. Ein modularer Monolith läuft in einem einzigen Prozess.",
+   "Richtig: Jeder Aufruf über eine Modulgrenze und jede zusätzliche Schnittstelle kann etwas Rechenzeit kosten. Das ist ein Zielkonflikt: bessere Änderbarkeit gegen etwas Performance.",
+   "Richtig: Haben sich Team A und Team B auf die Schnittstelle zwischen ihren Modulen geeinigt, kann jedes Team an seinem Inneren arbeiten, ohne ständig mit dem anderen zu reden. Abgestimmt wird nur noch, wenn sich die Schnittstelle ändert."
   ],
   "explanation": "Modularisierung begrenzt Änderungen, ermöglicht parallele Arbeit und Austauschbarkeit, kostet aber Schnittstellenaufwand und eventuell Laufzeit. Fallen: Abhängigkeitsfreiheit als Ziel und Modularisierung mit Verteilung verwechseln."
  },
@@ -2755,12 +2755,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Viele Nutzer (hohe afferente Kopplung) machen einen Baustein stabil im Sinne von schwer änderbar. Instabil macht viele ausgehende Abhängigkeiten.",
-   "Richtig: Weniger Duplikate bedeuten nicht weniger Kopplung. Alle Nutzer hängen nun am selben Baustein, und Änderungen an ihm betreffen sie gemeinsam.",
-   "Richtig: Um unterschiedliche Nutzer zu bedienen, braucht ein Baustein Konfiguration, Varianten und Erweiterungspunkte. Diese Allgemeinheit kostet Komplexität.",
-   "Falsch: Vertauscht. Dass viele Bausteine ihn nutzen, ist eingehende (afferente) Kopplung. Efferent zählt die Abhängigkeiten, die der Baustein selbst nach außen hat.",
-   "Falsch: Gerade viel genutzte, stabile Bausteine sollten eher abstrakt sein, damit man sie erweitern kann, ohne sie zu ändern. Konkrete Implementierung erschwert Anpassungen bei vielen Nutzern.",
-   "Richtig: Jede Änderung an Schnittstelle oder Vertrag erfordert Anpassungen oder Abstimmung bei allen Nutzern. Deshalb sollte die Schnittstelle stabil und versioniert sein."
+   "Falsch: In der Stabilitätsmetrik heißt „stabil“: schwer zu ändern, weil viele davon abhängen. Viele Nutzer (afferent, ankommend) machen einen Baustein also stabil. Instabil wird er durch viele ausgehende Abhängigkeiten. Bild: Ein Fundament, auf dem viele Häuser stehen, kann man nicht einfach verschieben.",
+   "Richtig: Vorher hatte jeder Baustein seine eigene Kopie und war unabhängig. Nachher hängen alle am gemeinsamen Baustein. Ein Fehler oder eine Änderung darin trifft jetzt alle auf einmal. Weniger Duplikate bedeuten also nicht automatisch weniger Kopplung.",
+   "Richtig: Je mehr verschiedene Nutzer, desto mehr Wünsche: Der eine will in eine Datei loggen, der andere in die Cloud, der dritte im JSON-Format. Dafür braucht der Baustein Konfiguration und Erweiterungspunkte, und er wird komplizierter.",
+   "Falsch: Vertauscht. Eselsbrücke: Afferent = Ankommend (viele nutzen ihn), Efferent = Exit (was er selbst nutzt). Viele Nutzer bedeuten hohe afferente Kopplung.",
+   "Falsch: Gerade weil viele den Baustein nutzen, ist jede Änderung daran teuer. Deshalb soll er eher abstrakt sein, z. B. eine Schnittstelle „Logger“, die man durch neue Implementierungen erweitern kann, ohne den Baustein selbst zu ändern.",
+   "Richtig: Jede Änderung an der Schnittstelle müssen alle Nutzer mitmachen. Deshalb hält man sie stabil und versioniert sie, damit Nutzer kontrolliert umsteigen können."
   ],
   "explanation": "Starke Wiederverwendung erhöht die afferente Kopplung, verlangt stabile Schnittstellen und führt meist zu allgemeineren, komplexeren Bausteinen. Weniger Duplikate sind nicht gleichbedeutend mit weniger Kopplung. Fallen: efferent und afferent vertauschen, stabil mit unproblematisch verwechseln, konkret statt abstrakt."
  },
@@ -2803,12 +2803,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Auch ein stark abhängiger Baustein ist beherrschbar, wenn seine Schnittstelle stabil und versioniert ist. Änderungen erreichen die Nutzer kontrolliert und selten, das fördert die Wartbarkeit.",
-   "Eine Schicht ohne Variationsbedarf fügt Typen und Indirektion hinzu, ohne Änderungen zu erleichtern. Sie erschwert Verständnis und Nachvollziehbarkeit und schadet der Wartbarkeit.",
-   "Jede Änderung eines zentralen, stark genutzten Bausteins wirkt auf fast alle Nutzer. Häufige Änderungen an genau dieser Stelle machen das System änderungsanfällig, das schadet.",
-   "Fachbegriffe in der Schnittstelle verbergen interne Strukturen (Information Hiding). Interne Änderungen schlagen so nicht nach außen durch, das fördert die Wartbarkeit.",
-   "Ein Sammelbaustein ohne inneren Zusammenhang hat niedrige Kohäsion. Änderungen betreffen unvorhersehbar viele Nutzer, und der Baustein wächst unkontrolliert, das schadet.",
-   "Eine Abhängigkeitsrichtung ohne Zyklen erlaubt es, Bausteine einzeln zu verstehen, zu ändern und zu testen. Das fördert die Wartbarkeit."
+   "Viele Nutzer allein sind kein Problem, wenn sich die Schnittstelle selten ändert und versioniert ist. Bild: Die Steckdosennorm wird von Millionen Geräten genutzt, aber weil sie sich kaum ändert, stört das niemanden. Das fördert die Wartbarkeit.",
+   "Eine Schicht mit nur einem Aufrufer, die nie ausgetauscht wird, ist ein Umweg ohne Nutzen: Man macht beim Lesen einen Sprung mehr, gewinnt aber keine Flexibilität. Das schadet der Wartbarkeit.",
+   "Das ist die gefährliche Kombination: Fast alle hängen davon ab, und er ändert sich ständig. Jede Änderung kann fast das ganze System betreffen. Das schadet der Wartbarkeit.",
+   "Beispiel: Die Schnittstelle bietet „Kunde anlegen“ statt „Zeile in Tabelle T_KUNDE einfügen“. Dann kann man intern die Tabellen umbauen, ohne dass Nutzer es merken (Information Hiding). Das fördert die Wartbarkeit.",
+   "In „Util“ landen Datumsfunktionen, Text-Helfer und vieles mehr, ohne Zusammenhang (geringe Kohäsion). Fast jeder hängt davon ab, und der Baustein wächst ungebremst. Das schadet der Wartbarkeit.",
+   "Zeigen Abhängigkeiten nur nach unten, gibt es keine Zyklen. Dann kann man die unteren Schichten verstehen und testen, ohne die oberen zu kennen. Das fördert die Wartbarkeit."
   ],
   "explanation": "Stabile, versionierte Schnittstellen, fachlich formulierte Schnittstellen und zyklenfreie, gerichtete Abhängigkeiten fördern die Wartbarkeit. Ein häufig geänderter Zentralbaustein, Sammelbausteine mit niedriger Kohäsion und Abstraktion ohne Variationsbedarf schaden. Falle: Viele Nutzer allein sind kein Problem, entscheidend ist die Änderungsrate."
  },
@@ -2964,12 +2964,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Eine gemeinsame Tabelle macht das Schema zur geteilten Schnittstelle. Jede Schemaänderung wirkt auf beide Bausteine, und Interna sind nicht verborgen. Das ist enge Kopplung.",
-   "Der Baustein kennt nur die Schnittstelle, nicht die konkrete Implementierung (Dependency Injection). Die Kopplung bleibt auf den Vertrag begrenzt und ist eher lose.",
-   "Die Erzeugung einer konkreten Klasse bindet an deren Typ und Konstruktor. Das ist die Kopplungsart „Erzeugung“ und eher eng, auch wenn sie nur an einer Stelle steht.",
-   "Das versionierte Nachrichtenformat ist der einzige gemeinsame Vertrag, Klassen und Interna werden nicht geteilt. Das ist eher lose, wenn auch nicht frei von Abhängigkeit.",
-   "Die Annahme einer Initialisierungsreihenfolge ist zeitliche Kopplung. Sie ist im Code oft nicht sichtbar und bindet an das zeitliche Verhalten des anderen Bausteins.",
-   "Eine schmale, selbst definierte Schnittstelle begrenzt, was der Baustein vom anderen wissen muss, und lässt sich leicht austauschen. Das ist eher lose Kopplung."
+   "Eine gemeinsame Tabelle ist wie ein gemeinsamer Kühlschrank in der WG: Räumt einer um, findet der andere nichts mehr. Jede Schemaänderung trifft beide Bausteine, und keiner kann sein Inneres verbergen. Das ist eher enge Kopplung.",
+   "Der Baustein kennt nur die Schnittstelle, die konkrete Implementierung wird ihm von außen gegeben (Dependency Injection). Er hängt also nur am Vertrag. Das ist eher lose Kopplung.",
+   "Wer selbst new KonkreteKlasse() schreibt, ist an genau diese Klasse und ihren Konstruktor gebunden und kann sie nicht einfach austauschen. Das ist die Kopplungsart „Erzeugung“ und eher eng, auch wenn sie nur an einer Stelle steht.",
+   "Geteilt wird nur das Nachrichtenformat, keine Klassen und keine Interna. Durch die Versionierung können sich beide Seiten getrennt weiterentwickeln. Das ist eher lose, auch wenn das Format eine Abhängigkeit bleibt.",
+   "Das ist zeitliche Kopplung: Der Baustein funktioniert nur, wenn der andere vorher gestartet wurde. Im Code sieht man das oft nicht, man merkt es erst, wenn die Reihenfolge einmal anders ist. Das ist eher eng.",
+   "Der Baustein hat selbst festgelegt, was er braucht, und nutzt davon nur eine Operation. Er weiß also sehr wenig über den anderen, und der lässt sich leicht austauschen. Das ist eher lose Kopplung."
   ],
   "explanation": "Enge Kopplung entsteht durch geteilte Interna (gemeinsames Schema), Erzeugung konkreter Klassen und zeitliche Annahmen. Lose Kopplung entsteht, wenn Bausteine nur einen schmalen, expliziten Vertrag teilen. Falle: Eine einzige Instanziierung oder zeitliche Annahme wirkt harmlos, ist aber eine echte Abhängigkeit."
  },
@@ -3021,11 +3021,11 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Instabilität entsteht durch viele ausgehende Abhängigkeiten. A hat keine und zwölf Nutzer, die sich eher gegen häufige Änderungen sperren.",
-   "Falsch: Vertauscht. Eingehende Abhängigkeiten bilden die afferente Kopplung. A hat keine ausgehenden (efferenten) Abhängigkeiten.",
-   "Richtig: Viele eingehende und keine ausgehenden Abhängigkeiten bedeuten maximale Stabilität im Sinne von schwer änderbar. Jede Schnittstellenänderung wirkt auf alle Nutzer.",
-   "Falsch: „Stabil“ ist hier eine Aussage über die Kopplungsstruktur, nicht über Qualität oder Reife. Ein viel genutzter Baustein kann trotzdem fehlerhaft sein.",
-   "Falsch: Gerade stabile Bausteine sollten eher abstrakt sein, damit sie erweiterbar bleiben, ohne geändert zu werden. Konkret implementiert erschweren sie notwendige Änderungen bei zwölf Nutzern."
+   "Falsch: In der Stabilitätsmetrik gilt: Instabilität = ausgehende ÷ (ankommende + ausgehende) Abhängigkeiten. A hat 0 ausgehende, also 0 ÷ 12 = 0, maximal stabil. Zwölf Nutzer sorgen eher dafür, dass sich die Schnittstelle selten ändert, weil jede Änderung zwölf Bausteine trifft.",
+   "Falsch: Vertauscht. Eselsbrücke: Afferent = Ankommend, Efferent = Exit. Zwölf eingehende Abhängigkeiten sind afferente Kopplung. Efferente Abhängigkeiten hat A keine einzige.",
+   "Richtig: Instabilität = 0 ÷ (12 + 0) = 0, also maximal stabil. „Stabil“ heißt hier: schwer zu ändern, weil jede Änderung an der Schnittstelle zwölf Nutzer betrifft. Bild: ein Fundament, auf dem zwölf Häuser stehen.",
+   "Falsch: Falle! „Stabil“ heißt in der Metrik nur: Viele hängen davon ab, deshalb ist es schwer zu ändern. Über Qualität oder Reife sagt das nichts. Ein viel genutzter Baustein kann voller Fehler sein.",
+   "Falsch: Weil A so schwer zu ändern ist, sollte er eher abstrakt sein, z. B. aus Schnittstellen bestehen. Dann kann man neues Verhalten über neue Implementierungen ergänzen, ohne A selbst zu ändern. Konkreter Code in A müsste bei jeder Anpassung geändert werden, und das trifft alle zwölf Nutzer."
   ],
   "explanation": "Afferent heißt eingehend: Viele Nutzer machen einen Baustein stabil im Sinne von schwer änderbar, weshalb er eher abstrakt sein sollte. Fallen: afferent und efferent vertauschen, „stabil“ als ausgereift lesen, konkrete statt abstrakte Gestaltung wählen."
  },
@@ -3128,10 +3128,10 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Vertauscht: Überspringen kennzeichnet die offene Variante; die strikte Variante verbietet es.",
-   "Falsch: Die Abhängigkeit zeigt weiter nach unten. Eine Verletzung läge bei Abhängigkeiten von unten nach oben vor.",
-   "Falsch: Je mehr Schichten die UI direkt kennt, desto stärker ist sie an die Datenzugriffsschicht gebunden; der Austausch wird eher schwerer.",
-   "Richtig: Das Überspringen spart Durchreichen und Aufwand, erzeugt aber zusätzliche Abhängigkeiten. Die übersprungene Schicht lässt sich nicht mehr unabhängig ändern."
+   "Falsch: Vertauscht. Hochhaus-Bild: Strikt heißt, man nimmt immer die Treppe ins nächste Stockwerk. Stockwerke überspringen (Aufzug) gibt es nur in der offenen Variante.",
+   "Falsch: Wer ein Stockwerk überspringt, fährt trotzdem nach unten. Die Abhängigkeit zeigt also weiter nach unten. Verletzt wäre die Schichtung erst, wenn eine untere Schicht eine obere kennt.",
+   "Falsch: Je mehr Schichten die Oberfläche direkt kennt, desto mehr hängt sie an ihnen. Will man die Datenzugriffsschicht austauschen, muss man jetzt auch die Oberfläche anpassen. Der Austausch wird schwerer, nicht leichter.",
+   "Richtig: Beispiel: Die Oberfläche greift an der Logikschicht vorbei direkt auf den Datenzugriff zu. Das spart Durchreichen. Aber jetzt hängt die Oberfläche von zwei Schichten ab, und wer den Datenzugriff ändert, muss auch die Oberfläche prüfen."
   ],
   "explanation": "Layer Bridging ist in der offenen (relaxed) Schichtung erlaubt und tauscht Einfachheit und Performance gegen zusätzliche Abhängigkeiten und geringere Austauschbarkeit. Falle: Es bleibt Schichtung, solange Abhängigkeiten nur nach unten zeigen."
  },
@@ -3156,11 +3156,11 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Das ist ein fachlicher Schnitt (vertikal). Schichten schneiden nach technischem Abstraktionsniveau (horizontal).",
+   "Falsch: Bestellung, Lager und Versand sind ein fachlicher Schnitt, im Bild senkrechte Spalten. Schichten schneiden waagerecht nach technischem Abstraktionsniveau, z. B. Oberfläche, Logik, Datenzugriff.",
    "Richtig: Das ist die Kernregel der strikten Variante: Jede Schicht kennt nur die Schnittstelle der unmittelbar darunterliegenden.",
    "Falsch: Abhängigkeiten im Code zeigen nur nach unten. Aufrufe nach oben sind nur über eine von der tieferen Schicht definierte Callback-Schnittstelle möglich.",
    "Falsch: Überspringen ist das Merkmal der offenen Variante und hat mit Zyklen nichts zu tun; in der strikten Variante ist es ausgeschlossen.",
-   "Richtig: Weil nur die direkt darüberliegende Schicht von ihr abhängt, bleiben Änderungen bei erhaltener Schnittstelle begrenzt.",
+   "Richtig: In der strikten Variante hängt nur die direkt darüberliegende Schicht von einer Schicht ab. Tauscht man ein Stockwerk aus, kann deshalb höchstens das Stockwerk direkt darüber betroffen sein, und bei gleicher Schnittstelle nicht einmal das.",
    "Richtig: Die Regeln sind formal (Richtung, Nachbarschaft) und deshalb mit Werkzeugen prüfbar, etwa als Architekturtests."
   ],
   "explanation": "Strikte Schichtung: technische, abstraktionsorientierte Schichten, Nutzung nur der direkt darunterliegenden Schicht, Abhängigkeiten nur nach unten. Fallen: fachlicher statt technischer Schnitt, Überspringen (offene Variante) und Abhängigkeit in beide Richtungen."
@@ -3185,7 +3185,7 @@ const QUESTIONS = [
    "Falsch: Strikte Schichtung lässt Abhängigkeiten nur nach unten zu; Zyklen zwischen Schichten sind damit ausgeschlossen, nicht unvermeidlich.",
    "Falsch: Weil jede Schicht nur die Schnittstelle der darunterliegenden kennt, lassen sie sich mit Testersatz isoliert testen.",
    "Falsch: Mehr Schichten ändern die Austauschbarkeit der einzelnen Schicht nicht grundsätzlich; entscheidend ist die Schnittstelle. Der typische Preis ist Aufwand, nicht Starrheit.",
-   "Richtig: Jede strikte Schicht reicht Aufrufe weiter und wandelt ggf. Datenstrukturen um; das kostet Latenz und erzeugt Boilerplate-Code."
+   "Richtig: Beispiel: Die Oberfläche will nur einen Kundennamen anzeigen. Trotzdem läuft die Anfrage durch Logik-, Service- und Datenzugriffsschicht, und jede wandelt die Daten vielleicht noch in ihr eigenes Objekt um. Das kostet Zeit und viel Code, der nur weiterreicht."
   ],
   "explanation": "Viele strikte Schichten erhöhen Indirektion: Durchreichen und Umwandeln kosten Laufzeit und Code. Gewonnen werden Änderbarkeit und Verständlichkeit. Fallen: Zyklen, Testbarkeit und Austauschbarkeit leiden nicht typischerweise unter der Zahl der Schichten."
  },
@@ -3206,10 +3206,10 @@ const QUESTIONS = [
    1
   ],
   "optExpl": [
-   "Falsch: Auch aktive Filter kommunizieren über Pipes und kennen ihre Nachbarn nicht; das ist gerade der Zweck der Pipes.",
-   "Richtig: Der aktive Filter läuft mit eigenem Kontrollfluss und treibt den Datenfluss an. Ein passiver Filter wird aufgerufen, wenn Daten geschoben oder angefordert werden.",
-   "Falsch: Pull und Push sind keine Frage der Passivität: Ein aktiver Filter kann selbst holen (Pull) oder selbst schieben (Push). Die Zuordnung ist halb richtig, aber vertauscht.",
-   "Falsch: Beide Filterarten transformieren Daten. Der Unterschied liegt im Kontrollfluss, nicht in der Aufgabe."
+   "Falsch: Auch aktive Filter kennen ihre Nachbarn nicht, sie lesen und schreiben nur über Pipes. Genau dafür sind Pipes da. Der Unterschied zwischen aktiv und passiv liegt woanders: darin, wer den Takt vorgibt.",
+   "Richtig: Bild Fließband: Ein aktiver Filter ist wie ein Arbeiter, der selbst losgeht und sich das nächste Teil holt (Pull) oder sein fertiges Teil selbst weiterschiebt (Push). Ein passiver Filter ist wie eine Maschine, die nur arbeitet, wenn ihr jemand ein Teil hineinlegt oder eines abholt. Aktiv heißt: eigener Kontrollfluss. Passiv heißt: wird aufgerufen.",
+   "Falsch: Push und Pull sagen nur, in welche Richtung der Anstoß geht. Ein aktiver Filter kann beides: selbst holen (Pull) oder selbst schieben (Push). Ein passiver Filter wird dagegen von außen angestoßen. Die Zuordnung in der Aussage ist also durcheinander.",
+   "Falsch: Beide Arten verarbeiten Daten. Der Unterschied ist nicht, was sie tun, sondern wer den Takt vorgibt: der Filter selbst (aktiv) oder sein Nachbar bzw. die Pipe (passiv)."
   ],
   "explanation": "Aktive Filter haben eigenen Kontrollfluss und treiben den Datenfluss (Pull oder Push); passive werden aufgerufen. Alle Filter transformieren und kennen ihre Nachbarn nur über Pipes. Falle: Pull/Push nicht mit aktiv/passiv gleichsetzen."
  },
@@ -3234,12 +3234,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Stufen können gleichzeitig verschiedene Datensätze verarbeiten. Wie in einer Fertigungsstraße begrenzt die langsamste Stufe den Durchsatz.",
-   "Falsch: Filter sind über das Pipe-Format gekoppelt und kennen die Nachbarn nicht; die Implementierung des Vorgängers ist verborgen.",
-   "Falsch: Jeder Datensatz durchläuft alle Stufen nacheinander; zusätzliche Stufen verlängern seine Durchlaufzeit, auch wenn der Durchsatz hoch bleibt.",
-   "Richtig: Rollback, Wiederholung und Konsistenz über mehrere Stufen sind schwierig, weil jede Stufe nur ihren Ausschnitt kennt.",
-   "Falsch: Rückkopplungen widersprechen der einseitigen Verkettung und machen Nebenläufigkeit und Fehlerbehandlung kompliziert; das Muster passt dafür schlecht.",
-   "Richtig: Ein einheitliches Datenformat an den Pipes macht Filter austauschbar, wiederverwendbar und neu kombinierbar."
+   "Richtig: Bild Fließband: Während Station 2 an Teil A arbeitet, arbeitet Station 1 schon an Teil B. Braucht Station 3 aber für jedes Teil 10 Sekunden, kommt hinten höchstens alle 10 Sekunden ein Teil heraus, egal wie schnell die anderen sind.",
+   "Falsch: Filter kennen nur das Format, das über die Pipe kommt, nicht den Code des Vorgängers. Wie am Fließband: Station 2 muss wissen, wie das Teil aussieht, nicht, wie Station 1 es hergestellt hat.",
+   "Falsch: Durchsatz und Latenz sind zwei verschiedene Dinge. Ein einzelnes Teil muss weiterhin jede Station nacheinander durchlaufen. Jede zusätzliche Station verlängert also seine Durchlaufzeit, auch wenn insgesamt viele Teile pro Minute fertig werden.",
+   "Richtig: Merkt Station 4, dass ein Teil fehlerhaft ist, hat Station 3 vielleicht schon zehn weitere daraus gemacht. Zurückrollen oder Wiederholen ist schwer, weil jede Station nur ihren Ausschnitt kennt und es keinen Rückkanal gibt.",
+   "Falsch: Ein Fließband läuft in eine Richtung. Rückkopplungen zu früheren Stationen widersprechen dieser Idee und machen Nebenläufigkeit und Fehlerbehandlung kompliziert. Dafür passt das Muster schlecht.",
+   "Richtig: Nehmen alle Stationen dasselbe Teileformat an und liefern es auch, kann man Stationen tauschen, umstellen oder neue einfügen. Bild: Bausteine mit einheitlichem Stecksystem."
   ],
   "explanation": "Pipes and Filters: nebenläufig, austauschbar und kombinierbar durch ein einheitliches Pipe-Format; dafür aufwendige Fehlerbehandlung und höhere Latenz je Datensatz. Fallen: Durchsatz und Latenz verwechseln, Kenntnis der Nachbarn, Rückkopplung."
  },
@@ -3264,12 +3264,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Richtig: Eine Schemaänderung betrifft alle Nutzer, und Zugriffe am Vertrag vorbei sind möglich. Die Unabhängigkeit geht damit verloren.",
+   "Richtig: Auch wenn die Services sonst nur über Schnittstellen reden: Teilen sie eine Datenbank, ist das Schema eine heimliche zweite Schnittstelle. Benennt Service A eine Spalte um, bricht Service B. Und jeder kann am Vertrag vorbei direkt in die Tabellen schreiben.",
    "Falsch: Der Vertrag der Schnittstelle wird vereinheitlicht, nicht das interne Format. Gemeinsame Interna würden die Services gerade koppeln.",
-   "Falsch: Synchrone Aufrufe sind erlaubt und verbreitet; sie erzeugen aber zeitliche Kopplung (Verfügbarkeit des Aufgerufenen) und sind deshalb ein Abwägungsthema, kein Verbot.",
+   "Falsch: Synchrone Aufrufe sind erlaubt und weit verbreitet. Sie haben aber einen Preis: Ist der aufgerufene Service gerade nicht erreichbar, steht auch der Aufrufer. Es ist also eine Abwägung, kein Verbot. Signalwort: „unzulässig“.",
    "Richtig: Nur so können Schema und Persistenztechnologie eines Services geändert werden, ohne andere zu beeinträchtigen. Das ist ein Kernprinzip des Stils.",
    "Richtig: Der Aufrufer muss nicht auf die Antwort warten; dafür ist nur eventuelle Konsistenz möglich und Duplikate oder Verlust müssen behandelt werden.",
-   "Falsch: Die Bibliothek koppelt die Services über Typen und Release-Zyklen; Änderungen erzwingen abgestimmte Auslieferungen. Einheitlichkeit ist hier kein Entkopplungsgewinn."
+   "Falsch: Eine gemeinsame Bibliothek mit Klassen wie „Kunde“ bindet alle Services an dieselben Typen und dieselbe Version. Ändert jemand die Klasse, müssen alle Services neu gebaut und abgestimmt ausgeliefert werden. Einheitlich heißt hier: eng gekoppelt."
   ],
   "explanation": "Microservices sollen unabhängig änderbar und deploybar bleiben. Jede Form gemeinsam genutzter Interna (Schema, Domänenbibliothek) koppelt die Services, auch wenn sie nach außen über Schnittstellen sprechen. Asynchrone Ereignisse entkoppeln zeitlich, verlagern aber Komplexität in Konsistenz und Fehlerbehandlung."
  },
@@ -3312,12 +3312,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Kapselung technischer Belange je Ebene ist das Ziel der Schichtung. Bei Pipes und Filter gibt es keine Ebenen mit Technikverantwortung.",
+   "Bild: Bei Schichten hat jedes Stockwerk eine technische Aufgabe, ganz unten z. B. der Datenzugriff. Wechselt man die Datenbank, baut man idealerweise nur dieses Stockwerk um. Pipes and Filters haben keine solchen Stockwerke, sondern Stationen an einem Fließband.",
    "Das Durchreichen ist ein bekannter Nachteil strikter Schichtung. Filter in einer Pipeline tragen jeweils eine Verarbeitungsaufgabe.",
    "Filter kennen weder Vorgänger noch Nachfolger, nur das Datenformat der Pipes. Bei Schichten verändert ein neuer Schritt Schnittstellen.",
    "Höhere Ebenen nutzen tiefere, nie umgekehrt. Bei Pipes und Filter richtet sich die Abfolge nach dem Datenfluss.",
-   "Das Format der Pipe ist die einzige Schnittstelle zwischen Filtern. Bei Schichten sind Schnittstellen dienstorientiert, nicht datenstromorientiert.",
-   "Filter laufen entkoppelt, und es gibt keinen direkten Rückkanal. Bei Schichten kehren Fehler über den Aufrufpfad zurück."
+   "Bei Pipes and Filters ist das Format auf dem Fließband die einzige Schnittstelle zwischen zwei Stationen. Ändert es sich, müssen die Station davor (liefert es) und die Station danach (nimmt es an) angepasst werden.",
+   "Am Fließband gibt es keinen Rückkanal: Station 3 kann nicht einfach dem Auftraggeber am Anfang melden, dass etwas schiefging. Bei Schichten kommt ein Fehler dagegen über den Aufrufweg zurück, wie die Antwort auf eine Frage."
   ],
   "explanation": "Schichten ordnen nach Abstraktionsebene mit einseitiger Abhängigkeit; die typischen Schwächen sind Durchreichen und querschnittliche Fachänderungen. Pipes und Filter strukturieren nach Verarbeitungsschritten; die typischen Schwächen sind das Datenformat zwischen Schritten und die Fehlerrückmeldung."
  },
@@ -5637,10 +5637,10 @@ const QUESTIONS = [
   ],
   "rowExpl": [
    "Viele Deployment-Einheiten erfordern Automatisierung, Tracing und verteiltes Logging.",
-   "Filter kennen ihre Nachbarn nicht; die Verbindung läuft über Pipes bzw. den Datenstrom.",
+   "Filter kennen ihre Nachbarn nicht. Wie am Fließband legt jede Station ihr Ergebnis auf das Band (die Pipe), statt es der nächsten Station direkt in die Hand zu geben.",
    "Unabhängiges Deployment setzt kompatible Verträge voraus; inkompatible Änderungen erzwingen koordinierte Anpassung der Konsumenten.",
-   "Aufrufe nach oben sind in beiden Varianten nicht vorgesehen. Der Unterschied liegt im Überspringen tieferer Schichten.",
-   "Genau das unterscheidet die gelockerte von der strikten Variante.",
+   "Aufrufe nach oben sind in keiner Variante vorgesehen. Hochhaus-Bild: Strikt heißt, man nimmt die Treppe nur ein Stockwerk nach unten. Gelockert heißt, man darf auch den Aufzug weiter nach unten nehmen. Nach oben geht es in beiden Fällen nicht.",
+   "Genau das unterscheidet die gelockerte von der strikten Variante: Man darf tiefere Stockwerke überspringen (Aufzug nach unten), aber nie nach oben.",
    "Modularität betrifft die interne Struktur, Deployment die Auslieferung. Beides ist unabhängig voneinander wählbar."
   ],
   "explanation": "Typische Fallen: gelockerte Schichtung erlaubt nur das Überspringen nach unten, Filter kennen ihre Nachbarn nicht, und unabhängiges Deployment macht Vertragsabstimmung nicht überflüssig."
@@ -5932,11 +5932,11 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Kopplung und Kohäsion sind unabhängige Kriterien. Zwei in sich stimmige Module können trotzdem eng gekoppelt sein.",
-   "Richtig: Jede Abhängigkeit ist ein Weg, über den sich Änderungen ausbreiten. Ändert sich etwa die Kundenstruktur, kann auch das Rechnungsmodul betroffen sein.",
-   "Falsch: Dokumentation nimmt die Abhängigkeit nicht weg. Ändert sich das eine Modul, ist das andere betroffen, deshalb bleibt Abstimmung zwischen den Teams nötig.",
-   "Richtig: Gehören die Module fachlich eng zusammen und werden meist gemeinsam geändert, ist enge Kopplung unproblematischer. Eventuell ist dann sogar ein gemeinsamer Baustein der bessere Schnitt.",
-   "Falsch: Kopplung ist vor allem ein Wartbarkeitsthema. Eng gekoppelte lokale Aufrufe können sogar schneller sein als lose gekoppelte Aufrufe über ein Netzwerk."
+   "Falsch: Kopplung (nach außen) und Kohäsion (nach innen) sind unabhängig. Das Rechnungsmodul kann in sich stimmig sein und trotzdem viele Details des Kundenmoduls verwenden.",
+   "Richtig: Jede Abhängigkeit ist ein Weg, auf dem sich Änderungen ausbreiten. Beispiel: Das Kundenmodul teilt „Name“ in „Vorname“ und „Nachname“ auf. Das Rechnungsmodul, das den Namen direkt ausliest, muss mitgeändert werden.",
+   "Falsch: Dokumentation beschreibt die Abhängigkeit, aber sie bleibt bestehen. Ändert das eine Team etwas, muss das andere mitziehen. Ohne Abstimmung geht etwas kaputt.",
+   "Richtig: Werden Rechnung und Kunde fast immer gemeinsam geändert, schadet die enge Kopplung wenig. Vielleicht gehören sie dann sogar in einen gemeinsamen Baustein. Teuer ist Kopplung vor allem dann, wenn Teile sich eigentlich unabhängig ändern sollen.",
+   "Falsch: Kopplung ist ein Thema der Wartbarkeit, nicht der Geschwindigkeit. Oft ist es sogar umgekehrt: Ein direkter lokaler Aufruf (eng) ist schneller als eine Nachricht über das Netzwerk (lose)."
   ],
   "explanation": "Enge Kopplung breitet Änderungen über Modulgrenzen aus und erfordert Abstimmung; sie ist aber nicht per se falsch, wenn Module fachlich zusammengehören. Fallen: Kopplung mit Kohäsion gleichsetzen, Dokumentation als Entkopplung sehen, Kopplung mit Performance verwechseln."
  },
@@ -5960,11 +5960,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Schon lesender Zugriff erzeugt eine Abhängigkeit von Details. Ändert sich die Struktur, brechen die lesenden Nutzer ebenso.",
-   "Richtig: Nutzer verwenden, was sichtbar ist, auch ohne Zusicherung. Spätere interne Änderungen brechen dann scheinbar unbeteiligte Nutzer.",
-   "Falsch: Gerade weil Nutzer von den Interna abhängen, muss ein Ersatz diese Details nachbilden. Der Austausch wird dadurch schwerer.",
-   "Richtig: Direkter Zugriff auf Interna erleichtert das Prüfen, bindet die Tests aber an die Implementierung. Sie werden bei Refactorings zerbrechlich.",
-   "Richtig: Alles, was offengelegt ist, wird faktisch Teil der Schnittstelle. Je mehr dazugehört, desto weniger kann der Baustein ohne Folgen für Nutzer geändert werden."
+   "Falsch: Schon wer nur liest, verlässt sich auf die Struktur. Beispiel: Ein Nutzer liest das öffentliche Feld kunde.plz. Wird daraus kunde.adresse.plz, bricht sein Code, obwohl er nie etwas verändert hat.",
+   "Richtig: Was sichtbar ist, wird auch benutzt, ob es versprochen wurde oder nicht. Ändert der Baustein später sein Inneres, brechen Nutzer, mit denen nie jemand gerechnet hat.",
+   "Falsch: Es ist umgekehrt. Weil die Nutzer an den Interna hängen, muss ein Ersatz genau diese Interna nachbauen. Das macht den Austausch schwerer, nicht leichter.",
+   "Richtig: Ein Test, der direkt in die internen Felder schaut, ist schnell geschrieben. Aber jede interne Umstellung, auch eine ohne geändertes Verhalten, lässt ihn fehlschlagen. Solche Tests sind zerbrechlich.",
+   "Richtig: Alles, was offenliegt, wird faktisch Teil der Schnittstelle, auch wenn es nie so gemeint war. Je größer die Schnittstelle, desto weniger kann man ändern, ohne jemanden zu treffen."
   ],
   "explanation": "Ohne Information Hiding wird jede Implementierungseinzelheit faktisch zur Schnittstelle: Nutzer binden sich daran, Änderungen und Austausch werden teurer, Tests werden zerbrechlicher. Fallen: lesenden Zugriff als unkritisch sehen und Offenheit als Erleichterung für den Austausch."
  },
@@ -5989,12 +5989,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Richtig: Fachliche Rabattregeln, Dokumentformat und Datumsdarstellung ändern sich aus verschiedenen Anlässen. Ein Baustein, der sich aus mehreren Gründen ändert, hat geringe Kohäsion.",
-   "Falsch: Kohäsion misst den Zusammenhalt innerhalb eines Bausteins; Abhängigkeiten zwischen Bausteinen betreffen die Kopplung. Hier ist die Kohäsion gering.",
-   "Richtig: Wer nur die Datumsformatierung braucht, hängt vom ganzen Baustein ab und ist von Änderungen an PDF-Export und Rabattlogik betroffen.",
-   "Falsch: Breite Verwendung erhöht eher den Schaden: Jede Änderung wirkt auf viele Nutzer. Kohäsion lässt sich nicht durch Wiederverwendung kompensieren.",
-   "Falsch: Das verwechselt Kohäsion mit Kopplung. Ein Baustein kann gering kohäsiv sein und trotzdem wenige Abhängigkeiten haben.",
-   "Richtig: Kleinere, fokussierte Bausteine sind kohäsiver. Dem stehen mehr Bausteine und Schnittstellen gegenüber, die gepflegt werden müssen."
+   "Richtig: Frag dich: Wer würde eine Änderung auslösen? Rabattregeln ändert die Fachabteilung, das PDF-Layout das Marketing, das Datumsformat vielleicht eine neue Ländervariante. Drei verschiedene Anlässe in einem Baustein bedeuten geringe Kohäsion.",
+   "Falsch: Hier ist die Definition vertauscht. Kohäsion misst den Zusammenhalt innerhalb eines Bausteins, Kopplung die Abhängigkeiten zwischen Bausteinen. Das Problem von „Utils“ ist, dass innen Unzusammengehöriges liegt, also geringe Kohäsion.",
+   "Richtig: Wer nur die Datumsformatierung braucht, muss trotzdem den ganzen Baustein einbinden. Ändert jemand den PDF-Export oder die Rabattlogik, kann auch er betroffen sein, z. B. weil er neu bauen und testen muss.",
+   "Falsch: Es ist eher umgekehrt: Je mehr Nutzer, desto mehr trifft jede Änderung. Breite Verwendung macht die geringe Kohäsion schlimmer, nicht besser.",
+   "Falsch: Das verwechselt Kohäsion und Kopplung. „Utils“ könnte gar keine anderen Bausteine nutzen und hätte trotzdem geringe Kohäsion, weil innen nichts zusammenpasst.",
+   "Richtig: Teilt man „Utils“ in „Datum“, „PDF“ und „Rabatt“, ist jedes Teil in sich stimmig. Dafür gibt es nun drei Bausteine mit drei Schnittstellen statt einem. Auch das ist nicht gratis."
   ],
   "explanation": "Geringe Kohäsion heißt: Ein Baustein bündelt Unzusammengehöriges und ändert sich aus mehreren Gründen; seine Nutzer koppeln sich an Unnötiges. Fallen: Kohäsion mit Kopplung vertauschen und Wiederverwendbarkeit als Ausgleich sehen."
  },
@@ -6018,11 +6018,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Falsch: Der UI-Baustein bündelt Unzusammengehöriges (geringe Kohäsion) und hängt zusätzlich direkt an Datenbankschema und -technik (enge Kopplung). Beides ist betroffen.",
-   "Richtig: Ohne Trennung der Belange hängt die Oberfläche am Schema. Änderungen an der Persistenz wirken direkt auf den UI-Code.",
-   "Richtig: Wer UI-Logik prüfen will, braucht dann die Datenbank mit. Getrennte Bausteine erlaubten Tests mit Testdoubles.",
-   "Falsch: Die Kopplung an die Datenbank besteht schon bei einer einzigen Oberfläche. Mehrere Oberflächen verschärfen sie nur durch zusätzliche Duplikation.",
-   "Richtig: Zusätzliche Indirektion kann Performance kosten. Das ist ein echter Zielkonflikt, der aber meist kein Grund ist, SQL in die Oberfläche zu legen."
+   "Falsch: Beides ist betroffen. Kohäsion: Im UI-Baustein liegt jetzt auch Datenbankwissen, das nicht dorthin gehört. Kopplung: Die Oberfläche hängt direkt an Tabellen und Spalten der Datenbank.",
+   "Richtig: Beispiel: Die Spalte kunde_name wird in name umbenannt. Weil die SQL-Abfrage direkt im UI-Code steht, muss man die Oberfläche ändern, obwohl sich an der Oberfläche selbst nichts geändert hat.",
+   "Richtig: Wer prüfen will, ob die Oberfläche richtig reagiert, braucht eine laufende Datenbank mit passenden Daten. Läge der Datenzugriff in einem eigenen Baustein hinter einer Schnittstelle, könnte man im Test eine Attrappe einsetzen.",
+   "Falsch: Die Abhängigkeit von der Datenbank besteht schon bei einer einzigen Oberfläche, wie das Beispiel mit der umbenannten Spalte zeigt. Mehrere Oberflächen machen es nur schlimmer, weil die Abfragen dann mehrfach kopiert sind. Signalwort: „erst“.",
+   "Richtig: Ein eigener Persistenzbaustein ist ein Umweg mehr und kann etwas Performance kosten. Das muss man gegen die bessere Änderbarkeit abwägen. Meist ist der Preis aber klein und kein Grund, SQL in die Oberfläche zu schreiben."
   ],
   "explanation": "Fehlende Trennung der Belange koppelt Oberfläche an Datenbank und erschwert Tests; eine Trennung kostet etwas Laufzeit und Aufwand, was abzuwägen ist. Fallen: nur Kohäsion oder nur Kopplung zu sehen und das Problem erst bei Mehrfachverwendung zu vermuten."
  },
@@ -6047,11 +6047,11 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Richtig: Die Abhängigkeit steckt in der gemeinsamen Entscheidung, nicht in einem Aufruf. Sie ist im Code nicht als Abhängigkeit sichtbar und wird leicht übersehen.",
-   "Falsch: DRY gilt für jede Form von Wissen. Ein mehrfach festgehaltener Grenzwert kann ebenso auseinanderlaufen wie kopierte Logik.",
-   "Richtig: Zufällige Ähnlichkeit ist keine Duplikation von Wissen. Wer sie zusammenführt, koppelt unabhängige Änderungsgründe.",
-   "Falsch: Zwischen den Kopien existiert keine statische Abhängigkeit. Gerade deshalb bleibt die logische Kopplung in solchen Analysen unsichtbar.",
-   "Richtig: Jede Änderung muss an allen Stellen nachgezogen werden. Je mehr Kopien existieren, desto wahrscheinlicher wird, dass eine vergessen wird."
+   "Richtig: Beispiel: Die Regel „Kunden ab 18“ steht als Kopie in Anmeldung und Bestellung. Keiner ruft den anderen auf, aber wenn die Grenze auf 16 sinkt, müssen beide geändert werden. Diese Kopplung steckt in der gemeinsamen Entscheidung und ist im Code nicht sichtbar.",
+   "Falsch: DRY gilt für jedes Wissen. Steht die Altersgrenze 18 als Konstante in drei Dateien, kann sie genauso auseinanderlaufen wie kopierte Logik.",
+   "Richtig: Zufällig ähnlicher Code ist keine Duplikation. Beispiel: Mehrwertsteuer und Mitarbeiterrabatt betragen beide 19 %. Führt man das zusammen und der Steuersatz ändert sich, ändert sich der Rabatt ungewollt mit.",
+   "Falsch: Die Kopien kennen sich nicht, es gibt keinen Import und keinen Aufruf. Deshalb sieht ein Analysewerkzeug keine Verbindung. Genau das macht diese Kopplung so tückisch: Sie ist unsichtbar.",
+   "Richtig: Jede Änderung muss an allen Kopien nachgezogen werden. Bei zwei Kopien vergisst man selten eine, bei zehn Kopien ziemlich sicher irgendwann eine."
   ],
   "explanation": "Duplizierte Entscheidungen erzeugen verdeckte, logische Kopplung und Inkonsistenzrisiko. Fallen: nur Logik betrachten, statische Analysen für zuverlässig halten und Ähnliches blind zusammenführen."
  },
@@ -6076,8 +6076,8 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Richtig: Die untere Schicht kennt nur eine von ihr definierte abstrakte Schnittstelle, nicht die konkrete obere Schicht. Die Abhängigkeitsrichtung bleibt nach unten.",
-   "Richtig: Soll-Ist-Abweichungen sind der Kern von Architekturerosion. Statische Analyse oder Regeln im Build machen sie sichtbar.",
-   "Richtig: Kennt eine untere Schicht die obere, lässt sie sich nicht mehr unabhängig verstehen, testen oder ersetzen.",
+   "Richtig: Geplant war „strikt“, gebaut wurde etwas anderes. Diese schleichende Abweichung zwischen Soll und Ist heißt Architekturerosion. Ein Werkzeug, das Abhängigkeiten prüft (statische Analyse oder Regeln im Build), macht sie sichtbar.",
+   "Richtig: Ruft die untere Schicht die obere direkt auf, kennen sich beide gegenseitig, das ist ein Zyklus. Dann kann man die untere Schicht nicht mehr allein verstehen, testen oder austauschen, weil sie die obere immer mitbraucht.",
    "Falsch: Wer eine Schicht überspringt, hängt von Details tieferer Schichten ab. Diese lassen sich dann nicht mehr austauschen, ohne auch die überspringenden Schichten anzupassen.",
    "Falsch: Die gelockerte Schichtung erlaubt nur das Überspringen darunterliegender Schichten, nicht Aufrufe nach oben. Diese bleiben in jeder Variante eine Verletzung."
   ],
@@ -6225,10 +6225,10 @@ const QUESTIONS = [
   "optExpl": [
    "Richtig: Muster, das Verarbeitung in unabhängige Schritte zerlegt, die über Datenströme verbunden sind.",
    "Richtig: Entwurfsansatz, der die Struktur an fachlichen Kontexten und einem gemeinsamen Modell ausrichtet.",
-   "Falsch: Methode zur Bewertung von Architekturen anhand von Qualitätsszenarien; kein Entwurfsmuster.",
+   "Falsch: ATAM ist eine Methode, um Architekturen anhand von Qualitätsszenarien zu bewerten. Sie sagt nicht, wie man ein System aufbaut. Merke: Muster beschreiben, wie ein System aufgebaut ist. ATAM, C4 und arc42 helfen beim Bewerten oder Dokumentieren.",
    "Richtig: Muster, das den fachlichen Kern über Ports von technischen Adaptern trennt.",
-   "Falsch: Modell zur Darstellung von Architektur auf vier Detailebenen; kein Strukturmuster und keine Schichtung des Systems.",
-   "Falsch: Vorlage zur Dokumentation von Architekturen; sie schreibt keine Struktur des Systems vor."
+   "Falsch: C4 ist eine Art, Architektur in vier Zoomstufen zu zeichnen (Kontext, Container, Komponenten, Code), wie Landkarten in verschiedenen Maßstäben. Es gibt keine Struktur des Systems vor.",
+   "Falsch: arc42 ist eine Gliederungsvorlage für Architekturdokumentation, wie ein Inhaltsverzeichnis mit festen Kapiteln. Wie das System aufgebaut ist, schreibt sie nicht vor."
   ],
   "explanation": "Muster und Ansätze (Pipes und Filter, Ports and Adapters, DDD) beschreiben, wie ein System strukturiert wird. arc42, C4 und ATAM unterstützen dagegen Dokumentation, Darstellung bzw. Bewertung, geben aber keine Systemstruktur vor."
  },
@@ -6285,7 +6285,7 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Richtig: Zyklenfreie Abhängigkeiten erlauben es, Schichten von unten nach oben zu verstehen und zu testen.",
-   "Falsch: Schichten schneiden nach technischen Belangen. Ein neues Fachattribut berührt typischerweise UI, Logik und Persistenz.",
+   "Falsch: Schichten schneiden nach Technik, nicht nach Fachlichkeit. Beispiel: Ein neues Feld „Geburtsdatum“ beim Kunden betrifft Eingabemaske (Oberfläche), Prüfregeln (Logik) und Tabelle (Datenzugriff), also alle Schichten.",
    "Falsch: Schichten sind zunächst logische Strukturen. Unabhängige Skalierung erfordert getrennte Deployment-Einheiten, wie sie z. B. Microservices bieten.",
    "Richtig: Die obere Schicht kennt nur die Schnittstelle der unteren, nicht deren Realisierung. Damit ist der Austausch möglich.",
    "Falsch: Schichtung ist keine Performance-Maßnahme; das Durchreichen über mehrere Schichten kostet eher Laufzeit.",
@@ -6313,10 +6313,10 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Falsch: Strikte Schichtung erlaubt nur Abhängigkeiten nach unten und ist damit zyklenfrei. Zyklen entstehen erst durch Verstöße (Aufrufe nach oben).",
-   "Richtig: In der strikten Variante darf eine Schicht nur die direkt darunterliegende nutzen; einfache Zugriffe durchlaufen deshalb jede Schicht.",
+   "Richtig: In der strikten Variante darf eine Schicht nur die direkt darunterliegende nutzen. Will die Oberfläche nur einen Wert aus der Datenbank, läuft der Aufruf trotzdem durch jede Zwischenschicht, die oft nur weiterreicht.",
    "Falsch: Gerade die Bindung nur über definierte Schnittstellen macht den Austausch möglich. Das ist ein Vorteil, kein Nachteil der Schichtung.",
    "Falsch: Schichten sind logische Strukturen und können in einem einzigen Prozess laufen. Eine Verteilung ist eine eigene Entscheidung.",
-   "Richtig: Schichten schneiden nach technischen Belangen, nicht nach Fachlichkeit. Fachliche Änderungen sind deshalb nicht lokal."
+   "Richtig: Schichten schneiden nach Technik, nicht nach Fachlichkeit. Ein neues Feld „Geburtsdatum“ muss deshalb in Maske, Logik und Datenbank ergänzt und durch jede Schicht durchgereicht werden."
   ],
   "explanation": "Nachteile strikter Schichtung: Änderungen mit fachlichem Bezug durchlaufen alle Schichten, Zwischenschichten reichen Aufrufe oft nur durch. Schichten bleiben dennoch austauschbar, sie sind nicht zwingend getrennt deploybar und die Schichtung lässt sich mit anderen Stilen kombinieren, auch ohne zyklische Abhängigkeiten."
  },
@@ -6529,12 +6529,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Was zusammengehört, kommuniziert intern statt über Bausteingrenzen. Eine hohe Kohäsion hilft daher meist, Abhängigkeiten zwischen Bausteinen zu verringern; die Aussage ist richtig.",
-   "Bausteine müssen zusammenarbeiten, also sind Abhängigkeiten notwendig. Lose Kopplung heißt, sie auf das Nötige zu begrenzen; die Aussage ist falsch.",
-   "Abstraktion bildet zweckmäßige Verallgemeinerungen, Information Hiding verbirgt änderungswahrscheinliche Entscheidungen. Sie ergänzen sich, sind aber nicht identisch; die Aussage ist falsch.",
-   "Prinzipien sind Abwägungshilfen und keine Checkliste. Sie werden im Kontext der Anforderungen gewichtet; die Aussage ist richtig.",
-   "Ein Schichtenschnitt verteilt fachlich Zusammengehöriges auf mehrere Module. Fachliche Kohäsion erfordert einen fachlich orientierten Schnitt; die Aussage ist falsch.",
-   "Gemeinsame Annahmen über Datenformate oder Strukturen binden Bausteine aneinander, auch ohne Aufruf. Kopplung geht über Aufrufbeziehungen hinaus; die Aussage ist richtig."
+   "Was zusammengehört, liegt im selben Baustein und spricht intern miteinander statt über Bausteingrenzen. Beispiel: Liegt die gesamte Rabattlogik im Baustein „Rabatt“, braucht es keine Aufrufe zwischen drei verstreuten Rabatt-Teilen. Die Aussage ist richtig.",
+   "Ohne Abhängigkeiten könnten Bausteine nicht zusammenarbeiten. Lose Kopplung heißt: so wenig voneinander wissen wie nötig, nicht gar nichts. Signalwort: „vollständig“. Die Aussage ist falsch.",
+   "Abstraktion heißt: das Wesentliche zeigen, z. B. „Dokument speichern“. Information Hiding heißt: Entscheidungen verbergen, die sich ändern könnten, z. B. das Speicherformat. Beide arbeiten zusammen, sind aber nicht dasselbe. Die Aussage ist falsch.",
+   "Prinzipien sind Abwägungshilfen, keine Checkliste. Ein Prototyp für eine Messe braucht weniger Abstraktion als ein System, das 15 Jahre gewartet wird. Die Aussage ist richtig.",
+   "Schneidet man nach Schichten (UI, Logik, Daten), verteilt sich z. B. „Bestellung“ über alle drei. Fachlich Zusammengehöriges liegt dann gerade nicht beisammen. Die Aussage ist falsch.",
+   "Beispiel: Zwei Bausteine schreiben und lesen dieselbe CSV-Datei. Keiner ruft den anderen auf, aber ändert einer die Spaltenreihenfolge, bricht der andere. Die Aussage ist richtig."
   ],
   "explanation": "Richtig: Hohe Kohäsion senkt tendenziell Abhängigkeiten zwischen Bausteinen, Prinzipien werden anforderungsabhängig gewichtet, und Kopplung besteht auch ohne Aufrufe. Falsch: Lose Kopplung heißt nicht abhängigkeitsfrei, Abstraktion und Information Hiding sind verschiedene Prinzipien, und ein Schichtenschnitt sichert keine fachliche Kohäsion."
  },
@@ -6858,12 +6858,12 @@ const QUESTIONS = [
    4
   ],
   "optExpl": [
-   "Richtig: Sie sind der Vertrag nach außen, auf den sich Nutzer des Bausteins verlassen.",
-   "Falsch: Schnittstellen zwischen inneren Bausteinen beschreiben die Innensicht und gehören in die Whitebox.",
-   "Richtig: Auch benötigte Schnittstellen sind Teil der Außensicht, denn sie zeigen, wovon der Baustein abhängt. Das Innere bleibt trotzdem verborgen.",
-   "Falsch: Das ist ein Implementierungsdetail der Innensicht. Die Blackbox sagt, was der Baustein leistet, nicht wie.",
-   "Richtig: Sie beschreibt kurz, wofür der Baustein zuständig ist, ohne seinen Aufbau zu erklären.",
-   "Falsch: Zerlegung und Begründung gehören zur Whitebox, also zum Innenleben."
+   "Richtig: Merkfrage: Muss ein Nutzer das wissen, um den Baustein zu verwenden? Dann gehört es in die Blackbox. Die angebotenen Schnittstellen sind genau das, was Nutzer aufrufen, also ihr Vertrag.",
+   "Falsch: Merkfrage: Braucht ein Nutzer das? Nein. Wie die inneren Teile miteinander reden, ist Innenleben und gehört in die Whitebox. Bei der Kaffeemaschine wäre das die Leitung zwischen Pumpe und Heizung.",
+   "Richtig: Wer den Baustein einsetzen will, muss wissen, was er mitbringen muss, bei der Kaffeemaschine z. B. Strom und Wasser. Die benötigten Schnittstellen sind deshalb Außensicht, obwohl sie nichts über das Innere verraten.",
+   "Falsch: Algorithmen und Datenstrukturen sagen, wie der Baustein arbeitet. Der Nutzer will nur wissen, was er leistet. Das ist Innenleben und gehört in die Whitebox oder in den Code.",
+   "Richtig: Ein bis zwei Sätze, wofür der Baustein zuständig ist, z. B. „Berechnet Tarife für Kfz-Versicherungen“. Daran erkennt ein Nutzer, ob er hier richtig ist.",
+   "Falsch: Aus welchen Teilen der Baustein besteht und warum er so zerlegt wurde, ist Innenleben. Das gehört in die Whitebox."
   ],
   "explanation": "Blackbox: Verantwortung, angebotene und benötigte Schnittstellen (und Zusicherungen). Whitebox: Unterbausteine, ihr Zusammenspiel, Schnittstellen dazwischen und Begründung. Falle: benötigte Schnittstellen gehören zur Außensicht."
  },
@@ -6889,10 +6889,10 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Richtig: Das ist der Kern der Innensicht: aus welchen Bausteinen der Baustein besteht und wie sie zusammenspielen.",
-   "Falsch: Das ist Implementierungsdetail. Die Whitebox endet auf Bausteinebene; feinere Details gehören in die nächste Verfeinerung oder den Code.",
-   "Falsch: Verteilungsentscheidungen gehören in die Verteilungssicht, nicht in die Beschreibung der inneren Bausteinstruktur.",
+   "Falsch: Die Whitebox zeigt die nächste Ebene, also die Unterbausteine, nicht deren Klassen und Methoden. Bild: Ein Gebäudeplan zeigt die Räume, nicht jede Steckdose. Feinere Details kommen in die nächste Verfeinerung oder in den Code.",
+   "Falsch: Auf welchem Server etwas läuft, ist eine Verteilungsfrage und gehört in die Verteilungssicht. Die Whitebox beschreibt nur, aus welchen Bausteinen etwas besteht und wie sie zusammenspielen.",
    "Richtig: Die Schnittstellen der inneren Bausteine zeigen, wie sie zusammenarbeiten, und sind Teil der Innensicht.",
-   "Falsch: Organisatorische Zuordnungen gehören nicht in die Strukturbeschreibung des Bausteins.",
+   "Falsch: Welches Team was baut, ist Organisation, nicht Struktur. Die Whitebox beschreibt den Baustein selbst, unabhängig davon, wer ihn umsetzt.",
    "Richtig: Gründe für Zerlegung und Alternativen machen die Innensicht nachvollziehbar und überprüfbar."
   ],
   "explanation": "Whitebox: Unterbausteine, Beziehungen, wichtige Schnittstellen dazwischen und Begründung der Zerlegung. Nicht dazu: Klassen/Methoden, Verteilung auf Server, organisatorische Zuordnungen."
@@ -6945,12 +6945,12 @@ const QUESTIONS = [
    3
   ],
   "optExpl": [
-   "Falsch: Das zieht Strukturen und Änderungen des Anbieters ins eigene Modell. Ein Anti-Corruption-Layer übersetzt dagegen bewusst in das eigene Modell.",
-   "Richtig: Ein Adapter oder Anti-Corruption-Layer bündelt die Abhängigkeit an einer Stelle. Ändert der Anbieter sein API, muss nur diese Abstraktion angepasst werden.",
-   "Falsch: Mehrere bedarfsgerechte Clients verteilen die Abhängigkeit wieder über das System. Änderungen des Anbieters müssen dann an vielen Stellen nachgezogen werden.",
-   "Richtig: Timeouts begrenzen Wartezeiten, und ein Circuit Breaker stoppt Aufrufe an einen ausgefallenen Dienst. Beides verhindert, dass sich Ausfälle in das eigene System fortpflanzen.",
-   "Falsch: Sofortige, ungebremste Wiederholungen können den bereits gestörten Dienst zusätzlich überlasten und die eigenen Ressourcen binden. Retries brauchen Begrenzung und Wartezeit.",
-   "Falsch: Automatisches Verwenden der neuesten Version lässt Änderungen des Anbieters ungeplant durchschlagen. Versionen werden bewusst festgelegt und kontrolliert migriert."
+   "Falsch: Dann übernimmt man Begriffe und Strukturen des Anbieters ins eigene Fachmodell, und jede Änderung beim Anbieter zieht sich durch das eigene System. Besser ist eine Übersetzungsschicht (Anti-Corruption-Layer), wie ein Dolmetscher an der Grenze.",
+   "Richtig: Man baut eine eigene Schnittstelle in eigenen Begriffen, z. B. „Route berechnen“, und nur ein Adapter dahinter spricht mit dem fremden API. Ändert der Anbieter etwas, passt man nur den Adapter an. Auch ein Wechsel des Anbieters betrifft nur diese eine Stelle.",
+   "Falsch: Dann gibt es fünf Stellen, die direkt mit dem fremden API reden. Ändert der Anbieter etwas, muss man alle fünf anpassen. Genau diese Verteilung wollte man vermeiden.",
+   "Richtig: Ein Timeout sorgt dafür, dass man nicht ewig auf eine Antwort wartet. Der Circuit Breaker ist wie eine Sicherung: Häufen sich Fehler, werden Aufrufe sofort abgewiesen. So legt ein ausgefallener Dienst nicht das eigene System lahm.",
+   "Falsch: Wie bei einem überfüllten Laden, vor dem alle sofort wieder drängeln: Ungebremste Wiederholungen belasten den gestörten Dienst noch mehr und binden die eigenen Ressourcen. Retries brauchen eine Obergrenze und Wartezeiten.",
+   "Falsch: Wer automatisch immer die neueste Version nutzt, bekommt jede Änderung des Anbieters ungeplant ins System. Besser: eine Version bewusst festlegen und gezielt umsteigen, wenn man bereit ist. Signalwort: „Immer“."
   ],
   "explanation": "Volatile externe Dienste kapselt man zentral hinter einer eigenen Abstraktion und sichert schwankende Verfügbarkeit mit Resilienzmustern wie Timeout und Circuit Breaker. Fallen: Fremdmodell übernehmen, Abhängigkeit verteilen, ungebremste Retries, automatische Versionswechsel."
  },
@@ -7125,8 +7125,8 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Fehlgeschnittene Services sind teurer zu korrigieren als Modulgrenzen in einem Monolithen.",
-   "Eine gemeinsame Datenhaltung erlaubt ACID-Transaktionen; über Servicegrenzen hinweg ist nur eventuelle Konsistenz realistisch.",
+   "Weiß man noch nicht genau, wo die Grenzen liegen, wird man sie verschieben müssen. Im Monolithen verschiebt man dafür Code zwischen Modulen. Bei Microservices muss man Daten migrieren, Schnittstellen ändern und Deployments anpassen, das ist viel teurer.",
+   "Im Monolithen mit gemeinsamer Datenbank klappt eine Transaktion über Bestellung und Lager ganz oder gar nicht (ACID). Über Servicegrenzen hinweg ist das kaum machbar, dort sind die Daten nur „irgendwann“ konsistent.",
    "Technologieneutrale Schnittstellen erlauben eine Technologiewahl je Service.",
    "Separat deploybare Services können gezielt skaliert werden, statt das ganze System zu vervielfachen.",
    "Unabhängiges Deployment ist ein Kernnutzen von Microservices.",
@@ -7409,7 +7409,7 @@ const QUESTIONS = [
    "Falsch: Eine Architekturvorgabe wirkt nur, wenn sie im Code umgesetzt ist. Die Bausteingrenzen sollen sich in der Struktur des Quellcodes widerspiegeln.",
    "Richtig: Nur so sind Bausteingrenzen und Abhängigkeitsregeln im Code nachvollziehbar und durchsetzbar.",
    "Falsch: Bausteingrenzen lassen sich auch innerhalb eines Deployments durch Module oder Pakete umsetzen. Verteilung ist eine eigene Entscheidung.",
-   "Richtig: Eingeschränkte Sichtbarkeit verhindert, dass die Schnittstelle am Code vorbei umgangen wird.",
+   "Richtig: Beispiel: Die Klasse RoutenOptimierer wird nicht öffentlich gemacht, sondern nur die Schnittstelle RoutenPlanung. Dann kann die Auftragsverwaltung die Schnittstelle gar nicht umgehen, selbst wenn jemand es versucht.",
    "Richtig: Abhängigkeitsregeln sind im Code überprüfbar und können in den Build integriert werden.",
    "Falsch: Geregelt ist nur die Richtung Auftragsverwaltung → Routenplanung. Rückmeldungen sind z. B. über Callbacks oder Ereignisse über eine Schnittstelle möglich."
   ],
@@ -7468,7 +7468,7 @@ const QUESTIONS = [
   "optExpl": [
    "Falsch: Die Tiefe ist nicht einheitlich: Riskante oder komplexe Bausteine werden früher und tiefer verfeinert. Einheitliche Tiefe verschwendet Aufwand bei einfachen Teilen.",
    "Richtig: Der Aufwand konzentriert sich dort, wo Unsicherheit und Risiko am größten sind.",
-   "Falsch: Vertauscht. Im Kontext ist das System eine Blackbox; die erste Bausteinebene ist seine Whitebox.",
+   "Falsch: Vertauscht. Im Systemkontext sieht man das System von außen, als eine Kiste mit Nachbarn ringsherum, also als Blackbox. Erst die erste Bausteinebene öffnet die Kiste und zeigt das Innere, also die Whitebox.",
    "Falsch: Die Unterbausteine sind wieder Blackboxes und werden bei Bedarf auf der nächsten Ebene als Whitebox geöffnet.",
    "Richtig: Dieses Wechselspiel von Blackbox und Whitebox bildet die schrittweise Verfeinerung.",
    "Richtig: Abbruchkriterium ist die Umsetzbarkeit, nicht das Erreichen der Klassenebene."
@@ -8375,12 +8375,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Namensräume ordnen Namen und vermeiden Kollisionen. Sie isolieren zur Laufzeit nichts; dafür sind Prozesse, Container oder Klassenlader zuständig.",
-   "Richtig: Pakete gruppieren nur. Ob Abhängigkeiten zwischen ihnen sauber gerichtet sind, hängt vom Entwurf ab und muss gesondert geprüft werden.",
-   "Richtig: Was außerhalb nicht sichtbar ist, kann dort nicht verwendet werden. Diese Typen gehören nicht zur Schnittstelle des Pakets und dürfen sich frei ändern.",
-   "Falsch: Alles Öffentliche ist Schnittstelle und muss stabil gehalten werden. Mehr öffentliche Typen bedeuten mehr Bindung und weniger Änderungsfreiheit.",
-   "Falsch: Ein Schichtenschnitt verteilt eine fachliche Funktion über mehrere Pakete. Fachliche Kohäsion erfordert eher einen fachlichen Schnitt.",
-   "Richtig: Je kleiner der Scope, desto weniger Stellen können auf die Variable zugreifen. Das reduziert unerwünschte Abhängigkeiten."
+   "Falsch: Namensräume ordnen Namen, z. B. damit es de.shop.Kunde und de.crm.Kunde ohne Verwechslung geben kann. Zur Laufzeit trennen sie nichts. Dafür sind Prozesse, Container oder Klassenlader zuständig.",
+   "Richtig: Pakete sind nur Ordner für Code. Paket A kann Paket B nutzen und B wieder A, das ist ein Zyklus, obwohl alles ordentlich in Paketen liegt. Ob die Abhängigkeiten sauber gerichtet sind, muss man gesondert prüfen.",
+   "Richtig: Was außerhalb des Pakets nicht sichtbar ist, kann dort auch niemand benutzen. Diese Typen gehören nicht zur Schnittstelle, also kann man sie frei ändern, ohne jemanden zu treffen.",
+   "Falsch: Es ist umgekehrt. Alles Öffentliche ist Schnittstelle, und jemand kann sich darauf verlassen. Je mehr öffentlich ist, desto mehr muss man stabil halten und desto weniger Freiheit hat man bei Änderungen.",
+   "Falsch: Bei einem Schnitt nach Schichten liegt z. B. „Bestellung“ verteilt in den Paketen ui, logik und daten. Was fachlich zusammengehört, ist also gerade nicht beisammen.",
+   "Richtig: Eine Variable, die nur innerhalb einer Methode gilt, kann nur diese Methode verändern. Eine Variable, die im ganzen Programm sichtbar ist, kann jede Stelle verändern. Je kleiner der Gültigkeitsbereich, desto weniger versteckte Abhängigkeiten."
   ],
   "explanation": "Pakete und Sichtbarkeit begrenzen die Angriffsfläche für Abhängigkeiten, garantieren aber keine gute Architektur. Fallen: Namensräume als Laufzeitisolation, öffentlich gleich stabil, Schichtenpakete gleich Kohäsion."
  },
@@ -8685,12 +8685,12 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Einheitlich ist die Lösung gleichartiger Probleme, nicht die Technologie. Auch mit unterschiedlichen Technologien lässt sich ein einheitliches Konzept umsetzen.",
-   "Richtig: Die Vorgabe eines Konzepts schränkt lokale Optimierung ein. Konsistenz wird gegen die jeweils beste Einzellösung abgewogen.",
-   "Falsch: Ohne vereinbarte Konzepte entscheiden Teams unabhängig und kommen zu unterschiedlichen Lösungen. Kommunikation hilft, ersetzt aber keine explizite Vereinbarung.",
-   "Richtig: Wer ein Muster einmal verstanden hat, erkennt es im ganzen System wieder. Das senkt auch den Aufwand der Fehleranalyse.",
-   "Falsch: Konzeptionelle Integrität betrifft das System als Ganzes. Gerade zwischen Bausteinen führen uneinheitliche Lösungen zu Verwirrung.",
-   "Richtig: Das Konzept legt fest, wie ein Problem überall im System gelöst wird, etwa Fehlerbehandlung oder Anbindung externer Dienste."
+   "Falsch: Einheitlich sein muss die Art, wie gleiche Probleme gelöst werden, nicht die Technologie. Beispiel: Ein Java-Team und ein Python-Team können dasselbe Fehlerformat und dieselbe Logging-Konvention verwenden.",
+   "Richtig: Müssen alle Bausteine es gleich machen, kann ein einzelner Baustein nicht die für ihn perfekte Sonderlösung wählen. Man tauscht also etwas lokale Freiheit gegen Konsistenz im Ganzen.",
+   "Falsch: Auch Teams, die gut miteinander reden, treffen ohne Vereinbarung unterschiedliche Entscheidungen. Einheitlichkeit entsteht erst durch ausdrücklich festgelegte Konzepte. Signalwort: „von selbst“.",
+   "Richtig: Wer verstanden hat, wie ein Baustein Fehler behandelt, weiß es für alle. Neue Teammitglieder lernen schneller, und bei der Fehlersuche weiß man, wo man schauen muss.",
+   "Falsch: Konzeptionelle Integrität betrifft das ganze System, gerade zwischen Bausteinen ist Einheitlichkeit wichtig. Beispiel: Meldet jeder Baustein Fehler anders, muss jeder Nutzer drei verschiedene Fehlerformate verstehen.",
+   "Richtig: Ein Querschnittskonzept legt für das ganze System fest, wie ein wiederkehrendes Problem gelöst wird, z. B. Fehlerbehandlung, Logging oder die Anbindung externer Dienste. So entsteht Einheitlichkeit."
   ],
   "explanation": "Konzeptionelle Integrität heißt: Gleichartiges wird gleichartig gelöst, meist über Querschnittskonzepte; sie erleichtert Einarbeitung und Vorhersagbarkeit, kostet aber lokale Optimierungsfreiheit. Fallen: gleiche Technologie fordern, Einheitlichkeit entstehe von selbst, nur innerhalb von Bausteinen."
  },
@@ -9081,12 +9081,12 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Richtig: „Streng senden“ bedeutet, selbst nur vertragskonforme Nachrichten zu erzeugen. Nur so können sich Partner auf das eigene Verhalten verlassen.",
-   "Richtig: Das ist die Toleranz beim Annehmen. Sender können neue Felder ergänzen, ohne bestehende Empfänger zu brechen, was die unabhängige Evolution von Schnittstellen erleichtert.",
-   "Richtig: Das ist ein bekannter Nachteil. Weil Abweichungen ohne Fehler durchgehen, merken Sender nicht, dass sie den Vertrag verletzen, und die Abweichung verfestigt sich.",
-   "Falsch: Toleranz betrifft Unwesentliches wie unbekannte Zusatzfelder. Fehlende Pflichtangaben müssen erkannt und abgelehnt werden; stilles Auffüllen mit Standardwerten erzeugt falsche Daten.",
-   "Falsch: Das Prinzip soll gerade ermöglichen, dass Sender und Empfänger in unterschiedlichen Versionen vorliegen, solange Änderungen abwärtskompatibel erweiternd sind.",
-   "Falsch: Der Vertrag ist die Grundlage für striktes Senden und für die Frage, was als wesentlich gilt und was toleriert werden darf. Er muss weiterhin dokumentiert sein."
+   "Richtig: „Streng senden“ heißt: Was ich verschicke, hält sich genau an den Vertrag, auch wenn der Empfänger Abweichungen verzeihen würde. Nur so kann sich jeder Partner auf mich verlassen.",
+   "Richtig: Beispiel: Der Sender ergänzt in seiner Nachricht das neue Feld „lieferhinweis“. Ein toleranter Empfänger ignoriert es einfach und läuft weiter. So kann der Sender seine Schnittstelle erweitern, ohne alle Empfänger gleichzeitig anpassen zu müssen.",
+   "Richtig: Akzeptiert der Empfänger fehlerhafte Nachrichten stillschweigend, merkt der Sender nie, dass er etwas falsch macht. Der Fehler bleibt bestehen, und irgendwann verlassen sich alle darauf. Das ist ein bekannter Nachteil.",
+   "Falsch: Tolerant ist man bei Unwichtigem, z. B. unbekannten Zusatzfeldern. Fehlt aber eine Pflichtangabe wie die Lieferadresse, muss man die Nachricht ablehnen. Füllt man sie still mit einem Standardwert, geht die Lieferung an die falsche Adresse.",
+   "Falsch: Das Prinzip soll gerade ermöglichen, dass Sender und Empfänger unterschiedliche Versionen haben. Solange neue Versionen nur Felder ergänzen, kommt ein alter Empfänger mit einer neuen Nachricht zurecht. Signalwort: „stets“.",
+   "Falsch: Ohne Vertrag weiß man weder, was man streng senden muss, noch, was wichtig ist und was man tolerieren darf. Der Vertrag bleibt die Grundlage und muss dokumentiert sein."
   ],
   "explanation": "Postel’s Law: streng in dem, was man sendet, tolerant in dem, was man annimmt. Toleranz gilt nur für Unwesentliches und hat Preise (verdeckte Vertragsverstöße). Fallen: Pflichtangaben stillschweigend ergänzen, gleiche Versionen voraussetzen oder den Vertrag für entbehrlich halten."
  },
@@ -9129,12 +9129,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Dasselbe Zeitformat in allen Diensten bedeutet, Gleichartiges gleichartig zu lösen. Das ist Einheitlichkeit; es wird nichts hinter einer Schicht verborgen.",
-   "Die Fachlogik kennt nur ein eigenes Modell und nicht die Details des Anbieters. Das ist Abstraktion: Unwesentliches wird ausgeblendet, damit sich die Nutzer auf das Wesentliche konzentrieren.",
-   "Gleiche Namens- und Fehlerkonventionen über alle Schnittstellen sind Einheitlichkeit. Eine Abstraktion würde dagegen Implementierungsdetails verbergen.",
-   "Der Client nutzt eine Operation auf fachlicher Ebene und kennt die Technologie dahinter nicht. Das ist Abstraktion, keine Vereinheitlichung.",
-   "Ein gemeinsamer Konfigurationsmechanismus löst die gleichartige Aufgabe überall gleich. Das ist Einheitlichkeit, auch wenn er dem Nutzer technische Details abnehmen mag.",
-   "Hinter dem Exporter sind konkrete Formate austauschbar. Das Berichtsmodul hängt von einer Abstraktion statt von konkreten Implementierungen ab."
+   "Frag dich: Wird hier etwas versteckt oder überall gleich gemacht? Dasselbe Zeitformat in allen Diensten heißt: Gleiches wird gleich gelöst. Versteckt wird nichts, also Einheitlichkeit.",
+   "Die Fachlogik sieht nur ihr eigenes Modell „Sendung“, welcher Logistikanbieter dahintersteckt, ist ausgeblendet. Hier wird etwas versteckt, also Abstraktion.",
+   "Alle Schnittstellen benennen Dinge gleich und melden Fehler gleich. Hier wird nichts versteckt, sondern überall gleich gemacht, also Einheitlichkeit.",
+   "Der Client sagt nur „Dokument speichern“ und weiß nicht, ob dahinter eine Datenbank oder eine Datei steckt. Die Technik wird versteckt, also Abstraktion.",
+   "Falle: Der Mechanismus nimmt den Bausteinen vielleicht auch Arbeit ab. Entscheidend ist aber, dass dieselbe Aufgabe (Konfiguration laden) überall gleich gelöst wird. Also Einheitlichkeit.",
+   "Das Berichtsmodul kennt nur den „Exporter“. Ob dahinter PDF oder Excel erzeugt wird, ist versteckt und austauschbar. Also Abstraktion."
   ],
   "explanation": "Abstraktion blendet Unwesentliches aus und trennt Nutzung von konkreter Umsetzung. Einheitlichkeit löst Gleichartiges überall gleichartig. Falle: Einheitliche Mechanismen können auch Details verbergen, entscheidend ist, ob Austauschbarkeit hinter einer Schnittstelle oder Gleichartigkeit der Lösung im Vordergrund steht."
  },
