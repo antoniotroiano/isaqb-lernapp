@@ -4715,9 +4715,9 @@ const QUESTIONS = [
    2
   ],
   "optExpl": [
-   "Falsch: Zu prüfen, ob der Code Schichtregeln folgt, ist eine Konformitätsanalyse (LZ 05-03). ATAM bewertet Architekturentscheidungen gegen Qualitätsziele, nicht die Umsetzung gegen den Entwurf.",
+   "Falsch: Zu prüfen, ob der Code den Schichtregeln folgt, ist eine Konformitätsprüfung (LZ 05-03), z. B. mit einem Architekturtest im Build. ATAM fragt dagegen, ob die Entscheidungen zu den Qualitätszielen passen, und braucht dafür gar keinen Code.",
    "Falsch: Kopplung und Komplexität werkzeuggestützt zu messen sind quantitative Metrik-Analysen. ATAM ist dagegen eine moderierte Workshop-Methode und braucht nicht einmal Code.",
-   "Richtig: ATAM spielt priorisierte Qualitätsszenarien gegen die Architekturentscheidungen durch, überwiegend qualitativ im Workshop. Es macht Trade-offs, Sensitivitätspunkte und Risiken explizit – daher auch der Name.",
+   "Richtig: ATAM ist ein Workshop, kein Messwerkzeug. Beispiel: Man nimmt das Szenario „Fällt ein Server aus, läuft der Shop nach 30 s weiter“ und prüft gemeinsam, ob die gewählte Architektur das schafft und was es kostet. Dabei werden Zielkonflikte (Trade-offs), empfindliche Stellen (Sensitivitätspunkte) und Risiken sichtbar. Daher der Name: Architecture Tradeoff Analysis Method.",
    "Falsch: Alternativen nach Kosten und Nutzen in Geldwerten zu bewerten beschreibt eine Kosten-Nutzen-Analyse wie CBAM, die auf ATAM aufbauen kann. ATAM selbst fragt nach der Wirkung auf die Qualitätsziele."
   ],
   "explanation": "ATAM ist eine szenariobasierte, überwiegend qualitative Bewertungsmethode, die Trade-offs, Sensitivitätspunkte und Risiken explizit macht (R3). Fallen: Kosten-Nutzen-Bewertung (CBAM), Metrik-Messung und Konformitätsprüfung im Code sind andere Verfahren."
@@ -4909,9 +4909,9 @@ const QUESTIONS = [
   ],
   "optExpl": [
    "Falsch: Metriken wie Kopplung oder Komplexität können in ein Review einfließen, das Urteil entsteht aber durch Experteneinschätzung. Ein Walkthrough bleibt daher ein qualitatives Verfahren.",
-   "Falsch: Beim Walkthrough führt der Autor selbst durch den Entwurf und erläutert ihn. Er ist weniger formal als eine Inspektion, die feste Rollen, Checklisten und einen unabhängigen Moderator vorsieht.",
+   "Falsch: Beim Walkthrough führt der Autor selbst durch den Entwurf, wie bei einer Stadtführung. Eine Inspektion ist dagegen wie die TÜV-Prüfung: feste Rollen, Checklisten und ein unabhängiger Moderator.",
    "Falsch: Ein Walkthrough ist ein manuelles Verfahren, bei dem Menschen den Entwurf gemeinsam durchgehen. Werkzeuggestützte statische Analysen prüfen dagegen Code oder Modelle automatisch auf Regeln.",
-   "Richtig: Fachleute gehen Entwurf und Modelle gemeinsam durch und beurteilen sie anhand der Qualitätsziele. Das ist qualitativ und schon vor der Implementierung möglich, wenn Korrekturen noch günstig sind."
+   "Richtig: Bild Stadtführung: Der Autor führt die Kollegen durch seinen Entwurf und erklärt ihn, die anderen fragen nach und bringen ihre Erfahrung ein. Das Urteil kommt aus Einschätzungen, nicht aus Messwerten, ist also qualitativ. Und es geht schon, bevor eine Zeile Code existiert, wenn Korrekturen noch billig sind."
   ],
   "explanation": "Ein Walkthrough ist eine qualitative, expertengestützte Durchsicht, bei der der Autor durch den Entwurf führt; er ist schon vor der Implementierung möglich. Fallen: Einfließende Metriken machen ihn nicht quantitativ, er ist weniger formal als eine moderierte Inspektion und er ist keine automatische Werkzeugprüfung."
  },
@@ -5024,10 +5024,10 @@ const QUESTIONS = [
    5
   ],
   "optExpl": [
-   "Falsch: Eine Bewertung zeigt Risiken auf, sie beweist nichts. Sie prüft Entscheidungen gegen Szenarien auf dem Papier; ob die Qualitätsziele tatsächlich erreicht werden, zeigt sich endgültig erst in Messung und Betrieb.",
+   "Falsch: Bild Gesundheitscheck: Der Arzt kann Risiken erkennen, z. B. hohen Blutdruck, aber nicht beweisen, dass man nie krank wird. Genauso zeigt eine Architekturbewertung Risiken auf dem Papier. Ob die Qualitätsziele wirklich erreicht werden, zeigt sich erst in Messung und Betrieb.",
    "Richtig: Eine Bewertung benennt Entscheidungen, die die Erreichung von Anforderungen gefährden, als Risiken. So wird sichtbar, wo gehandelt werden muss.",
    "Falsch: Das Bewertungsteam bewertet und gibt Empfehlungen. Den Entwurf verantworten weiterhin die Architekt:innen des Systems – eine fertige Zielarchitektur zu liefern ist nicht Aufgabe der Bewertung.",
-   "Falsch: Bewertungen sind überwiegend qualitativ und messen die Architektur gegen die eigenen Qualitätsziele. Eine einzelne Gesamtnote würde die konkreten Risiken verdecken und wäre zwischen Systemen ohnehin nicht vergleichbar.",
+   "Falsch: Eine Note wie „7 von 10“ sagt nicht, was zu tun ist. Wichtig sind die konkreten Risiken und Zielkonflikte, gemessen an den eigenen Qualitätszielen. Bild Gesundheitscheck: Statt „Sie sind zu 70 % gesund“ will man wissen, was genau nicht stimmt.",
    "Richtig: Entscheidungen verbessern oft eine Qualität zulasten einer anderen. Eine Bewertung macht solche Abwägungen sichtbar und damit diskutierbar.",
    "Richtig: Aus den gefundenen Risiken leiten sich priorisierte Empfehlungen ab, was zuerst angegangen werden sollte. So wird die Bewertung zur Grundlage konkreter Verbesserungen statt zu einem reinen Befund."
   ],
@@ -5072,12 +5072,12 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Penetrationstests beruhen auf der Einschätzung von Fachleuten, die Angriffe versuchen. Es entsteht eine Bewertung von Schwachstellen und keine laufend gemessene Kennzahl, deshalb gilt das Vorgehen als qualitativ.",
-   "Interviews und Umfragen sammeln Einschätzungen und Erfahrungswissen von Beteiligten. Das Ergebnis ist eine Bewertung und keine gezählte oder gemessene Zahl, also qualitativ.",
-   "Die Änderungshäufigkeit je Komponente lässt sich aus der Revisionshistorie zählen. Das ist eine gemessene Kennzahl und damit quantitativ.",
-   "Fehlermeldungen je Komponente werden im Ticketsystem gezählt. Das ist eine messbare Kennzahl und damit quantitativ; sie zeigt Problemschwerpunkte.",
-   "Bei der szenariobasierten Analyse wird im Workshop eingeschätzt, ob die Architektur das Szenario erfüllt. Messgrößen wie „unter 2 s“ ändern daran nichts: Es wird bewertet, nicht gemessen. Quantitativ wäre erst ein Lasttest.",
-   "Fan-in und Fan-out zählen die ein- und ausgehenden Abhängigkeiten je Baustein. Das ist eine berechnete Kennzahl (Kopplungsmetrik) und damit quantitativ."
+   "Merkfrage: Kommt am Ende eine gemessene oder gezählte Zahl heraus (quantitativ) oder eine Einschätzung von Menschen (qualitativ)? Falle: Ein Penetrationstest klingt technisch, aber Fachleute probieren Angriffe aus und beurteilen die Schwachstellen. Es entsteht ein Urteil, keine laufend gemessene Kennzahl. Also qualitativ.",
+   "Interviews sammeln, was Menschen wissen und denken. Heraus kommt eine Einschätzung, keine gezählte Zahl. Also qualitativ.",
+   "Wie oft eine Komponente geändert wurde, zählt man direkt aus der Revisionshistorie, z. B. „Komponente A: 140 Commits im letzten Jahr“. Eine gezählte Zahl, also quantitativ.",
+   "Wie viele Fehler pro Komponente gemeldet wurden, zählt man im Ticketsystem. Eine gezählte Zahl, also quantitativ.",
+   "Falle: Das Szenario enthält eine Zahl („unter 2 s“), aber im Workshop wird nur eingeschätzt, ob die Architektur das schaffen würde. Gemessen wird nichts. Also qualitativ. Quantitativ wäre erst ein Lasttest, der die 2 s wirklich misst.",
+   "Fan-in und Fan-out zählt ein Werkzeug direkt im Code, z. B. „Baustein B hat 12 eingehende und 3 ausgehende Abhängigkeiten“. Gezählte Zahlen, also quantitativ."
   ],
   "explanation": "Qualitativ sind Penetrationstests durch Fachleute, Interviews zu Schwachstellen und szenariobasierte Bewertungen; Letztere bleiben qualitativ, auch wenn die Szenarien Messgrößen wie „unter 2 s“ enthalten. Quantitativ sind gezählte oder gemessene Kennzahlen: Änderungsraten aus der Revisionshistorie, Fehlerzahlen aus dem Ticketsystem und Kopplungsgrade je Baustein. Falle: Zahlen im Szenario machen das Verfahren nicht quantitativ."
  },
@@ -5809,11 +5809,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die Umfrage erfasst Meinungen der Nutzer:innen zur Bedienbarkeit. Auch wenn die Antworten als Zahlen von 1 bis 5 vorliegen, misst sie nicht das System, deshalb ist sie qualitativ und nicht quantitativ.",
-   "Lines of Code und zyklomatische Komplexität sind Metriken, die sich am Code direkt messen lassen. Es sind Messwerte statt Einschätzungen, deshalb ist die Methode quantitativ.",
-   "Antwortzeiten unter Last sind konkrete Messwerte des Systems. Es wird gemessen und nicht eingeschätzt, daher ist die Methode quantitativ.",
-   "Das Expertengespräch liefert Einschätzungen zu Risiken statt Messwerte. Es beruht auf Erfahrung und Urteil, deshalb ist die Methode qualitativ.",
-   "Zyklische Abhängigkeiten lassen sich per Werkzeug zählen und ergeben eine Kennzahl. Das ist eine Messung und keine Einschätzung, deshalb ist die Methode quantitativ."
+   "Merkfrage: Wird das System gemessen (quantitativ), oder werden Menschen nach ihrer Meinung gefragt (qualitativ)? Falle: Die Antworten sind Zahlen von 1 bis 5, aber sie geben wieder, was Nutzer empfinden. Gemessen wird das System dabei nicht. Also qualitativ.",
+   "Lines of Code und zyklomatische Komplexität rechnet ein Werkzeug direkt aus dem Code aus. Das sind Messwerte, also quantitativ.",
+   "Im Lasttest misst man, wie lange das System wirklich braucht, z. B. 1,4 s bei 500 Nutzern. Ein Messwert, also quantitativ.",
+   "Im Expertengespräch schätzen Fachleute Risiken aus ihrer Erfahrung ein. Eine Einschätzung, kein Messwert. Also qualitativ.",
+   "Ein Werkzeug zählt die Zyklen im Code, z. B. „7 Zyklen zwischen Paketen“. Eine gezählte Zahl, also quantitativ."
   ],
   "explanation": "Quantitativ sind Messungen und Metriken: Antwortzeiten unter Last, Lines of Code und zyklomatische Komplexität sowie gezählte zyklische Abhängigkeiten. Qualitativ sind Einschätzungen wie das Expertengespräch zu Risiken. Falle: Die Nutzerumfrage bleibt qualitativ, auch wenn die Antworten als Zahlen auf einer Skala von 1 bis 5 erfasst werden – sie misst Meinungen, nicht das System."
  },
@@ -5856,8 +5856,8 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Die statische Analyse vergleicht die tatsächlichen Abhängigkeiten im Code mit den Schichtregeln. So werden Verstöße gegen die Architekturentscheidungen sichtbar, deshalb deckt sie Abweichungen auf.",
-   "Lasttests prüfen Verhalten und Performance des Gesamtsystems, nicht die Struktur. Sie können bestehen, obwohl verbotene Abhängigkeiten existieren, deshalb sind sie dafür ungeeignet.",
+   "Merkfrage: Vergleicht der Ansatz die Struktur des Codes mit den Entscheidungen? Nur dann findet er Abweichungen. Die statische Analyse vergleicht die tatsächlichen Abhängigkeiten mit den Schichtregeln und findet z. B. „Oberfläche greift direkt auf die Datenbank zu“. Also deckt sie Abweichungen auf.",
+   "Falle: Lasttests sind wichtig, prüfen aber, wie schnell das System läuft, nicht wie es aufgebaut ist. Ein System mit verbotenen Abhängigkeiten kann trotzdem schnell sein. Also dafür ungeeignet.",
    "Eine höhere Unit-Test-Abdeckung zeigt, wie viel Code getestet wird, nicht ob er die Architekturentscheidungen einhält. Tests können grün sein trotz verbotener Abhängigkeiten, deshalb ist sie dafür ungeeignet.",
    "Akzeptanztests prüfen, ob die Fachlichkeit erfüllt ist, nicht die Konformität zur Architektur. Sie bleiben bei Strukturverstößen oft grün, deshalb sind sie dafür ungeeignet.",
    "Im Code-Review lässt sich gezielt prüfen, ob die in ADRs festgehaltenen Entscheidungen umgesetzt wurden. Abweichungen fallen so auf, deshalb deckt der Ansatz sie auf.",
@@ -9637,11 +9637,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Gezählt werden die Bausteine, die diesen Baustein nutzen, also eingehende Abhängigkeiten. Das ist Fan-in, nicht Fan-out, das die selbst benötigten Bausteine zählt.",
-   "Gezählt werden die Bausteine, die dieser Baustein selbst braucht, also ausgehende Abhängigkeiten. Das ist Fan-out, nicht Fan-in, das die Nutzer des Bausteins zählt.",
-   "Ein hoher Fan-in heißt, dass viele Bausteine vom betrachteten abhängen. Änderungen wirken sich auf alle aus und sind riskant. Beim Fan-out ginge es dagegen um die eigenen Abhängigkeiten.",
-   "Ein hoher Fan-out heißt, dass der Baustein viele andere braucht und daher viel über sie wissen muss. Das betrifft die eigenen ausgehenden Abhängigkeiten, nicht die Nutzer wie beim Fan-in.",
-   "Afferente Kopplung zählt die eingehenden Abhängigkeiten, also die Nutzer des Bausteins. Das ist Fan-in; die efferente Kopplung entspräche dem Fan-out."
+   "Eselsbrücke: Fan-in heißt „hinein“, wie Fans, die zu einem Star strömen. Gezählt wird, wie viele andere diesen Baustein nutzen. Also Fan-in (entspricht afferent, „ankommend“).",
+   "Fan-out heißt „hinaus“. Gezählt wird, wie viele andere dieser Baustein selbst braucht. Also Fan-out (entspricht efferent, „Exit“).",
+   "Viele nutzen den Baustein, also hoher Fan-in. Bild: Ein Star mit vielen Fans kann nicht einfach seinen Stil ändern, ohne viele zu enttäuschen. Änderungen sind deshalb riskant.",
+   "Der Baustein braucht viele andere und muss deshalb viel über sie wissen. Das sind seine eigenen ausgehenden Abhängigkeiten, also Fan-out.",
+   "Afferent heißt ankommend, gemeint sind also die Nutzer des Bausteins. Das ist dasselbe wie Fan-in. Efferent entspricht dem Fan-out."
   ],
   "explanation": "Fan-in (afferent) zählt, wie viele Bausteine einen Baustein nutzen; Änderungen daran sind riskant. Fan-out (efferent) zählt, wie viele Bausteine er selbst braucht; ein hoher Wert bedeutet viel nötiges Wissen über andere."
  },
@@ -9680,11 +9680,11 @@ const QUESTIONS = [
    }
   ],
   "rowExpl": [
-   "Beim Walkthrough führt der Autor die Beteiligten in einer gemeinsamen Sitzung durch das Material und moderiert selbst. Bei der Inspektion leitet dagegen ein unabhängiger Moderator.",
-   "Individuelle Vorbereitung, Protokoll und unabhängige Moderation sind Kennzeichen des formalen Vorgehens. Das ist die Inspektion, nicht der lockerere Walkthrough.",
-   "Der Walkthrough ist weniger formal und eignet sich für frühe Machbarkeitsfragen und Wissenstransfer. Die streng formale Inspektion wird dafür nicht gebraucht.",
-   "Die Inspektion ist die am stärksten formalisierte Form und deshalb für besonders kritische Situationen gedacht. Der Walkthrough ist dafür zu informell.",
-   "Bei der Inspektion hört der Autor zu und erklärt, während ein unabhängiger Moderator die Sitzung leitet. Beim Walkthrough moderiert der Autor dagegen selbst."
+   "Bild: Ein Walkthrough ist wie eine Stadtführung, bei der der Autor die Gruppe selbst durch sein Material führt und erklärt. Eine Inspektion ist wie die TÜV-Prüfung: feste Abläufe, Protokoll und ein unabhängiger Prüfer, der leitet. Hier moderiert der Autor selbst, also Walkthrough.",
+   "Jeder bereitet sich einzeln vor, es gibt ein Protokoll und einen unabhängigen Moderator. Das ist das strenge TÜV-Verfahren, also Inspektion.",
+   "Für frühe Fragen und um Wissen zu teilen, reicht die lockere Stadtführung: Der Autor erklärt, die anderen fragen nach. Also Walkthrough.",
+   "Bei besonders kritischen Dingen will man das strengste Verfahren, wie beim TÜV. Das ist die Inspektion.",
+   "Der Autor erklärt nur auf Nachfrage, geleitet wird von einem unabhängigen Moderator. Bei der Stadtführung (Walkthrough) würde der Autor selbst führen. Also Inspektion."
   ],
   "explanation": "Ein Walkthrough ist ein gemeinsames Durchgehen in einer Sitzung, der Autor moderiert; geeignet für frühe Machbarkeit und Wissenstransfer. Eine Inspektion ist am stärksten formalisiert, mit individueller Vorbereitung, Protokoll und unabhängigem Moderator."
  },

@@ -3626,9 +3626,9 @@ const QUESTIONS_EN = {
    2
   ],
   "optExpl": [
-   "Wrong: Checking whether code follows layering rules is a conformance analysis (LG 05-03). ATAM evaluates architecture decisions against quality goals, not the implementation against the design.",
+   "Wrong: Checking whether the code follows the layering rules is a conformance check (LZ 05-03), e.g. with an architecture test in the build. ATAM, by contrast, asks whether the decisions fit the quality goals, and it does not even need code for that.",
    "Wrong: Measuring coupling and complexity with tool support is a quantitative metrics analysis. ATAM, in contrast, is a moderated workshop method and does not even need code.",
-   "Correct: ATAM plays prioritised quality scenarios through against the architecture decisions, mostly qualitatively in a workshop. It makes trade-offs, sensitivity points and risks explicit – hence its name.",
+   "Correct: ATAM is a workshop, not a measuring tool. Example: you take the scenario “if a server fails, the shop keeps running after 30 s” and check together whether the chosen architecture achieves this and what it costs. Trade-offs, sensitive spots (sensitivity points) and risks become visible. Hence the name: Architecture Tradeoff Analysis Method.",
    "Wrong: Rating alternatives by costs and benefits in monetary terms describes a cost-benefit analysis such as CBAM, which can build on ATAM. ATAM itself asks about the impact on quality goals."
   ],
   "explanation": "ATAM is a scenario-based, mostly qualitative evaluation method that makes trade-offs, sensitivity points and risks explicit (R3). Traps: cost-benefit evaluation (CBAM), metrics measurement and conformance checking of code are different techniques."
@@ -3785,9 +3785,9 @@ const QUESTIONS_EN = {
   ],
   "optExpl": [
    "Wrong: Metrics such as coupling or complexity can feed into a review, but the judgement results from expert assessment. A walkthrough therefore remains a qualitative method.",
-   "Wrong: In a walkthrough the author guides others through the design and explains it. It is less formal than an inspection, which has fixed roles, checklists and an independent moderator.",
+   "Wrong: In a walkthrough, the author leads through the design themselves, like on a city tour. An inspection, by contrast, is like a vehicle safety inspection: fixed roles, checklists and an independent moderator.",
    "Wrong: A walkthrough is a manual method in which people go through the design together. Tool-supported static analyses, by contrast, automatically check code or models against rules.",
-   "Correct: Experts go through the design and models together and assess them against the quality goals. This is qualitative and possible before implementation, when corrections are still cheap."
+   "Correct: Picture a city tour: the author guides colleagues through their design and explains it; the others ask questions and contribute their experience. The judgement comes from assessments, not measurements, so it is qualitative. And it is possible before a single line of code exists, when corrections are still cheap."
   ],
   "explanation": "A walkthrough is a qualitative, expert-based review in which the author guides through the design; it is possible before implementation. Traps: metrics feeding into it do not make it quantitative, it is less formal than a moderated inspection, and it is not an automatic tool check."
  },
@@ -3880,10 +3880,10 @@ const QUESTIONS_EN = {
    5
   ],
   "optExpl": [
-   "Wrong: An evaluation reveals risks; it proves nothing. It checks decisions against scenarios on paper; whether the quality goals are actually met only becomes definitive through measurement and operation.",
+   "Wrong: Picture a health check: the doctor can spot risks, e.g. high blood pressure, but cannot prove that you will never get ill. In the same way, an architecture evaluation shows risks on paper. Whether the quality goals are really achieved only shows in measurement and operation.",
    "Correct: An evaluation names decisions that endanger meeting requirements as risks. This makes visible where action is needed.",
    "Wrong: The evaluation team assesses and makes recommendations. Responsibility for the design remains with the system's architects – delivering a finished target architecture is not the job of an evaluation.",
-   "Wrong: Evaluations are mainly qualitative and measure the architecture against its own quality goals. A single overall grade would hide the concrete risks and would not be comparable between systems anyway.",
+   "Wrong: A grade such as “7 out of 10” does not say what to do. What matters are the concrete risks and trade-offs, measured against your own quality goals. Picture a health check: instead of “you are 70% healthy”, you want to know what exactly is wrong.",
    "Correct: Decisions often improve one quality at the expense of another. An evaluation makes such trade-offs visible and thereby discussable.",
    "Correct: Prioritised recommendations on what to tackle first are derived from the risks found. This turns the evaluation into the basis for concrete improvements rather than a mere finding."
   ],
@@ -3904,12 +3904,12 @@ const QUESTIONS_EN = {
    "Degree of incoming and outgoing dependencies per building block"
   ],
   "rowExpl": [
-   "Penetration tests rely on the judgement of experts who attempt attacks. The result is an assessment of weaknesses, not a continuously measured figure, so the approach counts as qualitative.",
-   "Interviews and surveys collect assessments and experience from stakeholders. The result is an evaluation and not a counted or measured number, so qualitative.",
-   "The change frequency per component can be counted from the revision history. That is a measured figure and therefore quantitative.",
-   "Defect reports per component are counted in the ticket system. That is a measurable figure and therefore quantitative; it shows problem hot spots.",
-   "In scenario-based analysis, a workshop judges whether the architecture satisfies the scenario. Measures such as “under 2 s” change nothing: it is assessed, not measured. Only a load test would be quantitative.",
-   "Fan-in and fan-out count the incoming and outgoing dependencies per building block. That is a computed figure (coupling metric) and therefore quantitative."
+   "Test question: is the result a measured or counted number (quantitative) or an assessment by people (qualitative)? Trap: a penetration test sounds technical, but experts try out attacks and judge the weaknesses. The result is a judgement, not a continuously measured metric. So it is qualitative.",
+   "Interviews collect what people know and think. The result is an assessment, not a counted number. So it is qualitative.",
+   "How often a component was changed is counted directly from the revision history, e.g. “component A: 140 commits last year”. A counted number, so it is quantitative.",
+   "How many defects were reported per component is counted in the ticket system. A counted number, so it is quantitative.",
+   "Trap: the scenario contains a number (“under 2 s”), but the workshop only assesses whether the architecture would achieve it. Nothing is measured. So it is qualitative. Only a load test that actually measures the 2 s would be quantitative.",
+   "A tool counts fan-in and fan-out directly in the code, e.g. “building block B has 12 incoming and 3 outgoing dependencies”. Counted numbers, so it is quantitative."
   ],
   "explanation": "Qualitative are penetration tests by experts, interviews about weak spots and scenario-based evaluations; the latter remain qualitative even if the scenarios contain measures such as \"under 2 s\". Quantitative are counted or measured metrics: change rates from version history, defect counts from the ticket system and coupling degrees per building block. Trap: numbers in a scenario do not make the method quantitative."
  },
@@ -4384,11 +4384,11 @@ const QUESTIONS_EN = {
    "Counting cyclic dependencies with an analysis tool."
   ],
   "rowExpl": [
-   "The survey captures users' opinions on usability. Even though answers are recorded as numbers from 1 to 5, it does not measure the system, so it is qualitative rather than quantitative.",
-   "Lines of code and cyclomatic complexity are metrics measured directly on the code. They are measurements rather than assessments, so the method is quantitative.",
-   "Response times under load are concrete measurements of the system. They are measured, not estimated, so the method is quantitative.",
-   "The expert discussion yields assessments of risks rather than measurements. It relies on experience and judgment, so the method is qualitative.",
-   "Cyclic dependencies can be counted by a tool and yield a figure. That is a measurement, not an assessment, so the method is quantitative."
+   "Test question: is the system measured (quantitative), or are people asked for their opinion (qualitative)? Trap: the answers are numbers from 1 to 5, but they reflect what users feel. The system itself is not measured. So it is qualitative.",
+   "A tool calculates lines of code and cyclomatic complexity directly from the code. These are measured values, so it is quantitative.",
+   "A load test measures how long the system really takes, e.g. 1.4 s with 500 users. A measured value, so it is quantitative.",
+   "In an expert discussion, specialists assess risks from their experience. An assessment, not a measured value. So it is qualitative.",
+   "A tool counts the cycles in the code, e.g. “7 cycles between packages”. A counted number, so it is quantitative."
   ],
   "explanation": "Quantitative means measurements and metrics: response times under load, lines of code and cyclomatic complexity, and counted cyclic dependencies. Qualitative means assessments such as the expert discussion on risks. Trap: the user survey remains qualitative even though answers are recorded as numbers on a 1-to-5 scale – it measures opinions, not the system."
  },
@@ -4407,8 +4407,8 @@ const QUESTIONS_EN = {
    "An architecture test in the build that reports forbidden package access."
   ],
   "rowExpl": [
-   "Static analysis compares the actual dependencies in the code with the layering rules. This makes violations of the architecture decisions visible, so it reveals deviations.",
-   "Load tests check behaviour and performance of the overall system, not its structure. They can pass even though forbidden dependencies exist, so they are unsuitable for this.",
+   "Test question: does the approach compare the structure of the code with the decisions? Only then does it find deviations. Static analysis compares the actual dependencies with the layering rules and finds, for example, “UI accesses the database directly”. So it uncovers deviations.",
+   "Trap: load tests are important, but they check how fast the system runs, not how it is structured. A system with forbidden dependencies can still be fast. So it is unsuitable for this.",
    "Higher unit test coverage shows how much code is tested, not whether it follows the architecture decisions. Tests can pass despite forbidden dependencies, so it is unsuitable for this.",
    "Acceptance tests check whether the business requirements are met, not conformance to the architecture. They often stay green despite structural violations, so they are unsuitable for this.",
    "A code review can specifically check whether the decisions recorded in ADRs were implemented. Deviations are noticed this way, so the approach reveals them.",
@@ -7139,11 +7139,11 @@ const QUESTIONS_EN = {
    "This corresponds to afferent coupling."
   ],
   "rowExpl": [
-   "This counts the building blocks that use this one, that is, incoming dependencies. That is fan-in, not fan-out, which counts the blocks it needs itself.",
-   "This counts the building blocks this one needs itself, that is, outgoing dependencies. That is fan-out, not fan-in, which counts the users of the block.",
-   "A high fan-in means many building blocks depend on the one in question. Changes affect all of them and are risky. Fan-out, by contrast, concerns its own dependencies.",
-   "A high fan-out means the building block needs many others and therefore must know a lot about them. This concerns its own outgoing dependencies, not its users as with fan-in.",
-   "Afferent coupling counts incoming dependencies, i.e. the users of the building block. That is fan-in; efferent coupling would correspond to fan-out."
+   "Memory aid: fan-in means “in”, like fans streaming towards a star. It counts how many others use this building block. So it is fan-in (corresponds to afferent, “arriving”).",
+   "Fan-out means “out”. It counts how many others this building block itself needs. So it is fan-out (corresponds to efferent, “exit”).",
+   "Many use the building block, so fan-in is high. Picture a star with many fans: they cannot simply change their style without disappointing many. That is why changes are risky.",
+   "The building block needs many others and therefore has to know a lot about them. These are its own outgoing dependencies, so it is fan-out.",
+   "Afferent means arriving, i.e. the users of the building block. That is the same as fan-in. Efferent corresponds to fan-out."
   ],
   "explanation": "Fan-in (afferent) counts how many building blocks use a building block; changes to it are risky. Fan-out (efferent) counts how many building blocks it needs itself; a high value means a lot of required knowledge about others."
  },
@@ -7161,11 +7161,11 @@ const QUESTIONS_EN = {
    "The author listens and explains; an independent moderator leads."
   ],
   "rowExpl": [
-   "In a walkthrough the author guides the participants through the material in a joint session and moderates it personally. In an inspection, an independent moderator leads instead.",
-   "Individual preparation, minutes and independent moderation are hallmarks of the formal approach. That is the inspection, not the looser walkthrough.",
-   "The walkthrough is less formal and suits early feasibility questions and knowledge transfer. The strictly formal inspection is not needed for that.",
-   "The inspection is the most formalised form and is therefore intended for particularly critical situations. A walkthrough is too informal for that.",
-   "In an inspection the author listens and explains while an independent moderator leads the session. In a walkthrough, by contrast, the author moderates personally."
+   "Picture this: a walkthrough is like a city tour where the author guides the group through their material and explains it. An inspection is like a vehicle safety inspection: fixed procedures, minutes and an independent inspector who leads. Here the author moderates, so it is a walkthrough.",
+   "Everyone prepares individually, there are minutes and an independent moderator. That is the strict inspection procedure, so it is an inspection.",
+   "For early questions and sharing knowledge, the relaxed city tour is enough: the author explains, the others ask. So it is a walkthrough.",
+   "For particularly critical matters you want the strictest procedure, like a safety inspection. That is the inspection.",
+   "The author only explains when asked; an independent moderator leads. In a city tour (walkthrough), the author would lead. So it is an inspection."
   ],
   "explanation": "A walkthrough is a joint walk-through in one session, moderated by the author; suited for early feasibility and knowledge transfer. An inspection is the most formal, with individual preparation, minutes and an independent moderator."
  },
