@@ -1,6 +1,8 @@
 "use strict";
 /* Referenz der Prüfungssimulation: Länge und Dauer der offiziellen Beispielprüfung (nicht fest verdrahtet). */
-const EXAM_BASE_N = (typeof MOCKEXAM!=="undefined" && MOCKEXAM.questions && MOCKEXAM.questions.length) || 38;
+// Echte CPSA-F-Prüfung laut iSAQB: ca. 40 Fragen in 75 Minuten (die offizielle Beispielprüfung hat 38).
+const EXAM_REAL_N = 40;
+const EXAM_BASE_N = EXAM_REAL_N;
 const EXAM_BASE_MIN = (typeof MOCKEXAM!=="undefined" && MOCKEXAM.durationMin) || 75;
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -223,7 +225,12 @@ function startMockExam(){
 function drawOriginalMix(){
   const quota={};
   MOCKEXAM.questions.forEach(m=>{ const key=m.chapter+(m.type==="k"?"k":"o"); quota[key]=(quota[key]||0)+1; });
-  const want=MOCKEXAM.questions.length;
+  // Verteilung der Beispielprüfung (38) auf die echte Prüfungslänge (40) hochrechnen (größter Rest)
+  const want=EXAM_REAL_N, base=MOCKEXAM.questions.length;
+  const keys=Object.keys(quota), raw={};
+  keys.forEach(k=>{ raw[k]=quota[k]*want/base; quota[k]=Math.floor(raw[k]); });
+  let rest=want-keys.reduce((a,k)=>a+quota[k],0);
+  keys.slice().sort((a,b)=>(raw[b]-Math.floor(raw[b]))-(raw[a]-Math.floor(raw[a]))).forEach(k=>{ if(rest>0){ quota[k]++; rest--; } });
   const recent=new Set(store.recent||[]);
   const pool=QUESTIONS.filter(q=>q.r!=="R3");
   const picked=[], used=new Set();
