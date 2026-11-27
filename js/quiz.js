@@ -86,9 +86,48 @@ function buildChapterChips(){
     box.appendChild(el);
   });
 }
+/* ---- Lernziele & Fehlerfragen ---- */
+function lzId(q){ return q && q.lz ? String(q.lz).replace(/^LZ\s*/,"") : ""; }
+function lzChapter(id){ return +String(id).slice(0,2); }
+/* Kurzname eines Lernziels: Concept-Map-Name, sonst Titel aus dem Lernstoff */
+function lzShort(id){
+  const cm=(typeof CMAP!=="undefined" && CMAP.lz) ? CMAP.lz[id] : null;
+  if(cm) return LE(cm,"name");
+  const chs=(typeof REFERENCE!=="undefined" && REFERENCE.chapters) || [];
+  const ch=chs.find(c=>c.num===lzChapter(id));
+  const e=ch && ch.lzs.find(x=>x.lz===id);
+  return e ? LE(e,"title") : "";
+}
+/* Fehlerfrage: schon einmal falsch beantwortet und noch nicht „sicher“ (3× in Folge richtig) */
+function isWeak(id){ const s=store.stats[id]; return !!s && (s.wrong||0)>0 && (s.streak||0)<3; }
+function syncOptionChips(){
+  const set=(id,on)=>{ const el=$("#"+id); if(el) el.classList.toggle("active",!!on); };
+  set("onlyBookmarks",ui.onlyBookmarks); set("onlyWeak",ui.onlyWeak);
+  $$("#rChips .chip").forEach(c=>c.classList.toggle("active", ui.rlevels.has(c.dataset.r)));
+}
+/* Lernziel-Chips für die gewählten Kapitel (Zahl = Fragen bei aktueller Relevanz-Auswahl) */
+function buildLzChips(){
+  const box=$("#lzChips"); if(!box) return;
+  const counts={};
+  QUESTIONS.forEach(q=>{ if(!ui.chapters.has(q.chapter) || !ui.rlevels.has(q.r)) return; const id=lzId(q); if(id) counts[id]=(counts[id]||0)+1; });
+  const ids=Object.keys(counts).sort();
+  Array.from(ui.lzs).forEach(id=>{ if(!counts[id]) ui.lzs.delete(id); });   // Auswahl außerhalb der gewählten Kapitel verwerfen
+  box.innerHTML="";
+  ids.forEach(id=>{
+    const el=document.createElement("span");
+    el.className="chip lzchip"+(ui.lzs.has(id)?" active":"");
+    el.innerHTML="<b>"+id+"</b> "+escapeHtml(lzShort(id))+" <span class='lzn'>"+counts[id]+"</span>";
+    el.onclick=()=>{ if(ui.lzs.has(id)) ui.lzs.delete(id); else ui.lzs.add(id); updatePool(); };
+    box.appendChild(el);
+  });
+  if(!ids.length) box.innerHTML="<p class='hint' style='margin:0'>"+T("Keine Lernziele für diese Auswahl.","No learning goals for this selection.")+"</p>";
+  const lc=$("#lzCount"); if(lc) lc.textContent=ui.lzs.size?"("+ui.lzs.size+T(" gewählt)"," selected)"):T("(alle)","(all)");
+}
 function poolQuestions(){
   let pool = QUESTIONS.filter(q=>ui.chapters.has(q.chapter) && ui.rlevels.has(q.r));
+  if(ui.lzs.size) pool = pool.filter(q=>ui.lzs.has(lzId(q)));
   if(ui.onlyBookmarks) pool = pool.filter(q=>qStat(q.id).bm);
+  if(ui.onlyWeak) pool = pool.filter(q=>isWeak(q.id));
   return pool;
 }
 function dueQuestions(){ const now=Date.now(); return poolQuestions().filter(q=>{ const s=store.stats[q.id]; return s && s.seen>0 && (s.due||0)<=now; }); }
@@ -97,14 +136,19 @@ function updateSelSummary(){
   const rl=["R1","R2","R3"].filter(r=>ui.rlevels.has(r)).join("+")||"–";
   const ch=ui.chapters.size>=6?T("alle Kapitel","all chapters"):T("Kap. ","Ch. ")+[...ui.chapters].sort().join(",");
   const n=Math.min(ui.num, poolQuestions().length);
-  el.textContent=n+T(" Fragen · "," questions · ")+rl+" · "+ch+(ui.onlyBookmarks?" · ☆":"");
+  const lzs=Array.from(ui.lzs).sort();
+  const lz=lzs.length ? " · "+(lzs.length<=3?T("LZ ","LG ")+lzs.join(", "):lzs.length+T(" Lernziele"," learning goals")) : "";
+  el.textContent=n+T(" Fragen · "," questions · ")+rl+" · "+ch+lz+(ui.onlyBookmarks?" · ☆":"")+(ui.onlyWeak?T(" · ✗ Fehlerfragen"," · ✗ mistakes"):"");
 }
 function updatePool(){
+  buildLzChips();
   const pool = poolQuestions();
   $("#poolTotal").textContent = pool.length;
   $("#startBtn").disabled = pool.length===0;
   const r = $("#numRange"); r.max = Math.max(5, pool.length);
-  if(ui.num>pool.length){ ui.num = pool.length; r.value=Math.max(5,pool.length); $("#numLabel").textContent = pool.length; }
+  // Gewünschte Rundengröße merken: bei kleinem Pool kappen, bei größerem Pool wiederherstellen (z. B. nach Lernziel-Auswahl)
+  const want=ui.numPref||ui.num, n=Math.min(want, pool.length);
+  if(n!==ui.num || +r.value!==Math.max(5,n)){ ui.num=n; r.value=Math.max(5,n); $("#numLabel").textContent=n; }
   $("#chapCount").textContent = "("+ui.chapters.size+T("/6 gewählt","/6 selected")+")";
   updateSelSummary();
   const d=dueQuestions().length, sb=$("#srsBtn"); if(sb){ sb.textContent=T("🔁 Wiederholen (","🔁 Repeat (")+d+")"; sb.disabled=(d===0); }

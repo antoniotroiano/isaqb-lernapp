@@ -24,9 +24,10 @@ function initHome(){
   });
   // option chips
   $("#onlyBookmarks").onclick=e=>{ ui.onlyBookmarks=!ui.onlyBookmarks; e.target.classList.toggle("active"); updatePool(); };
+  $("#onlyWeak").onclick=e=>{ ui.onlyWeak=!ui.onlyWeak; e.target.classList.toggle("active"); updatePool(); };
   $("#spacedRep").onclick=e=>{ ui.spacedRep=!ui.spacedRep; e.target.classList.toggle("active"); };
   $("#shuffleOpts").onclick=e=>{ ui.shuffleOpts=!ui.shuffleOpts; e.target.classList.toggle("active"); };
-  $("#numRange").oninput=e=>{ ui.num=+e.target.value; $("#numLabel").textContent=e.target.value; updateSelSummary(); };
+  $("#numRange").oninput=e=>{ ui.num=+e.target.value; ui.numPref=ui.num;$("#numLabel").textContent=e.target.value; updateSelSummary(); };
   $("#startBtn").onclick=()=>{
     if(poolQuestions().length===0) return;
     if(store.session && !confirm(T("Es gibt eine unterbrochene Runde. Neue Runde starten und die alte verwerfen?","There is an interrupted round. Start a new round and discard the old one?"))) return;

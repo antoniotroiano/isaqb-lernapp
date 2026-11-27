@@ -14,9 +14,12 @@ let ui = {
   chapters:new Set([1,2,3,4,5,6]),
   rlevels:new Set(["R1","R2"]),
   onlyBookmarks:false,
+  onlyWeak:false,
+  lzs:new Set(),          // leer = alle Lernziele der gewählten Kapitel
   spacedRep:true,
   shuffleOpts:true,
-  num:20
+  num:20,
+  numPref:20              // vom Nutzer gewählte Rundengröße (ui.num wird bei kleinem Pool gekappt)
 };
 let session = null;
 let timerId = null;
