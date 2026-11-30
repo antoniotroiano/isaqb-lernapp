@@ -524,6 +524,67 @@ function browseStep(dir){ const list=ui.browseList||[], i=list.findIndex(q=>Stri
 
 /* --- Lernstoff / Referenz --- */
 function refBadgeClass(r){ if(/R1/.test(r)) return "r1"; if(/R2/.test(r)) return "r2"; return "r3"; }
+/* Relevanz-Filter: R1/R2/R3 im Lernstoff ein- und ausblenden.
+   Der Geltungsbereich steht als data-r='1' | '2' | '3' | '2 3' im Lernstoff (gepflegt mit tools/tag_relevance.py).
+   Ein Element verschwindet, wenn keine seiner Stufen gewählt ist. Unmarkierter Text gehört zum Lernziel. */
+let refForce=null;               // Lernziel, das trotz Filter angezeigt wird (direkt geöffnet, z. B. aus einer Frage)
+function refR(){ const s=store.settings||{}; return new Set(Array.isArray(s.refR)&&s.refR.length ? s.refR : ["R1","R2","R3"]); }
+function refLzLevels(r){   // "R1, R3" → R1,R3 · "R1–R3" → R1,R2,R3
+  const out=new Set();
+  String(r||"").split(",").forEach(p=>{ const n=(p.match(/R([123])/g)||[]).map(x=>+x[1]); if(!n.length) return;
+    for(let i=Math.min(...n);i<=Math.max(...n);i++) out.add("R"+i); });
+  return out;
+}
+function refLzShown(e){ const lv=refLzLevels(e.r), rs=refR(); return !lv.size || [...lv].some(x=>rs.has(x)) || refForce===e.lz; }
+function refElHidden(el,rs){ return !el.dataset.r.split(" ").some(n=>rs.has("R"+n)); }
+function refInHidden(el){ const rs=refR(); if(el.closest(".rforce")) return false;
+  for(let a=el.closest("[data-r]"); a; a=a.parentElement && a.parentElement.closest("[data-r]")) if(refElHidden(a,rs)) return true;
+  return false; }
+function refApplyR(){
+  const rs=refR(), sec=$("#reference"); if(!sec) return;
+  ["R1","R2","R3"].forEach(x=>sec.classList.toggle("rh"+x[1], !rs.has(x)));
+  const box=$("#refR"); if(!box) return;
+  box.innerHTML="<span class='selh'>"+T("Anzeigen:","Show:")+"</span>"+["R1","R2","R3"].map(x=>
+    "<button class='chip r"+(rs.has(x)?" active":"")+"' data-r='"+x+"' aria-pressed='"+rs.has(x)+"' title='"+
+    (rs.has(x)?T(x+"-Inhalte ausblenden","Hide "+x+" content"):T(x+"-Inhalte einblenden","Show "+x+" content"))+"'>"+x+"</button>").join("");
+  box.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ const cur=refR(), r=c.dataset.r;
+    if(cur.has(r)){ if(cur.size===1) return; cur.delete(r); } else cur.add(r);   // mindestens eine Stufe bleibt gewählt
+    refSetR(cur); });
+}
+function refSetR(set){
+  store.settings=store.settings||{}; store.settings.refR=["R1","R2","R3"].filter(x=>set.has(x)); saveStore();
+  const y=window.scrollY; renderReference($("#refSearch")?$("#refSearch").value:""); window.scrollTo(0,y);
+}
+/* Hinweis im Lernziel: wie viel ausgeblendet ist; bei direkt geöffnetem, ausgeblendetem Lernziel ein eigener Hinweis */
+function refDecorate(body,e,f){
+  if(!body) return;
+  const rs=refR(), lzlv=refLzLevels(e.r), forced=refForce===e.lz && lzlv.size>0 && ![...lzlv].some(x=>rs.has(x));
+  body.classList.toggle("rforce", forced);
+  let note="";
+  if(forced){
+    note=T("Dieses Lernziel ist "+escapeHtml(e.r)+" und im Lernstoff ausgeblendet. Du siehst es, weil du es direkt geöffnet hast.",
+           "This learning goal is "+escapeHtml(e.r)+" and hidden in the study material. You see it because you opened it directly.");
+  } else {
+    const hid=[...body.querySelectorAll("[data-r]")].filter(el=>refElHidden(el,rs) && !(el.parentElement && el.parentElement.closest("[data-r]") && refInHidden(el.parentElement)));
+    if(hid.length){
+      const lv=[...new Set(hid.flatMap(el=>el.dataset.r.split(" ").map(n=>"R"+n)))].filter(x=>!rs.has(x)).sort();
+      note=T(hid.length+(hid.length===1?" Stelle":" Stellen")+" mit "+lv.join("/")+" ausgeblendet.",
+             hid.length+(hid.length===1?" passage":" passages")+" with "+lv.join("/")+" hidden.");
+      const vis=body.cloneNode(true); vis.querySelectorAll("[data-r]").forEach(el=>{ if(vis.contains(el) && refElHidden(el,rs)) el.remove(); });
+      if(f && !vis.textContent.toLowerCase().includes(f) && body.textContent.toLowerCase().includes(f))
+        note+=" "+T("Dein Suchbegriff steht nur im ausgeblendeten Teil.","Your search term only appears in the hidden part.");
+    }
+  }
+  const old=body.querySelector(":scope > .refrnote"); if(old) old.remove();
+  if(!note) return;
+  const lv=forced ? [...lzlv] : null;
+  const n=document.createElement("p"); n.className="refrnote";
+  n.innerHTML="<span>🙈 "+note+"</span><button class='linkbtn'>"+T("Einblenden","Show")+"</button>";
+  n.querySelector("button").onclick=()=>{ const cur=refR();
+    (lv || [...body.querySelectorAll("[data-r]")].filter(el=>refElHidden(el,cur)).flatMap(el=>el.dataset.r.split(" ").map(x=>"R"+x))).forEach(x=>cur.add(x));
+    refSetR(cur); };
+  body.prepend(n);
+}
 function refItemHtml(e){
   return "<div class='refitem' id='ref-"+e.lz+"'>"+
     "<div class='refitem-head'><span class='refbadge "+refBadgeClass(e.r)+"'>"+escapeHtml(e.r||"–")+"</span>"+
@@ -537,13 +598,16 @@ let refSel=null;                 // gewähltes Lernziel (z. B. "03-01") oder "in
 const refOpenCh=new Set();       // aufgeklappte Kapitel in der Inhaltsleiste
 function refNorm(s){ return (s||"").trim().toLowerCase().replace(/\s+/g," "); }
 function refAll(){ const a=[]; REFERENCE.chapters.forEach(c=>c.lzs.forEach(e=>a.push({c,e}))); return a; }
-function refHit(c,e,f){ return !f || (T("kapitel","chapter")+" "+c.num+" "+LE(c,"title")).toLowerCase().includes(f) || ("lz "+e.lz+" "+LE(e,"title")+" "+LE(e,"body")).toLowerCase().includes(f); }
+function refHit(c,e,f){ return refLzShown(e) && refMatch(c,e,f); }
+function refMatch(c,e,f){ return !f || (T("kapitel","chapter")+" "+c.num+" "+LE(c,"title")).toLowerCase().includes(f) || ("lz "+e.lz+" "+LE(e,"title")+" "+LE(e,"body")).toLowerCase().includes(f); }
 function refPlaceSearch(desk){
   const s=$("#refSearch"); if(!s) return;
   const slot=desk ? $("#refTocSearch") : document.querySelector("#reference .refhead");
   if(slot && s.parentElement!==slot) slot.appendChild(s);
+  const r=$("#refR"); if(slot && r && r.parentElement!==slot) slot.appendChild(r);
 }
 function refSelect(id){
+  if(id!==refForce) refForce=null;
   refSel=id; if(id && id!=="intro" && id!=="sources"){ refOpenCh.add(lzChapter(id)); store.refLast=id; saveStore(); }
   renderReference($("#refSearch")?$("#refSearch").value:""); window.scrollTo(0,0);
 }
@@ -556,8 +620,12 @@ function refStep(dir){
 function renderReferenceDesk(f){
   const sec=$("#reference"), box=$("#refList"), toc=$("#refTocList"), side=$("#refSide");
   sec.classList.add("desk"); refPlaceSearch(true);
-  const all=refAll(), hits=all.filter(x=>refHit(x.c,x.e,f));
-  if(!refSel) refSel = (store.refLast && all.some(x=>x.e.lz===store.refLast)) ? store.refLast : "intro";
+  const all=refAll(), shown=all.filter(x=>refLzShown(x.e)), hits=all.filter(x=>refHit(x.c,x.e,f));
+  if(!refSel) refSel = (store.refLast && shown.some(x=>x.e.lz===store.refLast)) ? store.refLast : "intro";
+  if(refSel!=="intro" && refSel!=="sources" && !shown.some(x=>x.e.lz===refSel)){   // per Filter ausgeblendet: zum nächsten sichtbaren Lernziel
+    const k=all.findIndex(x=>x.e.lz===refSel), nx=all.slice(k+1).find(x=>refLzShown(x.e)) || shown[shown.length-1];
+    refSel = nx ? nx.e.lz : "intro";
+  }
   if(f && hits.length && !hits.some(x=>x.e.lz===refSel)) refSel=hits[0].e.lz;   // Suche: erster Treffer, wenn der aktuelle nicht passt
   if(refSel!=="intro" && refSel!=="sources") refOpenCh.add(lzChapter(refSel));
 
@@ -565,13 +633,14 @@ function renderReferenceDesk(f){
   const tocBtn=(id,label)=>"<button class='tocitem"+(refSel===id?" cur":"")+"' data-sel='"+id+"'>"+label+"</button>";
   let h = f ? "" : tocBtn("intro", T("ⓘ Einführung &amp; Legende","ⓘ Introduction &amp; legend"));
   REFERENCE.chapters.forEach(c=>{
-    const items=c.lzs.filter(e=>refHit(c,e,f)); if(f && !items.length) return;
+    const items=c.lzs.filter(e=>refHit(c,e,f)); if(!items.length && (f || c.lzs.length)) return;
     const open = !!f || refOpenCh.has(c.num);
     h+="<div class='tocch"+(open?" open":"")+"'><button class='tocch-head' data-ch='"+c.num+"' aria-expanded='"+open+"'><span class='tocch-n'>"+c.num+"</span><span class='tocch-t' title='"+escapeHtml(LE(c,"title"))+"'>"+escapeHtml(chapName(c.num)||LE(c,"title"))+"</span><span class='tocch-c'>"+items.length+"</span></button><div class='tocch-body'>"+
       items.map(e=>"<button class='toclz"+(refSel===e.lz?" cur":"")+"' data-sel='"+e.lz+"' title='"+escapeHtml(LE(e,"title"))+"'><span class='refbadge "+refBadgeClass(e.r)+"'>"+escapeHtml(e.r||"–")+"</span><span class='toclz-n'>"+e.lz+"</span><span class='toclz-t'>"+escapeHtml(LE(e,"title"))+"</span></button>").join("")+
       "</div></div>";
   });
-  if(f && !hits.length) h+="<p class='hint' style='padding:4px 8px'>"+T("Keine Treffer.","No matches.")+"</p>";
+  const hidHits = f ? all.filter(x=>!refLzShown(x.e) && refMatch(x.c,x.e,f)).length : 0;
+  if(f && !hits.length) h+="<p class='hint' style='padding:4px 8px'>"+T("Keine Treffer.","No matches.")+(hidHits?" "+T(hidHits+" in ausgeblendeten Lernzielen.",hidHits+" in hidden learning goals."):"")+"</p>";
   if(!f && LE(REFERENCE,"sources")) h+=tocBtn("sources", T("📎 Quellen","📎 Sources"));
   toc.innerHTML=h;
   toc.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>refSelect(b.dataset.sel));
@@ -580,16 +649,16 @@ function renderReferenceDesk(f){
 
   // Lesebereich
   const hit = f && !hits.length ? null : all.find(x=>x.e.lz===refSel);
-  if(f && !hits.length){ box.innerHTML="<div class='refpage card'><p class='hint'>"+T("Kein Lernziel passt zu deiner Suche.","No learning goal matches your search.")+"</p></div>"; side.innerHTML=""; return; }
+  if(f && !hits.length){ box.innerHTML="<div class='refpage card'><p class='hint'>"+T("Kein Lernziel passt zu deiner Suche.","No learning goal matches your search.")+(hidHits?" "+T("Treffer gibt es in "+(hidHits===1?"einem Lernziel, das":hidHits+" Lernzielen, die")+" der Relevanz-Filter ausblendet.","There are matches in "+hidHits+" learning goal"+(hidHits===1?"":"s")+" hidden by the relevance filter."):"")+"</p></div>"; side.innerHTML=""; return; }
   if(!hit){
     const isSrc=refSel==="sources";
     box.innerHTML="<article class='refpage card'><h2>"+(isSrc?T("📎 Quellen","📎 Sources"):t("ref.title"))+"</h2><div class='refbody'>"+(isSrc?LE(REFERENCE,"sources"):LE(REFERENCE,"intro"))+"</div>"+
       (isSrc||!all.length?"":"<p class='hint refpage-hint'>"+T("Wähle links ein Lernziel. Mit <kbd>←</kbd> <kbd>→</kbd> blätterst du zum vorherigen oder nächsten.","Pick a learning goal on the left. Use <kbd>←</kbd> <kbd>→</kbd> to move to the previous or next one.")+"</p>"+
-        "<div class='refnav'><span></span><button class='btn secondary refstart' data-sel='"+all[0].e.lz+"'>"+T("Los geht's mit ","Start with ")+all[0].e.lz+" →</button></div>")+"</article>";
+        "<div class='refnav'><span></span><button class='btn secondary refstart' data-sel='"+(shown[0]||all[0]).e.lz+"'>"+T("Los geht's mit ","Start with ")+(shown[0]||all[0]).e.lz+" →</button></div>")+"</article>";
     box.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>refSelect(b.dataset.sel));
     side.innerHTML=""; return;
   }
-  const {c,e}=hit, list=(f?hits:all), i=list.findIndex(x=>x.e.lz===e.lz), prev=list[i-1], next=list[i+1];
+  const {c,e}=hit, list=(f?hits:shown), i=list.findIndex(x=>x.e.lz===e.lz), prev=list[i-1], next=list[i+1];
   const navBtn=(x,dir)=>x?"<button class='refnav-btn "+dir+"' data-sel='"+x.e.lz+"'><small>"+(dir==="prev"?T("← Vorheriges","← Previous"):T("Nächstes →","Next →"))+"</small><span>"+x.e.lz+" · "+escapeHtml(LE(x.e,"title"))+"</span></button>":"<span></span>";
   box.innerHTML="<article class='refitem refpage open' id='ref-"+e.lz+"'>"+
     "<div class='refcrumb'>"+T("Kapitel","Chapter")+" "+c.num+" · "+escapeHtml(LE(c,"title"))+"</div>"+
@@ -598,9 +667,10 @@ function renderReferenceDesk(f){
     "<div class='refnav'>"+navBtn(prev,"prev")+navBtn(next,"next")+"</div></article>";
   box.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>refSelect(b.dataset.sel));
   if(f) box.querySelectorAll("details.refdeep").forEach(d=>{ if(d.textContent.toLowerCase().includes(f)) d.open=true; });
+  refDecorate(box.querySelector(".refbody"), e, f);
 
   // Seitenleiste: Abschnitte dieses Lernziels + Weiterlernen
-  const secs=[...box.querySelectorAll(".refbody h4, .refbody .refbox > b:first-child, .refbody details.refdeep > summary")];
+  const secs=[...box.querySelectorAll(".refbody h4, .refbody .refbox > b:first-child, .refbody details.refdeep > summary")].filter(el=>!refInHidden(el));
   let s="";
   if(secs.length){
     s+="<div class='refside-h'>"+T("Auf dieser Seite","On this page")+"</div>";
@@ -618,20 +688,22 @@ function renderReferenceDesk(f){
 function renderReference(filter){
   const box=$("#refList"); if(!box||typeof REFERENCE==="undefined") return;
   const f=refNorm(filter);
+  refApplyR();
   if(refMQ.matches) return renderReferenceDesk(f);
   $("#reference").classList.remove("desk"); refPlaceSearch(false); $("#refTocList").innerHTML=""; $("#refSide").innerHTML="";
   $("#refIntro").innerHTML=LE(REFERENCE,"intro")||"";
   box.innerHTML="";
   REFERENCE.chapters.forEach(c=>{
-    let items=c.lzs;
+    let items=c.lzs.filter(e=>refLzShown(e));
+    if(c.lzs.length && !items.length) return;   // alle Lernziele des Kapitels ausgeblendet
     const chapMatch = f && (T("kapitel","chapter")+" "+c.num+" "+LE(c,"title")).toLowerCase().includes(f);
-    if(f && !chapMatch) items=c.lzs.filter(e=>(("lz "+e.lz+" "+LE(e,"title")+" "+LE(e,"body")).toLowerCase().includes(f)));
+    if(f && !chapMatch) items=items.filter(e=>(("lz "+e.lz+" "+LE(e,"title")+" "+LE(e,"body")).toLowerCase().includes(f)));
     if(f && !items.length && !(chapMatch) && !(c.lzs.length===0 && chapMatch)) return;
     if(f && !items.length && c.lzs.length>0) return;
     const hd=document.createElement("div"); hd.className="refchap"; hd.id="refchap-"+c.num;
     hd.textContent=T("Kapitel","Chapter")+" "+c.num+" · "+LE(c,"title"); box.appendChild(hd);
     if(c.lzs.length===0){ const d=document.createElement("div"); d.className="refitem"; d.innerHTML="<div class='refbody'>"+LE(c,"intro")+"</div>"; box.appendChild(d); }
-    items.forEach(e=>{ const w=document.createElement("div"); w.innerHTML=refItemHtml(e); box.appendChild(w.firstChild); });
+    items.forEach(e=>{ const w=document.createElement("div"); w.innerHTML=refItemHtml(e); const it=w.firstChild; box.appendChild(it); refDecorate(it.querySelector(".refbody"), e, f); });
   });
   box.querySelectorAll(".refitem-head").forEach(h=>h.onclick=()=>{ const b=h.nextElementSibling; if(b) b.classList.toggle("hidden"); h.parentElement.classList.toggle("open"); });
   if(f) box.querySelectorAll(".refbody").forEach(b=>b.classList.remove("hidden"));
@@ -643,6 +715,7 @@ function updateRefBackBtn(){ const b=$("#refBackBtn"); if(!b) return; if(!refRet
 function openReference(lz,origin){
   refReturn = origin==="cm" ? {kind:"cm",id:lz} : origin==="quiz" ? {kind:"quiz",y:window.scrollY} : origin==="glossary" ? {kind:"glossary",y:window.scrollY} : null; updateRefBackBtn();
   const rs=$("#refSearch"); if(rs) rs.value="";
+  refForce = refAll().some(x=>x.e.lz===lz) ? lz : null;   // direkt geöffnet: auch zeigen, wenn der Filter es ausblendet
   if(refMQ.matches){   // Desktop: Lernziel direkt im Lesebereich öffnen
     const all=refAll(); const ch=lzChapter(lz);
     refSel = all.some(x=>x.e.lz===lz) ? lz : ((all.find(x=>x.c.num===ch)||{e:{lz:"intro"}}).e.lz);

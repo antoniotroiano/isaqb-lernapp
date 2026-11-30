@@ -179,6 +179,17 @@
 /* --- Lernstoff / Referenz --- */
 .refintro{font-size:.88rem;color:var(--muted);margin-bottom:10px}
 .refsearch{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:.95rem}
+/* Relevanz-Filter: Inhalte mit data-r ausblenden, wenn keine ihrer Stufen gewählt ist */
+#reference.rh1 .refbody:not(.rforce) [data-r="1"],
+#reference.rh2 .refbody:not(.rforce) [data-r="2"],
+#reference.rh3 .refbody:not(.rforce) [data-r="3"],
+#reference.rh2.rh3 .refbody:not(.rforce) [data-r="2 3"]{display:none}
+.refr{align-items:center;gap:6px;margin-top:10px}
+.refr .selh{margin:0 2px 0 0;font-size:.82rem}
+.refr .chip{font:inherit;font-size:.8rem;font-weight:600;padding:4px 12px;color:var(--muted)}
+.refr .chip:not(.active){text-decoration:line-through;opacity:.75}
+.refrnote{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:.82rem;color:var(--muted);background:var(--bg);border:1px dashed var(--border);border-radius:10px;padding:7px 12px;margin:0 0 14px}
+.refrnote button{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .refchap{font-weight:700;font-size:.95rem;color:var(--muted);margin:18px 2px 8px}
 .refitem{border:1px solid var(--border);background:var(--card);border-radius:12px;margin-bottom:8px;overflow:hidden}
 .refitem-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
@@ -508,6 +519,8 @@ details.gl-q>div{padding:0 12px 10px;color:var(--muted);font-size:.86rem}
   .reftoc-title{font-weight:700;font-size:1rem;padding:14px 14px 10px}
   #refTocSearch{padding:0 12px 12px;border-bottom:1px solid var(--border)}
   #refTocSearch .refsearch{padding:8px 10px;font-size:.86rem}
+  #refTocSearch .refr{margin-top:8px}
+  #refTocSearch .refr .chip{padding:3px 10px}
   #refTocList{overflow-y:auto;overscroll-behavior:contain;padding:8px}
   .tocitem,.tocch-head,.toclz,.refside-l,.refnav-btn{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;color:var(--text);text-align:left;cursor:pointer;border-radius:8px}
   .tocitem{padding:8px 10px;font-size:.86rem;color:var(--muted);font-weight:600}
