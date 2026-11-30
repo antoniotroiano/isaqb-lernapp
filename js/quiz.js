@@ -154,6 +154,7 @@ function updatePool(){
   $("#chapCount").textContent = "("+ui.chapters.size+T("/6 gewählt","/6 selected")+")";
   updateSelSummary();
   const d=dueQuestions().length, sb=$("#srsBtn"); if(sb){ sb.textContent=T("🔁 Wiederholen (","🔁 Repeat (")+d+")"; sb.disabled=(d===0); }
+  if(typeof renderHomeDash==="function") renderHomeDash();
 }
 
 /* ============================================================

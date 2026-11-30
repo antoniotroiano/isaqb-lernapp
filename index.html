@@ -90,11 +90,14 @@
     </div>
     </div>
 
+    <!-- Desktop: „Dein Stand“ – Fortschritt, Fälliges, Weitermachen, Schwächen (Smartphone: ausgeblendet) -->
+    <div id="homeDash" class="homedash" aria-label="Dein Stand"></div>
+
     <footer class="disc">
       <span data-i18n="footer.disc">Inoffizielles Lernwerkzeug. Nicht mit dem iSAQB® verbunden. Fragen sind eigenständig
       formuliert (keine Original-Prüfungsfragen) und dienen nur zur Übung.
       Bedeutung: <b>R1</b> kommt sicher dran · <b>R2</b> kann drankommen · <b>R3</b> nicht prüfungsrelevant.</span>
-      <br>Version <span id="appVersion">1.23.0</span>
+      <br>Version <span id="appVersion">1.24.0</span>
     </footer>
   </section>
 
@@ -149,7 +152,7 @@
       <div class="chips" id="statR"><span class="selh" data-i18n="stats.rFilter">Fragen:</span><span class="chip r" data-r="R1">R1</span><span class="chip r" data-r="R2">R2</span><span class="chip r" data-r="R3">R3</span></div>
       <p class="hint" data-i18n="stats.rHint">Gilt für alle Karten außer Prüfungsreife (immer R1+R2) und Prüfungshistorie. Lernziele erscheinen, sobald sie passende Fragen haben.</p>
     </div>
-    <div class="card">
+    <div class="card st-total">
       <h2 data-i18n="stats.total">Gesamtfortschritt</h2>
       <div class="stat-grid">
         <div class="stat"><div class="num" id="stSeen">0</div><div class="lbl" data-i18n="stats.seen">bearbeitet</div></div>
@@ -158,19 +161,19 @@
         <div class="stat"><div class="num" id="stBookmarks">0</div><div class="lbl" data-i18n="stats.bookmarks">Lesezeichen</div></div>
       </div>
     </div>
-    <div class="card"><h2 data-i18n="stats.readiness">Prüfungsreife (Schätzung)</h2><div id="readiness"></div></div>
-    <div class="card"><h2 data-i18n="stats.coverage">Abdeckung</h2><div id="statCoverage"></div></div>
-    <div class="card"><h2 data-i18n="stats.byR">Trefferquote nach Prüfungsrelevanz</h2><div id="statByR"></div></div>
-    <div class="card"><h2 data-i18n="stats.byType">Trefferquote nach Fragetyp</h2><div id="statByType"></div><p class="hint" data-i18n="stats.typeHint">A = Einfachauswahl · P = Mehrfachauswahl · K = Zuordnung</p></div>
-    <div class="card">
+    <div class="card st-ready"><h2 data-i18n="stats.readiness">Prüfungsreife (Schätzung)</h2><div id="readiness"></div></div>
+    <div class="card st-cov"><h2 data-i18n="stats.coverage">Abdeckung</h2><div id="statCoverage"></div></div>
+    <div class="card st-r"><h2 data-i18n="stats.byR">Trefferquote nach Prüfungsrelevanz</h2><div id="statByR"></div></div>
+    <div class="card st-type"><h2 data-i18n="stats.byType">Trefferquote nach Fragetyp</h2><div id="statByType"></div><p class="hint" data-i18n="stats.typeHint">A = Einfachauswahl · P = Mehrfachauswahl · K = Zuordnung</p></div>
+    <div class="card st-ch">
       <h2 data-i18n="stats.byChapter">Trefferquote pro Kapitel</h2>
       <div id="statByChapter"></div>
     </div>
-    <div class="card"><h2 data-i18n="stats.weakQ">Fehlerfragen</h2><div id="statWeakQ"></div></div>
-    <div class="card"><h2 data-i18n="stats.byLz">Trefferquote pro Lernziel</h2><div id="statByLz"></div></div>
-    <div class="card"><h2 data-i18n="stats.weak">Schwächste Kapitel</h2><div id="statWeak"></div></div>
-    <div class="card"><h2 data-i18n="stats.weakLz">Schwächste Lernziele</h2><div id="statWeakLz"></div></div>
-    <div class="card"><h2 data-i18n="stats.examHist">Prüfungshistorie</h2><div id="statExamHist"></div></div>
+    <div class="card st-wq"><h2 data-i18n="stats.weakQ">Fehlerfragen</h2><div id="statWeakQ"></div></div>
+    <div class="card st-lz"><h2 data-i18n="stats.byLz">Trefferquote pro Lernziel</h2><div id="statByLz"></div></div>
+    <div class="card st-wch"><h2 data-i18n="stats.weak">Schwächste Kapitel</h2><div id="statWeak"></div></div>
+    <div class="card st-wlz"><h2 data-i18n="stats.weakLz">Schwächste Lernziele</h2><div id="statWeakLz"></div></div>
+    <div class="card st-hist"><h2 data-i18n="stats.examHist">Prüfungshistorie</h2><div id="statExamHist"></div></div>
     <button class="btn secondary" id="dataBtn" data-i18n="stats.data">💾 Daten sichern / laden</button>
     <button class="btn ghost" id="resetBtn" data-i18n="home.reset" style="margin-top:10px">Fortschritt zurücksetzen</button>
     <button class="btn ghost" id="statsHomeBtn" data-i18n="common.back" style="margin-top:10px">Zurück</button>
@@ -200,31 +203,52 @@
   <section id="flash" class="hidden">
     <div class="qmeta"><span id="flashCounter">Karte 1/1</span><span id="flashScore"></span></div>
     <div class="progress"><i id="flashProg" style="width:0%"></i></div>
-    <div class="card">
+    <!-- Desktop: Fortschritt nach gewusst / nicht gewusst -->
+    <div class="flashseg" id="flashSeg" aria-hidden="true"><i class="ok"></i><i class="no"></i></div>
+    <div class="card flashcard">
       <div class="qmeta" style="margin-bottom:6px"><span><span class="badge" id="flashBadge">R1</span> <span class="lz" id="flashChapter" style="margin:0"></span></span></div>
       <div class="qtext" id="flashQ"></div>
       <div id="flashBody"></div>
+      <div id="flashActSlot" class="flashact"></div>   <!-- Desktop: Buttons direkt unter der Karte (per JS hierher verschoben) -->
       <p class="kbdhint" data-i18n="kbd.flash">Tastatur: <kbd>Enter</kbd> Aufdecken · <kbd>1</kbd> Nicht gewusst · <kbd>2</kbd> Gewusst</p>
     </div>
   </section>
 
   <!-- BROWSE -->
   <section id="browse" class="hidden">
-    <div class="card"><h2 id="browseTitle" data-i18n="browse.title">Fragen durchblättern</h2><p class="hint" data-i18n="browse.hint">Tippe eine Frage an, um die Lösung ein-/auszublenden. Nutzt die Filter (Kapitel & Prüfungsrelevanz) von der Startseite. Mit „✗ Fehlerfragen“ siehst du nur, was du noch falsch beantwortest.</p><div class="chips" id="browseF" style="margin-top:10px"><span class="chip" data-f="all"></span><span class="chip" data-f="weak"></span></div></div>
-    <div id="browseList"></div>
+    <div class="brwrap">
+      <div class="brcol">
+        <div class="card brhead"><h2 id="browseTitle" data-i18n="browse.title">Fragen durchblättern</h2><p class="hint brhint" data-i18n="browse.hint">Tippe eine Frage an, um die Lösung ein-/auszublenden. Nutzt die Filter (Kapitel & Prüfungsrelevanz) von der Startseite. Mit „✗ Fehlerfragen“ siehst du nur, was du noch falsch beantwortest.</p><input id="browseSearch" class="refsearch brsearch" type="search" data-i18n-ph="browse.searchPh" placeholder="Suchen: Frage, Stichwort oder LZ-Nummer …" autocomplete="off"><div class="chips" id="browseF" style="margin-top:10px"><span class="chip" data-f="all"></span><span class="chip" data-f="weak"></span></div><div class="chips brchaps" id="browseChaps"></div></div>
+        <div id="browseList"></div>
+      </div>
+      <!-- Desktop: gewählte Frage mit Lösung -->
+      <aside id="browseDetail" class="brdetail"></aside>
+    </div>
     <button class="btn ghost" id="browseHomeBtn" data-i18n="common.back">Zurück</button>
   </section>
 
   <!-- LERNSTOFF / REFERENZ -->
   <section id="reference" class="hidden">
     <button class="btn secondary hidden" id="refBackBtn" style="margin:0 0 12px">← Zurück</button>
-    <div class="card">
-      <h2 data-i18n="ref.title">📚 Lernstoff</h2>
-      <div id="refIntro" class="refintro"></div>
-      <input id="refSearch" class="refsearch" type="search" data-i18n-ph="ref.searchPh" placeholder="Suchen: Thema, Stichwort oder LZ-Nummer …" autocomplete="off">
+    <div class="refwrap">
+      <!-- Desktop: Inhaltsleiste (Suche wird per JS hierher verschoben) -->
+      <nav id="refToc" class="reftoc" aria-label="Lernstoff-Inhalt">
+        <div class="reftoc-title" data-i18n="ref.title">📚 Lernstoff</div>
+        <div id="refTocSearch"></div>
+        <div id="refTocList"></div>
+      </nav>
+      <div class="refmain">
+        <div class="card refhead">
+          <h2 data-i18n="ref.title">📚 Lernstoff</h2>
+          <div id="refIntro" class="refintro"></div>
+          <input id="refSearch" class="refsearch" type="search" data-i18n-ph="ref.searchPh" placeholder="Suchen: Thema, Stichwort oder LZ-Nummer …" autocomplete="off">
+        </div>
+        <div id="refList"></div>
+        <button class="btn ghost" id="refHomeBtn" data-i18n="common.back">Zurück</button>
+      </div>
+      <!-- Desktop ab 1200px: Abschnitte & Weiterlernen -->
+      <aside id="refSide" class="refside"></aside>
     </div>
-    <div id="refList"></div>
-    <button class="btn ghost" id="refHomeBtn" data-i18n="common.back">Zurück</button>
   </section>
 
   <!-- CONCEPT MAP -->
@@ -251,21 +275,29 @@
 
   <!-- GLOSSAR -->
   <section id="glossary" class="hidden">
-    <div class="card">
-      <h2 id="glTitle">📖 Glossar</h2>
-      <div id="glIntro" class="refintro"></div>
-      <input id="glSearch" class="refsearch" type="search" placeholder="Begriff suchen …" autocomplete="off">
-      <div id="glFilter" class="chips" style="margin-top:10px">
-        <span class="chip r active" data-r="R1">R1</span>
-        <span class="chip r active" data-r="R2">R2</span>
-        <span class="chip r active" data-r="R3">R3</span>
+    <div class="glwrap">
+      <!-- Desktop: feste Seitenleiste (Suche, Filter, Lernen, Fortschritt, Kategorien). Smartphone: gleiche Reihenfolge untereinander -->
+      <aside class="glside">
+        <div class="card glctl">
+          <h2 id="glTitle">📖 Glossar</h2>
+          <div id="glIntro" class="refintro"></div>
+          <input id="glSearch" class="refsearch" type="search" placeholder="Begriff suchen …" autocomplete="off">
+          <div id="glFilter" class="chips" style="margin-top:10px">
+            <span class="chip r active" data-r="R1">R1</span>
+            <span class="chip r active" data-r="R2">R2</span>
+            <span class="chip r active" data-r="R3">R3</span>
+          </div>
+          <button class="btn secondary" id="glStudyBtn" style="margin-top:10px">🃏 Begriffe lernen</button>
+        </div>
+        <div id="glProgress"></div>
+        <nav id="glNav" class="glnav" aria-label="Glossar-Kategorien"></nav>
+      </aside>
+      <div class="glmain">
+        <div id="glList"></div>
+        <div id="glStudy" class="hidden"></div>
+        <button class="btn ghost" id="glHomeBtn" data-i18n="common.back">Zurück</button>
       </div>
-      <button class="btn secondary" id="glStudyBtn" style="margin-top:10px">🃏 Begriffe lernen</button>
     </div>
-    <div id="glProgress"></div>
-    <div id="glList"></div>
-    <div id="glStudy" class="hidden"></div>
-    <button class="btn ghost" id="glHomeBtn" data-i18n="common.back">Zurück</button>
   </section>
 
   <!-- MUSTERPRÜFUNG (offizielle iSAQB-Beispielprüfung) -->

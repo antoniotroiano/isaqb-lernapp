@@ -497,3 +497,257 @@ details.gl-q>div{padding:0 12px 10px;color:var(--muted);font-size:.86rem}
 .lzgroup .hint,#statWeakQ .hint{color:var(--muted);font-weight:400}
 .lzr{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid var(--border);border-radius:999px;font-size:.68rem;font-weight:600;color:var(--muted);vertical-align:1px;white-space:nowrap}
 .statfilter{padding-top:12px;padding-bottom:12px}#statR{align-items:center;margin:0}#statR .selh{margin:0 4px 0 0}#statR .chip{padding:5px 14px}.stat .num small.of{font-size:.9rem;font-weight:500;color:var(--muted)}
+
+/* Lernstoff am Desktop: Inhaltsleiste | ein Lernziel | Abschnitte (Smartphone: Akkordeon bleibt unverändert) */
+.reftoc,.refside{display:none}
+@media (min-width:900px){
+  #reference.desk{max-width:none}
+  #reference.desk .refhead,#reference.desk #refHomeBtn{display:none}
+  #reference.desk .refwrap{display:grid;grid-template-columns:272px minmax(0,1fr);gap:28px;align-items:start}
+  #reference.desk .reftoc{display:flex;flex-direction:column;position:sticky;top:84px;max-height:calc(100vh - 100px);border:1px solid var(--border);background:var(--card);border-radius:14px;overflow:hidden}
+  .reftoc-title{font-weight:700;font-size:1rem;padding:14px 14px 10px}
+  #refTocSearch{padding:0 12px 12px;border-bottom:1px solid var(--border)}
+  #refTocSearch .refsearch{padding:8px 10px;font-size:.86rem}
+  #refTocList{overflow-y:auto;overscroll-behavior:contain;padding:8px}
+  .tocitem,.tocch-head,.toclz,.refside-l,.refnav-btn{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;color:var(--text);text-align:left;cursor:pointer;border-radius:8px}
+  .tocitem{padding:8px 10px;font-size:.86rem;color:var(--muted);font-weight:600}
+  .tocch{margin-top:2px}
+  .tocch-head{padding:8px 10px;font-size:.86rem;font-weight:700}
+  .tocch-head::before{content:"▸";color:var(--muted);font-size:.75rem;width:.7em;transition:transform .15s}
+  .tocch.open>.tocch-head::before{transform:rotate(90deg)}
+  .tocch-n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .tocch-t{flex:1;min-width:0}
+  .tocch-c{font-size:.72rem;font-weight:600;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 7px}
+  .tocch-body{display:none;padding:0 0 6px 14px}
+  .tocch.open>.tocch-body{display:block}
+  .toclz{align-items:flex-start;padding:6px 8px;font-size:.84rem;line-height:1.3}
+  .toclz .refbadge{font-size:.62rem;padding:1px 5px;margin-top:1px}
+  .toclz-n{flex:none;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
+  .toclz-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tocitem:hover,.tocch-head:hover,.toclz:hover,.refside-l:hover{background:var(--accent-soft)}
+  .tocitem.cur,.toclz.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .toclz.cur .toclz-n{color:var(--accent)}
+  .tocitem:focus-visible,.tocch-head:focus-visible,.toclz:focus-visible,.refside-l:focus-visible,.refnav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  /* Lesebereich */
+  #reference.desk .refpage{margin:0;padding:24px 32px 22px;border-radius:14px}
+  #reference.desk .refpage.refitem{border-color:var(--border)}
+  #reference.desk .refpage h2{margin-top:0}
+  .refcrumb{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .refpage-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.35rem;line-height:1.3;margin:0 0 6px}
+  .refpage-h>span:nth-child(2){flex:1 1 auto;min-width:0}
+  .refpage-h .refbadge{font-size:.74rem}
+  .refpage-h .lznum{font-size:.8rem;font-weight:500;color:var(--muted)}
+  #reference.desk .refpage .refbody{padding:0;font-size:.98rem;line-height:1.65}
+  #reference.desk .refbody h4{font-size:.8rem;margin-top:22px;scroll-margin-top:96px}
+  #reference.desk .refbody .refbox>b:first-child,#reference.desk details.refdeep>summary{scroll-margin-top:110px}
+  .refpage-hint{margin-top:18px}
+  .refnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--border)}
+  .refnav-btn{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+  .refnav-btn:hover{border-color:var(--accent)}
+  .refnav-btn.next{align-items:flex-end;text-align:right;grid-column:2}
+  .refnav-btn small{font-size:.74rem;font-weight:600;color:var(--muted)}
+  .refnav-btn span{font-size:.88rem;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .refstart{grid-column:2;justify-self:end;width:auto}
+}
+@media (min-width:1200px){
+  #reference.desk .refwrap{grid-template-columns:260px minmax(0,1fr) 196px;gap:28px}
+  #reference.desk .refside{display:block;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto}
+  .refside-in{padding:4px 0}
+  .refside-h{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:4px 8px 6px}
+  .refside-h:not(:first-child){margin-top:20px}
+  .refside-l{padding:5px 8px;font-size:.82rem;line-height:1.35;color:var(--muted);border-left:2px solid var(--border);border-radius:0 8px 8px 0}
+  .refside-l.act{color:var(--accent);font-weight:600;border-left-color:transparent;border-radius:8px}
+}
+@media (min-width:1400px){
+  .app:has(#reference.desk:not(.hidden)){max-width:1320px}
+}
+
+/* Fragen durchblättern am Desktop: Liste | gewählte Frage, beide Spalten scrollen für sich */
+.brsearch,.brchaps{display:none}
+@media (min-width:900px){
+  .app:has(#browse.desk:not(.hidden)){padding-bottom:16px}
+  #browse.desk{max-width:none}
+  #browse.desk .brhint,#browse.desk #browseHomeBtn{display:none}
+  #browse.desk .brwrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;height:calc(100vh - 116px);min-height:480px}
+  #browse.desk .brcol{display:flex;flex-direction:column;min-height:0;border:1px solid var(--border);background:var(--card);border-radius:14px;overflow:hidden}
+  #browse.desk .brhead{flex:none;margin:0;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:14px 14px 12px;box-shadow:none}
+  #browse.desk .brhead h2{font-size:1rem;margin:0 0 10px}
+  #browse.desk .brsearch{display:block;padding:8px 10px;font-size:.86rem}
+  #browse.desk #browseF{margin-top:10px!important}
+  #browse.desk .brchaps{display:flex;margin-top:8px;gap:6px}
+  .brchap{font-size:.76rem;padding:4px 9px}
+  .brchap .lzn{display:inline-block;margin-left:3px;padding:0 5px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:.7rem}
+  .brchap.active{font-weight:600}
+  .brchap.active .lzn{background:var(--card);color:var(--accent)}
+  #browse.desk #browseList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative}
+  #browse.desk .browsehd{position:sticky;top:0;z-index:1;margin:0;padding:8px 14px;font-size:.78rem;background:var(--card);border-bottom:1px solid var(--border)}
+  .brrow{display:flex;flex-direction:column;gap:4px;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--border);border-left:3px solid transparent;background:transparent;font:inherit;color:var(--text);text-align:left;cursor:pointer;padding:10px 14px 10px 11px}
+  .brrow:hover{background:var(--accent-soft)}
+  .brrow.cur{background:var(--accent-soft);border-left-color:var(--accent)}
+  .brrow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .brrow.cur:focus-visible{outline:none}   /* aktive Zeile ist schon markiert, Fokus folgt der Auswahl */
+  .brrow-meta{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--muted)}
+  .brrow-meta .badge{font-size:.62rem}
+  .brrow-q{font-size:.87rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .brrow.cur .brrow-q{font-weight:600}
+  .brempty{padding:14px}
+  .brhidden{margin:0;padding:10px 14px;font-size:.78rem;background:var(--bg);border-bottom:1px solid var(--border)}
+  #browse.desk .brdetail{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--border);background:var(--card);border-radius:14px}
+  .brdetail-in{max-width:760px;padding:24px 32px 20px}
+  .brdmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .brdpos{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .brdq{font-size:1.15rem;line-height:1.45;margin:0 0 16px}
+  .brdsol{font-size:.95rem;line-height:1.6}
+}
+.brdetail{display:none}
+
+/* Glossar am Desktop: feste Seitenleiste | Begriffskarten in Spalten (Smartphone: unverändert untereinander) */
+.glnav{display:none}
+@media (min-width:900px){
+  #glossary{max-width:none}
+  #glossary .glwrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+  #glossary .glside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding-bottom:4px}
+  #glossary .glside>.card{margin:0}
+  #glossary .glctl h2{font-size:1.05rem;margin-bottom:10px}
+  #glossary .glctl .refsearch{padding:9px 10px;font-size:.88rem}
+  #glossary .glctl #glFilter .chip{padding:5px 12px}
+  #glossary #glProgress .card{padding:12px 14px}
+  #glossary #glProgress .glproghd{font-size:.86rem}
+  #glossary #glProgress .hint{font-size:.76rem}
+  #glossary #glProgress .bar-row{font-size:.78rem}
+  .glnav{display:block;border:1px solid var(--border);background:var(--card);border-radius:14px;padding:8px}
+  .glnav .refside-h{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:4px 6px 6px}
+  .glnav-l{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;font-size:.84rem;color:var(--text);text-align:left;cursor:pointer;border-radius:8px;padding:6px 8px}
+  .glnav-l>span:first-child{flex:1;min-width:0}
+  .glnav-n{flex:none;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 7px}
+  .glnav-l:hover{background:var(--accent-soft)}
+  .glnav-l.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .glnav-l.cur .glnav-n{background:var(--card);color:var(--accent)}
+  .glnav-l:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  /* Begriffskarten: zwei Spalten (Masonry über CSS-Spalten), Kategorie-Überschriften über die volle Breite */
+  #glList{columns:2 320px;column-gap:14px}
+  #glList>.glcat{column-span:all;margin:22px 2px 10px;scroll-margin-top:96px}
+  #glList>.glcat:first-child{margin-top:0}
+  #glList>.glitem{break-inside:avoid;margin-bottom:14px}
+  #glossary #glHomeBtn{display:none}
+  /* Lernmodus (Karteikarten): wieder schmal und zentriert, ohne Seitenleiste */
+  #glossary.studying .glwrap{display:block;max-width:720px;margin:0 auto}
+  #glossary.studying .glside{position:static;max-height:none;overflow:visible}
+  #glossary.studying .glnav{display:none}
+}
+
+/* Statistik am Desktop: Dashboard in Zeilen (Überblick · Trefferquoten · Was üben?) + Lernziel-Kacheln über die volle Breite.
+   Reihenfolge nur per CSS-order, die DOM-Reihenfolge (Smartphone) bleibt unverändert. */
+@media (min-width:900px){
+  #stats{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  #stats>.card{margin:0}
+  #stats>.statfilter{grid-column:1/-1;order:0;position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px}
+  #stats>.statfilter .hint{margin:0;flex:1;min-width:240px;font-size:.78rem}
+  #stats .st-ready{order:1} #stats .st-total{order:2} #stats .st-cov{order:3}
+  #stats .st-r{order:4} #stats .st-type{order:5} #stats .st-ch{order:6}
+  #stats .st-wq{order:7} #stats .st-wch{order:8} #stats .st-wlz{order:9}
+  #stats .st-lz{order:10;grid-column:1/-1}
+  #stats .st-hist{order:11;grid-column:1/-1}
+  #stats>.btn{order:12;grid-column:auto;max-width:none;margin:0!important;width:100%}
+  #stats>#statsHomeBtn{display:none}
+  #stats .card h2{font-size:1rem;margin-bottom:10px}
+  #stats .st-total .stat-grid{grid-template-columns:repeat(2,1fr)}
+  /* Lernziel-Kacheln */
+  #statByLz.lzheat{display:flex;flex-direction:column;gap:0}
+  .lzh-col{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--border)}
+  .lzh-col:first-child{border-top:0;padding-top:2px}
+  .lzh-hd{display:flex;flex-direction:column;gap:2px;font-size:.82rem;font-weight:600;color:var(--muted);padding-top:4px}
+  .lzh-hd b{color:var(--text);font-size:1.15rem}
+  .lzh-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .lzh-tile{display:flex;flex-direction:column;gap:2px;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:var(--text);cursor:pointer;border-radius:10px;padding:7px 9px;
+    border:1px solid color-mix(in srgb,var(--lzc) 45%,var(--border));background:color-mix(in srgb,var(--lzc) 14%,var(--card));border-left:4px solid var(--lzc);transition:transform .12s,box-shadow .12s}
+  .lzh-tile.none{--lzc:var(--border);background:var(--bg);border-color:var(--border);border-left-color:var(--border)}
+  .lzh-tile:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+  .lzh-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .lzh-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem}
+  .lzh-p{font-weight:700;font-size:.92rem}
+  .lzh-n{font-size:.78rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lzh-meta{font-size:.7rem;color:var(--muted)}
+  .lzh-legend{grid-column:1/-1;margin:2px 0 0}
+}
+@media (min-width:1200px){
+  #stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Startseite am Desktop: „Dein Stand“ unter den Kacheln */
+.homedash{display:none}
+@media (min-width:900px){
+  .homedash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 8px;align-items:stretch}
+  .hd-title{grid-column:1/-1;margin:0!important}
+  .hd-card{margin:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px}
+  .hd-h{font-weight:700;font-size:.92rem;margin-bottom:4px}
+  .hd-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hd-kpis b{display:block;font-size:1.35rem;line-height:1.2}
+  .hd-kpis small{display:block;font-size:.72rem;color:var(--muted)}
+  .hd-bar{flex:none;height:9px;margin:8px 0 4px}
+  .hd-link{align-self:flex-start;margin-top:auto;border:0;background:transparent;font:inherit;font-size:.82rem;font-weight:600;color:var(--accent);cursor:pointer;padding:4px 0}
+  .hd-act{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:8px 10px;font:inherit;font-size:.84rem;color:var(--text);text-align:left;cursor:pointer;transition:border-color .12s}
+  .hd-act>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hd-act>b{flex:none;font-size:.86rem}
+  .hd-act:hover:not(:disabled){border-color:var(--accent)}
+  .hd-act:disabled{opacity:.55;cursor:default}
+  .hd-act:focus-visible,.hd-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .hd-exam{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--muted);margin-top:4px}
+  .hd-empty{margin:4px 0 0;font-size:.8rem}
+}
+@media (min-width:1200px){
+  .homedash{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Karteikarten am Desktop: große Karte, Buttons in der Karte, zweifarbiger Fortschritt (Smartphone: unverändert) */
+.flashseg{display:none}
+@media (min-width:900px){
+  .app:has(#flash:not(.hidden)){padding-bottom:24px}
+  #flashBar{display:none!important}
+  #flash{max-width:820px}
+  #flash .progress{display:none}
+  .flashseg{display:flex;height:8px;border-radius:999px;background:var(--border);overflow:hidden;margin:6px 0 16px}
+  .flashseg i{display:block;height:100%;transition:width .25s ease}
+  .flashseg i.ok{background:var(--correct)} .flashseg i.no{background:var(--wrong)}
+  #flash .flashcard{display:flex;flex-direction:column;min-height:min(calc(100vh - 230px),620px);padding:28px 36px 12px;margin:0;overflow:visible}
+  #flashQ{font-size:1.3rem;line-height:1.45;margin:6px 0 14px}
+  #flashBody{flex:1;font-size:.97rem}
+  #flashActSlot{position:sticky;bottom:0;z-index:2;background:var(--card);margin-top:20px;border-top:1px solid var(--border)}   /* haftet unten an der Karte: bei langen Lösungen bleiben die Buttons sichtbar */
+  #flashActSlot #flashActions{display:flex;gap:12px;padding:14px 0 16px}
+  #flashActSlot .btn{margin-top:0}
+  #flash .kbdhint{margin-top:10px}
+}
+
+/* Concept Map am Desktop: Karte links, Detail-Panel als feste Seitenleiste rechts (DOM-Reihenfolge bleibt, Smartphone unverändert) */
+@media (min-width:900px){
+  #conceptmap{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"head detail" "ctl detail" "grid detail" "back detail";column-gap:20px;align-items:start}
+  #conceptmap>.card{grid-area:head;margin-bottom:14px}
+  #conceptmap>.cm-controls{grid-area:ctl}
+  #conceptmap>.cm-grid{grid-area:grid}
+  #conceptmap>#cmHomeBtn{grid-area:back;display:none}
+  #conceptmap>.cm-detail{grid-area:detail;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;margin:0;padding:18px 18px 16px}
+  #conceptmap .cm-placeholder{padding:28px 6px;text-align:center;line-height:1.5}
+  #conceptmap .cm-placeholder::before{content:"🗺";display:block;font-size:1.8rem;margin-bottom:8px;opacity:.7}
+  #conceptmap .cm-dtitle{flex-direction:column;align-items:flex-start;gap:4px;position:relative;padding-right:90px}
+  #conceptmap .cm-dname{font-size:1.08rem;line-height:1.3}
+  #conceptmap .cm-reset{position:absolute;top:0;right:0;margin:0}
+  #conceptmap .cm-ddesc{font-size:.9rem;line-height:1.5;color:var(--text);margin:8px 0 12px}
+  #conceptmap .cm-detail .btn{width:100%}
+  #conceptmap .cm-drel-label{margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.7rem}
+  #conceptmap .cm-drel-row{flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid var(--border);line-height:1.4}
+  #conceptmap .cm-drel-row button{align-self:flex-start}
+}
+@media (min-width:1200px){
+  #conceptmap{grid-template-columns:minmax(0,1fr) 360px}
+}
+
+/* Daten sichern am Desktop: Export und Import nebeneinander, Buttons auf einer Linie (Smartphone unverändert) */
+@media (min-width:900px){
+  #data{max-width:1000px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+  #data>.card{margin:0;display:flex;flex-direction:column}
+  #data .ta{flex:1;min-height:220px;resize:vertical}
+  #data>.card>.row,#data #importBtn{margin-top:12px!important}
+  #data #importBtn{width:100%}
+  #data>.card>.row .btn{flex:1;width:auto}
+  #data>#dataHomeBtn{grid-column:1/-1;justify-self:center;width:auto;padding-left:28px;padding-right:28px}
+}

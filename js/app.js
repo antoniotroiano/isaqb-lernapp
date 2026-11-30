@@ -159,6 +159,26 @@ $("#origMixBtn").onclick=()=>{ if(store.session && !confirm(T("Es gibt eine unte
 $("#mockHomeBtn").onclick=()=>{ updateResumeBanner(); show("home"); };
 $("#mockStartBtn").onclick=()=>{ if(store.session && !confirm(T("Es gibt eine unterbrochene Runde. Musterprüfung starten und die alte verwerfen?","There is an interrupted round. Start the mock exam and discard the old one?"))) return; clearSession(); startMockExam(); };
 (function(){ const rs=$("#refSearch"); if(rs) rs.oninput=()=>renderReference(rs.value); })();
+/* Lernstoff: beim Wechsel Desktop ↔ Smartphone neu aufbauen; ← → blättert am Desktop zwischen Lernzielen */
+$("#browseSearch").oninput=()=>renderBrowse();
+flashPlaceActions();
+window.addEventListener("scroll",()=>{ if(refMQ.matches) glSpy(); },{passive:true});   // Glossar: aktive Kategorie in der Seitenleiste
+{ const re=()=>{ if(!$("#reference").classList.contains("hidden")) renderReference($("#refSearch").value); else refPlaceSearch(refMQ.matches);
+    if(!$("#browse").classList.contains("hidden")) renderBrowse();
+    if(!$("#stats").classList.contains("hidden")) fillStats();
+    renderHomeDash(); flashPlaceActions(); };
+  if(refMQ.addEventListener) refMQ.addEventListener("change",re); else if(refMQ.addListener) refMQ.addListener(re); }
+document.addEventListener("keydown", e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented) return;
+  if(!refMQ.matches || $("#modal")) return;
+  if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if(!$("#browse").classList.contains("hidden")){   // Fragen durchblättern: ↑ ↓ wechselt die Frage
+    if(e.key==="ArrowDown"){ e.preventDefault(); browseStep(1); } else if(e.key==="ArrowUp"){ e.preventDefault(); browseStep(-1); }
+    return;
+  }
+  if($("#reference").classList.contains("hidden")) return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); refStep(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); refStep(-1); }
+});
 document.addEventListener("click", e=>{ const el=e.target.closest && e.target.closest(".lzlink"); if(el){ const inQuiz=!$("#quiz").classList.contains("hidden"); const inGl=!$("#glossary").classList.contains("hidden"); openReference(el.dataset.lz, inQuiz?"quiz":(inGl?"glossary":undefined)); } });
 $("#themeBtn").onclick=cycleTheme;
 $("#againBtn").onclick=()=>buildSession();

@@ -119,6 +119,53 @@ function statBar(name,pct,right){
   return row;
 }
 function renderStats(){ fillStats(); show("stats"); }
+/* Startseite am Desktop: „Dein Stand“ unter den Kacheln – nutzt den leeren Platz für Fortschritt, Fälliges, Weitermachen und Schwächen.
+   Zählt R1+R2 (wie die Prüfungsreife), unabhängig von der Auswahl auf der Startseite. */
+function renderHomeDash(){
+  const box=$("#homeDash"); if(!box) return;
+  if(!refMQ.matches){ box.innerHTML=""; return; }
+  const QS=QUESTIONS.filter(q=>q.r!=="R3");
+  let seen=0,c=0,w=0,mastered=0,weakN=0; const byLz={};
+  QS.forEach(q=>{ const s=store.stats[q.id]; const id=lzId(q); const o=id?(byLz[id]=byLz[id]||{c:0,w:0}):null;
+    if(!s) return; if(s.seen>0) seen++; c+=s.correct||0; w+=s.wrong||0; if((s.streak||0)>=3) mastered++; if(isWeak(q.id)) weakN++; if(o){ o.c+=s.correct||0; o.w+=s.wrong||0; } });
+  const acc=(c+w)?Math.round(c/(c+w)*100):null;
+  const dueQ=dueQuestions().length;   // wie der „Wiederholen“-Button (Auswahl der Startseite)
+  const dueGl=(typeof glDueCount==="function" && (store.glossarySrs && Object.keys(store.glossarySrs).length)) ? glDueCount() : 0;
+  const card=(cls,title,body)=>"<div class='card hd-card "+cls+"'><div class='hd-h'>"+title+"</div>"+body+"</div>";
+  const act=(id,label,sub,dis)=>"<button class='hd-act' data-act='"+id+"'"+(dis?" disabled":"")+"><span>"+label+"</span>"+(sub!=null?"<b>"+sub+"</b>":"")+"</button>";
+  // 1 Fortschritt
+  const p=Math.round(seen/QS.length*100);
+  let h=card("hd-prog",T("📊 Dein Fortschritt (R1+R2)","📊 Your progress (R1+R2)"),
+    "<div class='hd-kpis'><div><b>"+seen+"</b><small>/"+QS.length+" "+T("bearbeitet","done")+"</small></div><div><b>"+(acc==null?"–":acc+"%")+"</b><small>"+T("Trefferquote","accuracy")+"</small></div><div><b>"+mastered+"</b><small>"+T("sicher","mastered")+"</small></div></div>"+
+    "<div class='bar hd-bar'><i style='width:"+p+"%'></i></div>"+
+    "<button class='hd-link' data-act='stats'>"+T("Zur Statistik →","View statistics →")+"</button>");
+  // 2 Fällig
+  h+=card("hd-due",T("🔁 Heute dran","🔁 Due today"),
+    act("srs",T("Fragen wiederholen","Repeat questions"),dueQ,!dueQ)+
+    act("weak",T("Fehlerfragen üben","Practise mistakes"),weakN,!weakN)+
+    act("gl",T("Begriffe lernen","Study terms"),dueGl||null,false)+
+    (!dueQ&&!weakN&&!seen?"<p class='hint hd-empty'>"+T("Noch nichts fällig – starte links eine erste Runde.","Nothing due yet – start a first round on the left.")+"</p>":""));
+  // 3 Weitermachen
+  const last=store.refLast, all=(typeof REFERENCE!=="undefined")?refAll():[], le=all.find(x=>x.e.lz===last);
+  const ex=(store.examHistory||[]).slice(-1)[0];
+  let b3="";
+  if(le) b3+=act("ref",T("Weiterlesen: ","Continue reading: ")+le.e.lz+" · "+escapeHtml(LE(le.e,"title")),null,false);
+  else b3+=act("ref",T("Lernstoff von vorn beginnen","Start the study material"),null,false);
+  if(ex){ const loc=LANG==="en"?"en-GB":"de-DE"; b3+="<div class='hd-exam'><span>"+T("Letzte Prüfungssimulation","Last exam simulation")+" · "+new Date(ex.d).toLocaleDateString(loc)+"</span><span class='pill "+(ex.passed?"ok":"no")+"'>"+ex.pct+"%</span></div>"; }
+  else b3+="<p class='hint hd-empty'>"+T("Noch keine Prüfungssimulation. Wenn du sicherer bist: 🎯 „Prüfung wie im Original“.","No exam simulation yet. Once you feel ready: 🎯 \"Exam like the original\".")+"</p>";
+  h+=card("hd-cont",T("📍 Weitermachen","📍 Pick up"),b3);
+  // 4 Schwächste Lernziele
+  const weakLz=Object.keys(byLz).map(id=>{ const o=byLz[id], t=o.c+o.w; return {id,t,p:t?o.c/t:1}; }).filter(x=>x.t>=4).sort((a,b)=>a.p-b.p||b.t-a.t).slice(0,3);
+  h+=card("hd-weak",T("🎯 Schwächste Lernziele","🎯 Weakest learning goals"),
+    weakLz.length ? weakLz.map(x=>"<button class='hd-act' data-lz='"+x.id+"'><span>"+x.id+" · "+escapeHtml(lzShort(x.id))+"</span><b style='color:"+barColor(Math.round(x.p*100))+"'>"+Math.round(x.p*100)+"%</b></button>").join("")
+      : "<p class='hint hd-empty'>"+T("Erscheint, sobald du pro Lernziel mindestens 4 Antworten gegeben hast.","Shows up once you have at least 4 answers per learning goal.")+"</p>");
+  box.innerHTML="<h2 class='homeh hd-title'>"+T("Dein Stand","Where you stand")+"</h2>"+h;
+  box.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ const a=b.dataset.act;
+    if(a==="stats") $("#statsBtn").click(); else if(a==="srs") $("#srsBtn").click(); else if(a==="weak") drillWeak(new Set(["R1","R2"]));
+    else if(a==="gl"){ $("#glossaryBtn").click(); if(dueGl) startGlossaryStudy(); }
+    else if(a==="ref"){ if(le) openReference(le.e.lz); else $("#refBtn").click(); } });
+  box.querySelectorAll("[data-lz]").forEach(b=>b.onclick=()=>drillLz(b.dataset.lz, new Set(["R1","R2"])));
+}
 /* Füllt alle Statistik-Karten. Der R-Filter oben (Standard R1+R2) wirkt auf alle Karten außer Prüfungsreife (fest R1/R2)
    und Prüfungshistorie; Umschalten rendert ohne Sprung nach oben neu. */
 function fillStats(){
@@ -220,7 +267,25 @@ function renderLzStats(rs){
     const s=store.stats[q.id]; if(s&&s.seen>0){ o.seen++; o.c+=s.correct; o.w+=s.wrong; } if(isWeak(q.id)) o.weak++; });
   lbox.innerHTML="";
   const lzIds=Object.keys(byLz).sort();
-  [...new Set(lzIds.map(lzChapter))].forEach(ch=>{
+  if(refMQ.matches && lzIds.length){   // Desktop: Kachel-Übersicht – eine Zeile pro Kapitel, Farbe = Trefferquote, Klick = üben
+    lbox.classList.add("lzheat");
+    [...new Set(lzIds.map(lzChapter))].forEach(ch=>{
+      const ids=lzIds.filter(id=>lzChapter(id)===ch); let c=0,w=0; ids.forEach(id=>{ c+=byLz[id].c; w+=byLz[id].w; });
+      const col=document.createElement("div"); col.className="lzh-col";
+      col.innerHTML="<div class='lzh-hd'><span>"+T("K","Ch")+ch+" · "+escapeHtml(chapName(ch))+"</span><b>"+((c+w)?Math.round(c/(c+w)*100)+"%":"–")+"</b></div><div class='lzh-tiles'></div>";
+      const tiles=col.querySelector(".lzh-tiles");
+      ids.forEach(id=>{ const o=byLz[id], t=o.c+o.w, p=t?Math.round(o.c/t*100):null;
+        const b=document.createElement("button"); b.className="lzh-tile"+(p===null?" none":"");
+        if(p!==null) b.style.setProperty("--lzc", barColor(p));
+        b.title=id+" · "+lzShort(id)+" – "+T("üben","practice");
+        b.innerHTML="<span class='lzh-top'><b>"+id+"</b><span class='lzh-p'>"+(p===null?"–":p+"%")+"</span></span><span class='lzh-n'>"+escapeHtml(lzShort(id))+"</span>"+
+          "<span class='lzh-meta'>"+o.seen+"/"+o.n+(o.weak?" · ✗ "+o.weak:"")+"</span>";
+        b.onclick=()=>drillLz(id, rs); tiles.appendChild(b); });
+      lbox.appendChild(col);
+    });
+    const lg=document.createElement("p"); lg.className="hint lzh-legend"; lg.textContent=T("Farbe = Trefferquote, grau = noch nicht geübt. Kachel anklicken, um das Lernziel zu üben.","Colour = accuracy, grey = not practised yet. Click a tile to practise that learning goal."); lbox.appendChild(lg);
+  } else lbox.classList.remove("lzheat");
+  if(!lbox.classList.contains("lzheat")) [...new Set(lzIds.map(lzChapter))].forEach(ch=>{
     const ids=lzIds.filter(id=>lzChapter(id)===ch);
     let c=0,w=0; ids.forEach(id=>{ c+=byLz[id].c; w+=byLz[id].w; });
     const det=document.createElement("details"); det.className="lzgroup"; det.dataset.ch=ch; if(open.has(String(ch))) det.open=true;
@@ -325,11 +390,14 @@ function startFlash(){
   flash={ items:shuffle(pool).slice(0, ui.num), idx:0, revealed:false, known:0 };
   renderFlash(); show("flash");
 }
+/* Karteikarten-Buttons: Smartphone in der festen Leiste unten, Desktop direkt in der Karte */
+function flashPlaceActions(){ const a=$("#flashActions"), t=refMQ.matches?$("#flashActSlot"):$("#flashBar"); if(a&&t&&a.parentElement!==t) t.appendChild(a); }
 function renderFlash(){
   const q=flash.items[flash.idx], total=flash.items.length;
   $("#flashCounter").textContent=T("Karte ","Card ")+(flash.idx+1)+"/"+total;
   $("#flashScore").textContent = flash.idx>0 ? (T("gewusst ","known ")+flash.known+"/"+flash.idx) : "";
   $("#flashProg").style.width=(flash.idx/total*100)+"%";
+  const sg=$("#flashSeg"); if(sg){ sg.children[0].style.width=(flash.known/total*100)+"%"; sg.children[1].style.width=((flash.idx-flash.known)/total*100)+"%"; }
   const b=$("#flashBadge"); if(q.r){ b.style.display=""; b.textContent=q.r; b.className="badge "+q.r.toLowerCase(); } else { b.style.display="none"; }
   $("#flashChapter").textContent=(q.chapter?T("Kap. ","Ch. ")+q.chapter+" · "+chapName(q.chapter):"")+(q.lz?" · "+q.lz:"");
   $("#flashQ").textContent=Lq(q);
@@ -361,6 +429,8 @@ function renderBrowse(){
     c.onclick=()=>{ if(ui.browseF===f) return; ui.browseF=f; renderBrowse(); }; });
   // nach Kapitel und Lernziel sortieren (der Katalog ist nicht so geordnet) – sonst wiederholen sich die Kapitelüberschriften
   const pool=base.filter(F[ui.browseF]).map((q,i)=>[q,i]).sort((a,b)=>(a[0].chapter-b[0].chapter)||String(a[0].lz).localeCompare(String(b[0].lz))||(a[1]-b[1])).map(x=>x[0]);
+  if(refMQ.matches) return renderBrowseDesk(pool);
+  $("#browse").classList.remove("desk"); $("#browseChaps").innerHTML=""; $("#browseDetail").innerHTML="";
   $("#browseTitle").textContent=T("Fragen durchblättern (","Browse questions (")+pool.length+")";
   if(!pool.length){ box.innerHTML="<div class='card'><p class='hint'>"+(ui.browseF==="all"
       ? T("Keine Fragen im aktuellen Filter – Kapitel/Prüfungsrelevanz auf der Startseite anpassen.","No questions in the current filter – adjust chapters/exam relevance on the start page.")
@@ -379,6 +449,74 @@ function renderBrowse(){
   });
   show("browse");
 }
+/* Desktop (ab 900px): links Suche, Filter und kompakte Fragenliste, rechts die gewählte Frage mit Lösung.
+   Beide Spalten scrollen für sich, die Seite selbst nicht. Smartphone: unverändert die Kartenliste. */
+const browseTextCache=new WeakMap();
+function browseText(q){ const k=LANG+"|"; let c=browseTextCache.get(q); if(!c||c.k!==k){ c={k, t:("lz "+q.lz+" "+JSON.stringify([Lq(q),Lopts(q),Lexpl(q),(LANG==="en"&&q.optExpl_en)?q.optExpl_en:(q.optExpl||""),(q.rows||[]).map(Lrow)])).toLowerCase()}; browseTextCache.set(q,c); } return c.t; }   // Frage, Optionen, Erklärungen, K-Zeilen
+function browseMark(q){ const st=store.stats[q.id], wr=(st&&st.wrong)||0;
+  return wr ? " <span class='brwrong' title='"+T("falsch / richtig in Folge","wrong / right in a row")+"'>✗ "+wr+(st.streak?" · ✓ "+st.streak+T(" in Folge"," in a row"):"")+"</span>" : ""; }
+function renderBrowseDesk(pool){
+  const sec=$("#browse"), box=$("#browseList"); sec.classList.add("desk");
+  const f=refNorm($("#browseSearch").value);
+  const list=f ? pool.filter(q=>browseText(q).includes(f)) : pool;
+  ui.browseList=list;
+  // Suchtreffer, die Kapitel-/Relevanzfilter der Startseite ausblenden (z. B. R3) – als Hinweis zeigen
+  const hidden = f && ui.browseF==="all" ? QUESTIONS.filter(q=>!(ui.chapters.has(q.chapter)&&ui.rlevels.has(q.r)) && browseText(q).includes(f)) : [];
+  const hiddenNote = hidden.length ? "<p class='hint brhidden'>"+T(hidden.length+" weitere Treffer sind durch den Filter der Startseite ausgeblendet ("+[...new Set(hidden.map(q=>q.r))].sort().join(", ")+" bzw. abgewählte Kapitel).", hidden.length+" more matches are hidden by the start page filter ("+[...new Set(hidden.map(q=>q.r))].sort().join(", ")+" or deselected chapters).")+"</p>" : "";
+  $("#browseTitle").textContent=T("Fragen durchblättern (","Browse questions (")+(f?list.length+T(" von "," of "):"")+pool.length+")";
+  const chs=[...new Set(list.map(q=>q.chapter))];
+  $("#browseChaps").innerHTML=chs.length>1 ? chs.map(c=>"<button class='chip brchap' data-ch='"+c+"' title='"+escapeHtml(chapName(c))+"'>"+T("K","Ch")+c+" <span class='lzn'>"+list.filter(q=>q.chapter===c).length+"</span></button>").join("") : "";
+  $("#browseChaps").querySelectorAll(".brchap").forEach(b=>b.onclick=()=>browseJumpChap(b.dataset.ch));
+  if(!list.length){
+    box.innerHTML="<p class='hint brempty'>"+(f ? T("Keine Frage passt zu deiner Suche.","No question matches your search.")
+      : ui.browseF==="all" ? T("Keine Fragen im aktuellen Filter – Kapitel/Prüfungsrelevanz auf der Startseite anpassen.","No questions in the current filter – adjust chapters/exam relevance on the start page.")
+      : T("Keine falsch beantworteten Fragen in den gewählten Kapiteln und Prüfungsrelevanzen. 🎉","No wrongly answered questions in the selected chapters and exam relevance levels. 🎉"))+"</p>"+hiddenNote;
+    $("#browseDetail").innerHTML=""; show("browse"); return;
+  }
+  let cur=0, h=hiddenNote;
+  list.forEach(q=>{
+    if(q.chapter!==cur){ cur=q.chapter; h+="<div class='browsehd' id='brch-"+cur+"'>"+T("Kapitel ","Chapter ")+cur+" · "+escapeHtml(chapName(cur))+"</div>"; }
+    h+="<button class='brrow' data-id='"+escapeHtml(String(q.id))+"'><span class='brrow-meta'>"+(q.r?"<span class='badge "+q.r.toLowerCase()+"'>"+q.r+"</span> ":"")+"<span class='lz' style='margin:0'>"+escapeHtml(q.lz||"")+"</span>"+browseMark(q)+"</span><span class='brrow-q'>"+escapeHtml(Lq(q))+"</span></button>";
+  });
+  box.innerHTML=h;
+  box.querySelectorAll(".brrow").forEach(r=>r.onclick=()=>browseSelect(r.dataset.id));
+  ui.browseChapClicked=null; box.onscroll=browseSpy;
+  if(!list.some(q=>String(q.id)===String(ui.browseSel))) ui.browseSel=list[0].id;
+  show("browse");
+  browseSelect(ui.browseSel, true);
+}
+function browseSelect(id, scroll){
+  ui.browseSel=id;
+  let curRow=null; document.querySelectorAll("#browseList .brrow").forEach(r=>{ const on=r.dataset.id===String(id); r.classList.toggle("cur",on); if(on) curRow=r; });
+  if(scroll && curRow){ curRow.scrollIntoView({block:"nearest"}); browseSpy(); }
+  // Fokus mitziehen: sonst bleibt der Fokusrahmen auf der zuvor angeklickten Zeile stehen (↑ ↓, Vor/Zurück-Buttons)
+  const ae=document.activeElement; if(curRow && ae && ae!==curRow && ae.closest && ae.closest("#browseList, #browseDetail")) curRow.focus({preventScroll:true});
+  const box=$("#browseDetail"), list=ui.browseList||[], i=list.findIndex(q=>String(q.id)===String(id)), q=list[i];
+  if(!q){ box.innerHTML=""; return; }
+  const nav=(x,dir)=>x?"<button class='refnav-btn "+dir+"' data-id='"+escapeHtml(String(x.id))+"'><small>"+(dir==="prev"?T("← Vorherige","← Previous"):T("Nächste →","Next →"))+"</small><span>"+escapeHtml(Lq(x))+"</span></button>":"<span></span>";
+  box.innerHTML="<div class='brdetail-in'>"+
+    "<div class='qmeta brdmeta'><span>"+(q.r?"<span class='badge "+q.r.toLowerCase()+"'>"+q.r+"</span> ":"")+"<span class='lz' style='margin:0'>"+(q.chapter?T("Kap. ","Ch. ")+q.chapter+" · ":"")+lzLink(q.lz)+"</span>"+browseMark(q)+"</span><span class='brdpos'>"+(i+1)+" / "+list.length+"</span></div>"+
+    "<div class='qtext brdq'>"+escapeHtml(Lq(q))+"</div>"+
+    "<div class='brdsol'>"+solutionHtml(q)+"</div>"+
+    "<div class='refnav'>"+nav(list[i-1],"prev")+nav(list[i+1],"next")+"</div>"+
+    "<p class='kbdhint'>"+T("<kbd>↑</kbd> <kbd>↓</kbd> vorherige / nächste Frage","<kbd>↑</kbd> <kbd>↓</kbd> previous / next question")+"</p></div>";
+  box.querySelectorAll(".refnav-btn").forEach(b=>b.onclick=()=>browseSelect(b.dataset.id, true));
+  box.scrollTop=0;
+}
+/* Kapitel-Sprung: eine angeheftete (sticky) Überschrift meldet ihre Klebe-Position als offsetTop – daher über die erste Frage des Kapitels rechnen */
+function browseChapTop(ch){ const h=document.getElementById("brch-"+ch), r=h&&h.nextElementSibling; return r ? r.offsetTop-h.offsetHeight : 0; }
+function browseJumpChap(ch){ const box=$("#browseList"); ui.browseChapClicked=String(ch); box.scrollTop=browseChapTop(ch); browseSpy(); }
+/* Aktives Kapitel im Chip markieren (beim Scrollen und nach einem Sprung) */
+function browseSpy(){
+  const box=$("#browseList"), chips=[...document.querySelectorAll("#browseChaps .brchap")]; if(!chips.length) return;
+  let cur=chips[0].dataset.ch;
+  chips.forEach(b=>{ if(browseChapTop(b.dataset.ch)<=box.scrollTop+2) cur=b.dataset.ch; });
+  if(box.scrollTop+box.clientHeight>=box.scrollHeight-2){   // ganz unten: kurze letzte Kapitel erreichen nie die Oberkante
+    const c=ui.browseChapClicked; cur = (c && browseChapTop(c)>=box.scrollTop-2) ? c : chips[chips.length-1].dataset.ch;
+  }
+  chips.forEach(b=>b.classList.toggle("active", b.dataset.ch===cur));
+}
+function browseStep(dir){ const list=ui.browseList||[], i=list.findIndex(q=>String(q.id)===String(ui.browseSel)), n=list[i+dir]; if(n) browseSelect(n.id, true); }
 
 /* ============================================================
    Theme
@@ -392,10 +530,97 @@ function refItemHtml(e){
     "<span class='rt'>"+escapeHtml(LE(e,"title"))+"</span><span class='lznum'>LZ "+e.lz+"</span></div>"+
     "<div class='refbody hidden'>"+LE(e,"body")+"</div></div>";
 }
+/* Desktop (ab 900px): Master-Detail – Inhaltsleiste links, genau ein Lernziel in der Mitte, ab 1200px Abschnitte rechts.
+   Smartphone: unverändert die Akkordeon-Liste. */
+const refMQ=window.matchMedia("(min-width:900px)");
+let refSel=null;                 // gewähltes Lernziel (z. B. "03-01") oder "intro" / "sources"
+const refOpenCh=new Set();       // aufgeklappte Kapitel in der Inhaltsleiste
+function refNorm(s){ return (s||"").trim().toLowerCase().replace(/\s+/g," "); }
+function refAll(){ const a=[]; REFERENCE.chapters.forEach(c=>c.lzs.forEach(e=>a.push({c,e}))); return a; }
+function refHit(c,e,f){ return !f || (T("kapitel","chapter")+" "+c.num+" "+LE(c,"title")).toLowerCase().includes(f) || ("lz "+e.lz+" "+LE(e,"title")+" "+LE(e,"body")).toLowerCase().includes(f); }
+function refPlaceSearch(desk){
+  const s=$("#refSearch"); if(!s) return;
+  const slot=desk ? $("#refTocSearch") : document.querySelector("#reference .refhead");
+  if(slot && s.parentElement!==slot) slot.appendChild(s);
+}
+function refSelect(id){
+  refSel=id; if(id && id!=="intro" && id!=="sources"){ refOpenCh.add(lzChapter(id)); store.refLast=id; saveStore(); }
+  renderReference($("#refSearch")?$("#refSearch").value:""); window.scrollTo(0,0);
+}
+function refStep(dir){
+  const f=refNorm($("#refSearch")?$("#refSearch").value:"");
+  const list=refAll().filter(x=>refHit(x.c,x.e,f)).map(x=>x.e.lz);
+  const i=list.indexOf(refSel); const n=i<0 ? (dir>0?0:list.length-1) : i+dir;
+  if(n>=0 && n<list.length) refSelect(list[n]);
+}
+function renderReferenceDesk(f){
+  const sec=$("#reference"), box=$("#refList"), toc=$("#refTocList"), side=$("#refSide");
+  sec.classList.add("desk"); refPlaceSearch(true);
+  const all=refAll(), hits=all.filter(x=>refHit(x.c,x.e,f));
+  if(!refSel) refSel = (store.refLast && all.some(x=>x.e.lz===store.refLast)) ? store.refLast : "intro";
+  if(f && hits.length && !hits.some(x=>x.e.lz===refSel)) refSel=hits[0].e.lz;   // Suche: erster Treffer, wenn der aktuelle nicht passt
+  if(refSel!=="intro" && refSel!=="sources") refOpenCh.add(lzChapter(refSel));
+
+  // Inhaltsleiste
+  const tocBtn=(id,label)=>"<button class='tocitem"+(refSel===id?" cur":"")+"' data-sel='"+id+"'>"+label+"</button>";
+  let h = f ? "" : tocBtn("intro", T("ⓘ Einführung &amp; Legende","ⓘ Introduction &amp; legend"));
+  REFERENCE.chapters.forEach(c=>{
+    const items=c.lzs.filter(e=>refHit(c,e,f)); if(f && !items.length) return;
+    const open = !!f || refOpenCh.has(c.num);
+    h+="<div class='tocch"+(open?" open":"")+"'><button class='tocch-head' data-ch='"+c.num+"' aria-expanded='"+open+"'><span class='tocch-n'>"+c.num+"</span><span class='tocch-t' title='"+escapeHtml(LE(c,"title"))+"'>"+escapeHtml(chapName(c.num)||LE(c,"title"))+"</span><span class='tocch-c'>"+items.length+"</span></button><div class='tocch-body'>"+
+      items.map(e=>"<button class='toclz"+(refSel===e.lz?" cur":"")+"' data-sel='"+e.lz+"' title='"+escapeHtml(LE(e,"title"))+"'><span class='refbadge "+refBadgeClass(e.r)+"'>"+escapeHtml(e.r||"–")+"</span><span class='toclz-n'>"+e.lz+"</span><span class='toclz-t'>"+escapeHtml(LE(e,"title"))+"</span></button>").join("")+
+      "</div></div>";
+  });
+  if(f && !hits.length) h+="<p class='hint' style='padding:4px 8px'>"+T("Keine Treffer.","No matches.")+"</p>";
+  if(!f && LE(REFERENCE,"sources")) h+=tocBtn("sources", T("📎 Quellen","📎 Sources"));
+  toc.innerHTML=h;
+  toc.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>refSelect(b.dataset.sel));
+  toc.querySelectorAll(".tocch-head").forEach(b=>b.onclick=()=>{ const n=+b.dataset.ch; if(refOpenCh.has(n)) refOpenCh.delete(n); else refOpenCh.add(n); renderReference($("#refSearch").value); });
+  const cur=toc.querySelector(".cur"); if(cur){ const r=cur.getBoundingClientRect(), tr=$("#refToc").getBoundingClientRect(); if(r.top<tr.top+80 || r.bottom>tr.bottom) cur.scrollIntoView({block:"nearest"}); }
+
+  // Lesebereich
+  const hit = f && !hits.length ? null : all.find(x=>x.e.lz===refSel);
+  if(f && !hits.length){ box.innerHTML="<div class='refpage card'><p class='hint'>"+T("Kein Lernziel passt zu deiner Suche.","No learning goal matches your search.")+"</p></div>"; side.innerHTML=""; return; }
+  if(!hit){
+    const isSrc=refSel==="sources";
+    box.innerHTML="<article class='refpage card'><h2>"+(isSrc?T("📎 Quellen","📎 Sources"):t("ref.title"))+"</h2><div class='refbody'>"+(isSrc?LE(REFERENCE,"sources"):LE(REFERENCE,"intro"))+"</div>"+
+      (isSrc||!all.length?"":"<p class='hint refpage-hint'>"+T("Wähle links ein Lernziel. Mit <kbd>←</kbd> <kbd>→</kbd> blätterst du zum vorherigen oder nächsten.","Pick a learning goal on the left. Use <kbd>←</kbd> <kbd>→</kbd> to move to the previous or next one.")+"</p>"+
+        "<div class='refnav'><span></span><button class='btn secondary refstart' data-sel='"+all[0].e.lz+"'>"+T("Los geht's mit ","Start with ")+all[0].e.lz+" →</button></div>")+"</article>";
+    box.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>refSelect(b.dataset.sel));
+    side.innerHTML=""; return;
+  }
+  const {c,e}=hit, list=(f?hits:all), i=list.findIndex(x=>x.e.lz===e.lz), prev=list[i-1], next=list[i+1];
+  const navBtn=(x,dir)=>x?"<button class='refnav-btn "+dir+"' data-sel='"+x.e.lz+"'><small>"+(dir==="prev"?T("← Vorheriges","← Previous"):T("Nächstes →","Next →"))+"</small><span>"+x.e.lz+" · "+escapeHtml(LE(x.e,"title"))+"</span></button>":"<span></span>";
+  box.innerHTML="<article class='refitem refpage open' id='ref-"+e.lz+"'>"+
+    "<div class='refcrumb'>"+T("Kapitel","Chapter")+" "+c.num+" · "+escapeHtml(LE(c,"title"))+"</div>"+
+    "<h2 class='refpage-h'><span class='refbadge "+refBadgeClass(e.r)+"'>"+escapeHtml(e.r||"–")+"</span><span>"+escapeHtml(LE(e,"title"))+"</span><span class='lznum'>LZ "+e.lz+"</span></h2>"+
+    "<div class='refbody'>"+LE(e,"body")+"</div>"+
+    "<div class='refnav'>"+navBtn(prev,"prev")+navBtn(next,"next")+"</div></article>";
+  box.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>refSelect(b.dataset.sel));
+  if(f) box.querySelectorAll("details.refdeep").forEach(d=>{ if(d.textContent.toLowerCase().includes(f)) d.open=true; });
+
+  // Seitenleiste: Abschnitte dieses Lernziels + Weiterlernen
+  const secs=[...box.querySelectorAll(".refbody h4, .refbody .refbox > b:first-child, .refbody details.refdeep > summary")];
+  let s="";
+  if(secs.length){
+    s+="<div class='refside-h'>"+T("Auf dieser Seite","On this page")+"</div>";
+    secs.forEach((el,k)=>{ el.id="refsec-"+k; s+="<button class='refside-l' data-sec='"+k+"'>"+escapeHtml(el.textContent.replace(/\s+/g," ").trim())+"</button>"; });
+  }
+  const nq=(typeof QUESTIONS!=="undefined") ? QUESTIONS.filter(q=>lzId(q)===e.lz).length : 0;
+  const inCm=(typeof CMAP!=="undefined" && CMAP.lz && CMAP.lz[e.lz]);
+  s+="<div class='refside-h'>"+T("Weiter lernen","Keep learning")+"</div>";
+  if(nq) s+="<button class='refside-l act' data-act='drill'>✍️ "+T(nq+" Fragen üben",nq+" questions to practise")+"</button>";
+  if(inCm) s+="<button class='refside-l act' data-act='cm'>🗺 "+T("In der Concept Map","In the concept map")+"</button>";
+  side.innerHTML="<div class='refside-in'>"+s+"</div>";
+  side.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{ const el=document.getElementById("refsec-"+b.dataset.sec); if(!el) return; const d=el.closest("details"); if(d) d.open=true; el.scrollIntoView({behavior:"smooth",block:"start"}); });
+  side.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ if(b.dataset.act==="drill") drillLz(e.lz); else { renderConceptMap(); show("conceptmap"); cmSelect(e.lz); } });
+}
 function renderReference(filter){
   const box=$("#refList"); if(!box||typeof REFERENCE==="undefined") return;
+  const f=refNorm(filter);
+  if(refMQ.matches) return renderReferenceDesk(f);
+  $("#reference").classList.remove("desk"); refPlaceSearch(false); $("#refTocList").innerHTML=""; $("#refSide").innerHTML="";
   $("#refIntro").innerHTML=LE(REFERENCE,"intro")||"";
-  const f=(filter||"").trim().toLowerCase().replace(/\s+/g," ");
   box.innerHTML="";
   REFERENCE.chapters.forEach(c=>{
     let items=c.lzs;
@@ -418,6 +643,14 @@ function updateRefBackBtn(){ const b=$("#refBackBtn"); if(!b) return; if(!refRet
 function openReference(lz,origin){
   refReturn = origin==="cm" ? {kind:"cm",id:lz} : origin==="quiz" ? {kind:"quiz",y:window.scrollY} : origin==="glossary" ? {kind:"glossary",y:window.scrollY} : null; updateRefBackBtn();
   const rs=$("#refSearch"); if(rs) rs.value="";
+  if(refMQ.matches){   // Desktop: Lernziel direkt im Lesebereich öffnen
+    const all=refAll(); const ch=lzChapter(lz);
+    refSel = all.some(x=>x.e.lz===lz) ? lz : ((all.find(x=>x.c.num===ch)||{e:{lz:"intro"}}).e.lz);
+    if(refSel!=="intro") refOpenCh.add(lzChapter(refSel));
+    renderReference(""); show("reference");
+    const el=document.getElementById("ref-"+refSel); if(el){ el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1300); }
+    return;
+  }
   renderReference(""); show("reference");
   const el=document.getElementById("ref-"+lz);
   if(el){ const b=el.querySelector(".refbody"); if(b) b.classList.remove("hidden"); el.classList.add("open"); el.classList.add("flash");
@@ -473,14 +706,31 @@ function renderGlossary(filter){
   const gp=$("#glProgress"); if(gp){ gp.innerHTML=""; gp.appendChild(glProgressEl()); }
   const f=(filter||"").trim().toLowerCase();
   box.innerHTML="";
-  GLOSSARY.categories.forEach(c=>{
+  let nav="";
+  GLOSSARY.categories.forEach((c,ci)=>{
     let terms=c.terms.filter(t=>glFilter.has(t.r));
     if(f) terms=terms.filter(t=>((GL(t,"t")+" "+GL(t,"d")+" "+GL(t,"m")+" "+GL(t,"ex")).toLowerCase().includes(f)));
     if(!terms.length) return;
-    const hd=document.createElement("div"); hd.className="refchap"; hd.textContent=GL(c,"cat")+" · "+terms.length; box.appendChild(hd);
+    const hd=document.createElement("div"); hd.className="refchap glcat"; hd.id="glcat-"+ci; hd.textContent=GL(c,"cat")+" · "+terms.length; box.appendChild(hd);
     terms.forEach(t=>{ const w=document.createElement("div"); w.innerHTML=glTermCard(t); box.appendChild(w.firstChild); });
+    nav+="<button class='glnav-l' data-ci='"+ci+"'><span>"+escapeHtml(GL(c,"cat"))+"</span><span class='glnav-n'>"+terms.length+"</span></button>";
   });
   if(!box.children.length){ box.innerHTML="<div class='card'><p class='hint'>"+T("Kein Begriff gefunden.","No term found.")+"</p></div>"; }
+  // Desktop-Seitenleiste: Sprung zu Kategorien, aktive Kategorie folgt dem Scrollen
+  const gn=$("#glNav");
+  if(gn){ gn.innerHTML=nav?"<div class='refside-h'>"+T("Kategorien","Categories")+"</div>"+nav:"";
+    gn.querySelectorAll(".glnav-l").forEach(b=>b.onclick=()=>{ const h=document.getElementById("glcat-"+b.dataset.ci); if(h){ glNavClicked=b.dataset.ci; h.scrollIntoView({block:"start"}); glSpy(); } });
+    glNavClicked=null; setTimeout(glSpy,0); }   // erst nach show("glossary") messbar
+}
+let glNavClicked=null;
+function glSpy(){
+  const btns=[...document.querySelectorAll("#glNav .glnav-l")]; if(!btns.length || $("#glossary").classList.contains("hidden")) return;
+  const line=100; let cur=btns[0].dataset.ci;   // Linie knapp unter der festen Kopfzeile
+  btns.forEach(b=>{ const h=document.getElementById("glcat-"+b.dataset.ci); if(h && h.getBoundingClientRect().top<=line) cur=b.dataset.ci; });
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2){   // ganz unten: angeklickte Kategorie behalten, sonst die letzte
+    const c=glNavClicked, h=c!=null&&document.getElementById("glcat-"+c); cur = (h && h.getBoundingClientRect().top>=0) ? c : btns[btns.length-1].dataset.ci;
+  }
+  btns.forEach(b=>b.classList.toggle("cur", b.dataset.ci===cur));
 }
 
 /* --- Begriffs-Karteikarten: kurze Runden (5/10), fällige zuerst, beide Richtungen --- */
@@ -509,7 +759,7 @@ function glMask(text,t){
     out=out.replace(new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"▢▢▢"); });
   return out;
 }
-function glHideList(hide){ ["#glList","#glSearch","#glStudyBtn","#glFilter","#glHomeBtn","#glProgress","#glIntro"].forEach(s=>{ const e=$(s); if(e) e.classList.toggle("hidden",hide); }); }
+function glHideList(hide){ $("#glossary").classList.toggle("studying",hide); ["#glList","#glSearch","#glStudyBtn","#glFilter","#glHomeBtn","#glProgress","#glIntro"].forEach(s=>{ const e=$(s); if(e) e.classList.toggle("hidden",hide); }); }
 function startGlossaryStudy(){
   glStudy={phase:"setup"}; glHideList(true); $("#glStudy").classList.remove("hidden"); renderGlossaryStudy();
 }

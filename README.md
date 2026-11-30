@@ -6,7 +6,7 @@
 
 **App öffnen:** <https://antoniotroiano.github.io/isaqb-lernapp/>
 
-*Version 1.23.0*
+*Version 1.24.0*
 
 ## Das steckt drin
 
