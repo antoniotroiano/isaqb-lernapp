@@ -23,12 +23,4 @@ build.py
 __pycache__/
 *.pyc
 
-# Optional: interne Review-Dokumente nicht veröffentlichen (Zeilen einkommentieren)
-# GESAMT_REVIEW.md
-# REVIEW.md
-# LERNSTOFF_REVIEW.md
-# LERNSTOFF_UMSETZUNG.md
-# FRAGEN_UMSETZUNG.md
-
-# Optional: erzeugtes Offline-Bündel, falls es nicht im Repo liegen soll
-# isaqb-trainer.html
+isaqb_pfeildiagramm_zusammenhaenge.html
